@@ -20,17 +20,22 @@ docs/           Architecture notes and diagrams
 
 ## Roadmap
 
-- [x] Step 0: Project setup
-- [ ] Step 1: Docker Compose infrastructure (n8n, Postgres, Qdrant, Ollama on host)
-- [ ] Step 2: Synthetic dataset + ground-truth labels
-- [ ] Step 3: FastAPI skeleton + database schema
-- [ ] Step 4: Parsing, deduplication, PII stripping
-- [ ] Step 5: BM25 baseline + evaluation harness
-- [ ] Step 6: Structured extraction (LLM → validated JSON)
-- [ ] Step 7: Section-aware chunking + hybrid index in Qdrant
-- [ ] Step 8: Job-description requirement decomposition
-- [ ] Step 9: Matching, reranking, cited scoring
-- [ ] Step 10: Ablation study
-- [ ] Step 11: n8n workflows (ingestion + notifications)
-- [ ] Step 12: Fairness test
-- [ ] Step 13: Demo + final docs
+Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
+
+- [x] Phase 0: Project setup
+- [ ] Phase 1: Requirements & architecture sign-off
+- [ ] Phase 2: Infrastructure (Docker Compose: n8n, Postgres + pgvector; Ollama on host)
+- [ ] Phase 3: Benchmark dataset + graded labels
+- [ ] Phase 4: Database schema + migrations
+- [ ] Phase 5: Ingestion, text extraction, dedup, PII stripping
+- [ ] Phase 6: BM25 baseline + evaluation harness
+- [ ] Phase 7: LLM candidate extraction (validated JSON + evidence)
+- [ ] Phase 8: Job description analysis
+- [ ] Phase 9: Embeddings + hybrid retrieval (pgvector + full-text)
+- [ ] Phase 10: Matching, three-state verdicts, scoring
+- [ ] Phase 11: Ablation + error analysis
+- [ ] Phase 12: n8n ingestion + notifications
+- [ ] Phase 13: Fairness test, testing, security review
+- [ ] Phase 14: Demo + documentation
+
+**Stack:** Python · FastAPI · n8n · Ollama (Qwen3 8B, Qwen3 Embedding 0.6B) · PostgreSQL + pgvector · Docker Compose
