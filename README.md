@@ -23,7 +23,7 @@ docs/           Architecture notes and diagrams
 Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 
 - [x] Phase 0: Project setup
-- [ ] Phase 1: Requirements & architecture sign-off
+- [x] Phase 1: Requirements & architecture sign-off
 - [ ] Phase 2: Infrastructure (Docker Compose: n8n, Postgres + pgvector; Ollama on host)
 - [ ] Phase 3: Benchmark dataset + graded labels
 - [ ] Phase 4: Database schema + migrations

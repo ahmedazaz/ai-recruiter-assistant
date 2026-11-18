@@ -74,7 +74,7 @@ Notes:
 
 ## 6. Evaluation
 
-**Dataset:** about 50 synthetic CVs and 3–5 job descriptions. Every (CV, job) pair gets a graded label:
+**Dataset:** about 50 synthetic English CVs and 3 job descriptions. Every (CV, job) pair gets a graded label:
 
 | Label | Meaning |
 |---|---|
@@ -138,7 +138,7 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | # | Phase | Done when |
 |---|---|---|
 | 0 | Project setup | Repo, structure and first commit ✅ |
-| 1 | Requirements & architecture sign-off | This brief approved and open questions answered |
+| 1 | Requirements & architecture sign-off | This brief approved and open questions answered ✅ |
 | 2 | Infrastructure (Docker Compose) | n8n + Postgres/pgvector up, Ollama reachable from containers |
 | 3 | Benchmark dataset + labels | CVs, job descriptions and graded `labels.csv` |
 | 4 | Database schema + migrations | Tables created and tested |
@@ -153,16 +153,16 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | 13 | Fairness, testing, security review | Counterfactual results; tests pass |
 | 14 | Demo + documentation | README with results, diagram and demo GIF |
 
-## 11. Open questions
+## 11. Decisions (Phase 1)
 
-| # | Question | Status |
+| # | Question | Decision |
 |---|---|---|
-| Q1 | CV language: English only, or Arabic too? | Open |
-| Q2 | Second reviewer for labels: a person, a different LLM (with caveats), or single reviewer with the limitation documented? | Open |
-| Q3 | Ingestion source for v1: Gmail or Google Drive? | Open |
-| Q4 | Notification channel: Telegram (recommended) or Slack? | Open |
-| Q5 | Success target, e.g. NDCG@10 ≥ 0.75 and clearly above BM25? | Open |
-| Q6 | Number of jobs in the benchmark (3–5)? | Open |
+| Q1 | CV language | **English only** in v1. Arabic deferred to v2 (the embedding model is multilingual, so the path stays open). |
+| Q2 | Second reviewer for labels | **A friend labels 20–30 (CV, job) pairs** independently, after a 3-example calibration session. Agreement is reported as quadratic-weighted Cohen's kappa (target > 0.6). Disagreements are adjudicated and logged. Fallback if no person is available: a different LLM as second annotator, clearly documented as such. |
+| Q3 | Ingestion source for v1 | **Gmail** (attachments). Google Drive deferred. |
+| Q4 | Notification channel | **Telegram.** Slack deferred. |
+| Q5 | Success target | **NDCG@10 ≥ 0.75** and a clear gain over the BM25 baseline. |
+| Q6 | Jobs in the benchmark | **3** job descriptions. |
 
 ## 12. Revision notes
 
