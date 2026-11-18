@@ -37,14 +37,14 @@ The system never auto-rejects a candidate.
 | Language | Python 3.11+ | AI/ML ecosystem | — |
 | API | FastAPI | Typed, async, auto OpenAPI docs | Flask (less typing support) |
 | Automation | n8n (self-hosted) | Email/Drive triggers and messaging without glue code | Custom cron + scripts |
-| LLM | Qwen3 8B via Ollama | Local inference keeps CV data private, and the model is strong at structured output | Hosted APIs (cost, privacy) |
-| Embeddings | Qwen3 Embedding 0.6B via Ollama | Small, multilingual, local | bge-m3, nomic-embed-text |
+| LLM | qwen3:4b-instruct via Ollama | Local inference keeps CV data private. Already installed, fits 16 GB RAM comfortably, and has no thinking mode, so output is fast and clean | qwen3:8b (compared in Phase 7), hosted APIs (cost, privacy) |
+| Embeddings | bge-m3 via Ollama (1024-d) | Proven in RAG, multilingual, already installed, no query-instruction prefix needed | qwen3-embedding:0.6b (compared in Phase 9), nomic-embed-text |
 | Database | PostgreSQL + pgvector | One store for relational, vector **and** full-text (hybrid) search | Qdrant (an extra service) |
 | Infra | Docker Compose | One-command, reproducible setup | Kubernetes (overkill) |
 
 Notes:
 - Ollama runs **on the host** (macOS). Docker on Mac has no GPU access, so containers reach it at `host.docker.internal:11434`.
-- Qwen3 **thinking mode must be disabled** for extraction calls (speed + clean JSON).
+- `qwen3:4b-instruct` is a non-thinking variant. If a thinking-capable model (e.g. `qwen3:8b`) is used, **thinking mode must be disabled** for extraction calls (speed + clean JSON).
 - Exact Ollama model tags are verified at install time.
 - No extra frameworks unless an experiment proves they add value (e.g. a reranker is added only if the ablation shows a gain).
 
@@ -139,7 +139,7 @@ Evaluation and the database come early. The API grows module by module. Each pha
 |---|---|---|
 | 0 | Project setup | Repo, structure and first commit ✅ |
 | 1 | Requirements & architecture sign-off | This brief approved and open questions answered ✅ |
-| 2 | Infrastructure (Docker Compose) | n8n + Postgres/pgvector up, Ollama reachable from containers |
+| 2 | Infrastructure (Docker Compose) | n8n + Postgres/pgvector up, Ollama reachable from containers ✅ |
 | 3 | Benchmark dataset + labels | CVs, job descriptions and graded `labels.csv` |
 | 4 | Database schema + migrations | Tables created and tested |
 | 5 | Ingestion + text extraction | Files parsed, deduplicated, status tracked, PII stripped |
@@ -153,7 +153,7 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | 13 | Fairness, testing, security review | Counterfactual results; tests pass |
 | 14 | Demo + documentation | README with results, diagram and demo GIF |
 
-## 11. Decisions (Phase 1)
+## 11. Decisions
 
 | # | Question | Decision |
 |---|---|---|
@@ -163,6 +163,8 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | Q4 | Notification channel | **Telegram.** Slack deferred. |
 | Q5 | Success target | **NDCG@10 ≥ 0.75** and a clear gain over the BM25 baseline. |
 | Q6 | Jobs in the benchmark | **3** job descriptions. |
+| Q7 | Embedding model | **bge-m3** (changed from qwen3-embedding:0.6b in Phase 2). Both output 1024 dimensions, so switching later only means re-embedding, with no schema change. The model name lives in `.env`, and qwen3-embedding:0.6b is evaluated against bge-m3 in Phase 9. |
+| Q8 | LLM | **qwen3:4b-instruct** (changed from qwen3:8b in Phase 2). Already installed, needs about half the RAM of 8B (16 GB machine), and has no thinking mode. The model name lives in `.env`, and qwen3:8b is compared against it on extraction accuracy and latency in Phase 7. |
 
 ## 12. Revision notes
 

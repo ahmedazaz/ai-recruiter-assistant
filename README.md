@@ -7,6 +7,25 @@ and explains every score with citations from the CV, evaluated against human-lab
 
 > 🚧 Work in progress.
 
+## Quick start
+
+Prerequisites: Docker, and [Ollama](https://ollama.com) running on the host.
+
+```bash
+ollama pull qwen3:4b-instruct && ollama pull bge-m3
+cp .env.example .env          # then replace every "change-me" (openssl rand -hex 24)
+docker compose up -d
+./scripts/check_infra.sh      # smoke tests: DB, pgvector, isolation, n8n, Ollama
+```
+
+| Service | URL |
+|---|---|
+| n8n | http://localhost:5679 |
+| PostgreSQL (pgvector) | `localhost:5433`, database `recruiter` |
+| Ollama (host) | http://localhost:11434 |
+
+Infrastructure decisions: [docs/decisions/0001-infrastructure.md](docs/decisions/0001-infrastructure.md).
+
 ## Project structure
 
 ```
@@ -15,7 +34,9 @@ data/cvs/       Synthetic CVs (PDF / DOCX)
 data/jobs/      Job descriptions
 eval/           Evaluation scripts and labels (NDCG@10, Precision@5, faithfulness)
 n8n/workflows/  Exported n8n workflows (ingestion, notifications)
-docs/           Architecture notes and diagrams
+infra/          Postgres init scripts
+scripts/        Operational scripts (infra smoke tests)
+docs/           Project brief and architecture decision records
 ```
 
 ## Roadmap
@@ -24,7 +45,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 
 - [x] Phase 0: Project setup
 - [x] Phase 1: Requirements & architecture sign-off
-- [ ] Phase 2: Infrastructure (Docker Compose: n8n, Postgres + pgvector; Ollama on host)
+- [x] Phase 2: Infrastructure (Docker Compose: n8n, Postgres + pgvector; Ollama on host)
 - [ ] Phase 3: Benchmark dataset + graded labels
 - [ ] Phase 4: Database schema + migrations
 - [ ] Phase 5: Ingestion, text extraction, dedup, PII stripping
@@ -38,4 +59,4 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [ ] Phase 13: Fairness test, testing, security review
 - [ ] Phase 14: Demo + documentation
 
-**Stack:** Python · FastAPI · n8n · Ollama (Qwen3 8B, Qwen3 Embedding 0.6B) · PostgreSQL + pgvector · Docker Compose
+**Stack:** Python · FastAPI · n8n · Ollama (qwen3:4b-instruct, bge-m3) · PostgreSQL + pgvector · Docker Compose

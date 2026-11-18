@@ -24,7 +24,7 @@ AI Recruiter Assistant: explainable CV screening with RAG, n8n and Docker.
 - Python 3.11+, type hints, `logging` (no print), explicit exceptions.
 - Validate all LLM output with Pydantic.
 - Secrets live only in `.env`. Never log CV content.
-- Ollama runs on the host. Containers use `http://host.docker.internal:11434`. Disable Qwen3 thinking mode for extraction.
+- Ollama runs on the host. Containers use `http://host.docker.internal:11434`. Model names come from `.env` (default LLM `qwen3:4b-instruct`, embeddings `bge-m3`). If a thinking-capable model is used, disable thinking for extraction.
 - Avoid unnecessary dependencies.
 - Code, comments, commits and docs are in English.
 

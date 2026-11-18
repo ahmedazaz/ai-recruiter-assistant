@@ -1,0 +1,78 @@
+# AI Recruiter Assistant: local infrastructure.
+#
+# Ollama is NOT in this file on purpose: it runs on the host so it can use the
+# Apple GPU (Docker on macOS has no GPU access). Containers reach it at
+# http://host.docker.internal:11434. See docs/decisions/0001-infrastructure.md.
+#
+# Usage:  cp .env.example .env  (fill secrets)  &&  docker compose up -d
+
+name: ai-recruiter
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set in .env}
+      POSTGRES_DB: postgres
+      # Read by infra/postgres/init/01-init.sh on first start
+      N8N_DB_NAME: ${N8N_DB_NAME:?set in .env}
+      N8N_DB_USER: ${N8N_DB_USER:?set in .env}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD:?set in .env}
+      RECRUITER_DB_NAME: ${RECRUITER_DB_NAME:?set in .env}
+      RECRUITER_DB_USER: ${RECRUITER_DB_USER:?set in .env}
+      RECRUITER_DB_PASSWORD: ${RECRUITER_DB_PASSWORD:?set in .env}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"   # localhost only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  n8n:
+    image: n8nio/n8n:2.47.7
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${N8N_DB_NAME}
+      DB_POSTGRESDB_USER: ${N8N_DB_USER}
+      DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set in .env}
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:${N8N_PORT:-5679}/
+      GENERIC_TIMEZONE: ${TZ:-UTC}
+      TZ: ${TZ:-UTC}
+      N8N_DIAGNOSTICS_ENABLED: "false"        # no telemetry
+      N8N_PERSONALIZATION_ENABLED: "false"
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5679}:5678"     # localhost only
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # built in on Docker Desktop; needed on Linux
+    volumes:
+      - n8n_data:/home/node/.n8n
+    healthcheck:
+      # The n8n image may not ship curl/wget, so use Node's fetch.
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5678/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  pgdata:
+  n8n_data:
