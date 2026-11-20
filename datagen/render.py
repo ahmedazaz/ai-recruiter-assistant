@@ -43,6 +43,11 @@ OUT_DIR = ROOT / "data" / "cvs"
 ASSIGNMENT = ROOT / "eval" / "gold" / "assignment.csv"
 MANIFEST = ROOT / "data" / "MANIFEST.csv"
 
+# Calibration (practice) CVs: never part of the benchmark, so they live outside data/.
+PRACTICE_SRC = ROOT / "datagen" / "practice_src"
+PRACTICE_OUT = ROOT / "eval" / "labels" / "calibration"
+PRACTICE_FORMATS = {"P001": "pdf_single_column", "P002": "docx_single_column", "P003": "pdf_two_column"}
+
 FONT_DIR = Path("/System/Library/Fonts/Supplemental")
 FIXED_TIME = dt.datetime(2026, 11, 1, tzinfo=dt.timezone.utc)
 DOC_TITLE = "Curriculum Vitae"
@@ -344,23 +349,31 @@ def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     rl_config.invariant = 1  # fixed PDF IDs and timestamps
     register_fonts()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    with ASSIGNMENT.open() as f:
-        assignment = {r["cv_id"]: r for r in csv.DictReader(f)}
-    wanted = set(argv) or set(assignment)
+    practice = "--practice" in argv
+    argv = [a for a in argv if a != "--practice"]
+    if practice:  # calibration CVs: files and manifest paths relative to the calibration folder
+        formats = PRACTICE_FORMATS
+        src_dir, out_dir, manifest, prefix = PRACTICE_SRC, PRACTICE_OUT, PRACTICE_OUT / "MANIFEST.csv", ""
+    else:
+        with ASSIGNMENT.open() as f:
+            formats = {r["cv_id"]: r["format"] for r in csv.DictReader(f)}
+        src_dir, out_dir, manifest, prefix = SRC_DIR, OUT_DIR, MANIFEST, "cvs/"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    wanted = set(argv) or set(formats)
     rendered: list[dict[str, str]] = []
     failed = 0
 
-    for cv_id in sorted(assignment):
-        fmt, layout = assignment[cv_id]["format"].split("_", 1)
-        out = OUT_DIR / f"{cv_id}.{fmt}"
-        rendered.append({"cv_id": cv_id, "file": f"cvs/{out.name}", "format": fmt, "layout": layout})
+    for cv_id in sorted(formats):
+        fmt, layout = formats[cv_id].split("_", 1)
+        out = out_dir / f"{cv_id}.{fmt}"
+        rendered.append({"cv_id": cv_id, "file": f"{prefix}{out.name}", "format": fmt, "layout": layout})
         if cv_id not in wanted:
             continue
         try:
-            cv = yaml.safe_load((SRC_DIR / f"{cv_id}.yaml").read_text(encoding="utf-8"))
-            for stale in OUT_DIR.glob(f"{cv_id}.*"):
+            cv = yaml.safe_load((src_dir / f"{cv_id}.yaml").read_text(encoding="utf-8"))
+            for stale in out_dir.glob(f"{cv_id}.*"):
                 if stale != out:
                     stale.unlink()
             (build_pdf if fmt == "pdf" else build_docx)(cv, layout, out)
@@ -369,11 +382,11 @@ def main(argv: list[str]) -> int:
             log.exception("❌ %s failed", cv_id)
             failed += 1
 
-    with MANIFEST.open("w", newline="") as f:
+    with manifest.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["cv_id", "file", "format", "layout"])
         w.writeheader()
         w.writerows(rendered)
-    log.info("\n%d rendered, %d failed; manifest: %s", len(wanted) - failed, failed, MANIFEST.relative_to(ROOT))
+    log.info("\n%d rendered, %d failed; manifest: %s", len(wanted) - failed, failed, manifest.relative_to(ROOT))
     return 1 if failed else 0
 
 

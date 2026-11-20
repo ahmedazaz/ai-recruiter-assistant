@@ -1,0 +1,4 @@
+cv_id,file,format,layout
+P001,P001.pdf,pdf,single_column
+P002,P002.docx,docx,single_column
+P003,P003.pdf,pdf,two_column

@@ -178,5 +178,9 @@ uv run datagen/check_render.py   # read the files back and verify them
    was verified to fail on a simulated leak). The second reviewer's 10 CVs (30 pairs) come from
    `datagen/make_review_queue.py`, which picks one strong, good and weak CV per job plus one
    irrelevant CV, prefers hard cases, and is gender-balanced at 5/5.
-6. Blind labelling (primary reviewer: all 150 pairs; second reviewer: 30 pairs).
-7. Freeze as `dataset-v1`.
+6. Calibration round first: 3 practice CVs (P001–P003, 9 pairs) in `eval/labels/calibration/`.
+   They are kept outside `data/`, never counted, and labelled with `label_tool.py --practice`. Compare
+   with `eval/compare_calibration.py`, then open `KEY.md`, which gives the reference label and the
+   deciding rubric rule for each pair. Every quote in the key was checked against the rendered CVs.
+7. Blind labelling (primary reviewer: all 150 pairs; second reviewer: 30 pairs).
+8. Freeze as `dataset-v1`.

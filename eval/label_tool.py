@@ -11,6 +11,7 @@ reviewer can close the browser and resume later. The CV order is shuffled per re
 Usage:
     uv run eval/label_tool.py --reviewer primary
     uv run eval/label_tool.py --reviewer reviewer2      # uses eval/labels/queues/queue_reviewer2.csv
+    uv run eval/label_tool.py --reviewer primary --practice   # 3 calibration CVs, not counted
 Then open http://127.0.0.1:8765
 """
 
@@ -41,11 +42,12 @@ DATA = ROOT / "data"
 JOBS_DIR = DATA / "jobs"
 LABEL_DIR = ROOT / "eval" / "labels"
 QUEUE_DIR = LABEL_DIR / "queues"
+CALIBRATION_DIR = LABEL_DIR / "calibration"  # practice CVs (P001-P003), never part of the benchmark
 PAGE = Path(__file__).with_name("label_tool.html")
 
 JOB_IDS = ("J1", "J2", "J3")
 FIELDS = ["cv_id", "job_id", "label", "unsure", "note", "reviewer", "labelled_at", "seconds"]
-CV_ID = re.compile(r"^C\d{3}$")
+CV_ID = re.compile(r"^[CP]\d{3}$")
 REVIEWER = re.compile(r"^[a-z0-9_]{1,32}$")
 MAX_NOTE = 500
 
@@ -54,15 +56,15 @@ log = logging.getLogger("label_tool")
 
 # ---------------------------------------------------------------- data access
 
-def load_manifest() -> dict[str, dict[str, str]]:
-    with (DATA / "MANIFEST.csv").open() as f:
+def load_manifest(cv_root: Path | None = None) -> dict[str, dict[str, str]]:
+    with ((cv_root or DATA) / "MANIFEST.csv").open() as f:
         return {r["cv_id"]: r for r in csv.DictReader(f)}
 
 
-def load_queue(reviewer: str, manifest: dict[str, dict[str, str]]) -> list[str]:
+def load_queue(reviewer: str, manifest: dict[str, dict[str, str]], use_queue_file: bool = True) -> list[str]:
     """CV ids for this reviewer, in a stable per-reviewer shuffled order."""
     queue_file = QUEUE_DIR / f"queue_{reviewer}.csv"
-    if queue_file.exists():
+    if use_queue_file and queue_file.exists():
         with queue_file.open() as f:
             ids = [r["cv_id"] for r in csv.DictReader(f)]
         unknown = [i for i in ids if i not in manifest]
@@ -152,9 +154,10 @@ def docx_html(path: Path) -> str:
 class LabelStore:
     """CSV-backed labels, upserted by (cv_id, job_id) and written atomically."""
 
-    def __init__(self, reviewer: str) -> None:
+    def __init__(self, reviewer: str, label_dir: Path | None = None) -> None:
         self.reviewer = reviewer
-        self.path = LABEL_DIR / f"labels_{reviewer}.csv"
+        self.label_dir = label_dir or LABEL_DIR  # resolved at call time so tests can redirect it
+        self.path = self.label_dir / f"labels_{reviewer}.csv"
         self.lock = threading.Lock()
         self.rows: dict[tuple[str, str], dict[str, str]] = {}
         if self.path.exists():
@@ -170,8 +173,8 @@ class LabelStore:
                 "labelled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "seconds": str(seconds),
             }
-            LABEL_DIR.mkdir(parents=True, exist_ok=True)
-            fd, tmp = tempfile.mkstemp(dir=LABEL_DIR, suffix=".tmp")
+            self.label_dir.mkdir(parents=True, exist_ok=True)
+            fd, tmp = tempfile.mkstemp(dir=self.label_dir, suffix=".tmp")
             with os.fdopen(fd, "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=FIELDS)
                 w.writeheader()
@@ -182,16 +185,20 @@ class LabelStore:
 # ---------------------------------------------------------------- HTTP
 
 class App:
-    def __init__(self, reviewer: str) -> None:
+    def __init__(self, reviewer: str, practice: bool = False) -> None:
         self.reviewer = reviewer
-        self.manifest = load_manifest()
-        self.queue = load_queue(reviewer, self.manifest)
-        self.store = LabelStore(reviewer)
+        self.practice = practice
+        # Practice mode reads the calibration CVs and writes to a separate labels file there.
+        self.cv_root = CALIBRATION_DIR if practice else DATA
+        self.manifest = load_manifest(self.cv_root)
+        self.queue = load_queue(reviewer, self.manifest, use_queue_file=not practice)
+        self.store = LabelStore(reviewer, LABEL_DIR / "calibration" if practice else None)
         self.jobs = {j: job_html(j) for j in JOB_IDS}
 
     def state(self) -> dict[str, Any]:
         return {
             "reviewer": self.reviewer,
+            "practice": self.practice,
             "queue": [{"cv_id": c, "format": self.manifest[c]["format"]} for c in self.queue],
             "jobs": [{"id": j, "title": self.jobs[j][0], "html": self.jobs[j][1]} for j in JOB_IDS],
             "labels": {f"{c}|{j}": {"label": int(r["label"]), "unsure": r["unsure"] == "true", "note": r["note"]}
@@ -220,12 +227,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/state":
                 self.send(200, json.dumps(app.state()).encode(), "application/json")
-            elif m := re.fullmatch(r"/cv/(C\d{3})", self.path):
+            elif m := re.fullmatch(r"/cv/([CP]\d{3})", self.path):
                 cv_id = m.group(1)
                 if cv_id not in app.queue:
                     return self.error(HTTPStatus.NOT_FOUND, "unknown CV")
                 fmt = app.manifest[cv_id]["format"]
-                path = DATA / app.manifest[cv_id]["file"]
+                path = app.cv_root / app.manifest[cv_id]["file"]
                 if fmt == "pdf":
                     self.send(200, path.read_bytes(), "application/pdf")
                 else:
@@ -262,15 +269,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--reviewer", required=True, help="reviewer id, e.g. primary or reviewer2")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--practice", action="store_true", help="label the 3 calibration CVs (not counted)")
     args = parser.parse_args()
     if not REVIEWER.match(args.reviewer):
         parser.error("reviewer must match [a-z0-9_]{1,32}")
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    app = App(args.reviewer)
+    app = App(args.reviewer, practice=args.practice)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(app))
     done = sum(1 for c in app.queue for j in JOB_IDS if (c, j) in app.store.rows)
-    log.info("Reviewer %r: %d CVs (%d pairs), %d already labelled -> %s",
+    log.info("%sReviewer %r: %d CVs (%d pairs), %d already labelled -> %s", "PRACTICE · " if app.practice else "",
              args.reviewer, len(app.queue), 3 * len(app.queue), done, app.store.path.relative_to(ROOT))
     log.info("Open http://127.0.0.1:%d  (Ctrl+C to stop)", args.port)
     try:

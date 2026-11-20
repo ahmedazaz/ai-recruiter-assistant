@@ -133,6 +133,36 @@ def test_cv_endpoints(server: str) -> None:
         assert get(f"{server}{path}")[0] == 404, path
 
 
+@pytest.fixture()
+def practice_server(tmp_labels: Path) -> Iterator[str]:
+    app = label_tool.App("tester", practice=True)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), label_tool.make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_address[1]}"
+    httpd.shutdown()
+
+
+def test_practice_mode_lists_only_calibration_cvs(practice_server: str) -> None:
+    state = json.loads(get(f"{practice_server}/api/state")[2])
+    assert state["practice"] is True
+    assert sorted(q["cv_id"] for q in state["queue"]) == ["P001", "P002", "P003"]
+    assert get(f"{practice_server}/cv/P001")[1] == "application/pdf"
+    assert "Clara Jensen" in get(f"{practice_server}/cv/P002")[2].decode()
+    assert get(f"{practice_server}/cv/C043")[0] == 404, "benchmark CVs are not served in practice mode"
+
+
+def test_practice_labels_are_kept_separate(practice_server: str, tmp_labels: Path) -> None:
+    assert post(f"{practice_server}/api/label", {"cv_id": "P001", "job_id": "J3", "label": 3}) == 200
+    assert post(f"{practice_server}/api/label", {"cv_id": "C043", "job_id": "J1", "label": 1}) == 400
+    assert read_labels(tmp_labels / "calibration" / "labels_tester.csv")[0]["cv_id"] == "P001"
+    assert not (tmp_labels / "labels_tester.csv").exists(), "practice must not touch the real labels file"
+
+
+def test_normal_mode_rejects_practice_cvs(server: str) -> None:
+    assert post(f"{server}/api/label", {"cv_id": "P001", "job_id": "J1", "label": 1}) == 400
+    assert get(f"{server}/cv/P001")[0] == 404
+
+
 def test_never_reads_hidden_gold_files(tmp_labels: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Blindness: a full session must not open anything under eval/gold/."""
     real_open = builtins.open
