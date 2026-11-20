@@ -94,8 +94,27 @@ let S = null, idx = 0, active = "J1", openedAt = Date.now();
 const $ = (id) => document.getElementById(id);
 const key = (cv, job) => `${cv}|${job}`;
 
+function fatal(html) {
+  document.body.innerHTML = `<div style="max-width:640px;margin:60px auto;padding:24px;background:#fff;
+    border:1px solid #d9dde3;border-radius:8px;font:15px/1.6 -apple-system,Arial,sans-serif">${html}</div>`;
+}
+
 async function load() {
-  S = await (await fetch("/api/state")).json();
+  const cmd = "<pre style='background:#f3f4f6;padding:10px;border-radius:6px'>cd ~/Desktop/ai-recruiter-assistant\n" +
+              "uv run eval/label_tool.py --reviewer primary --practice</pre>";
+  if (!location.protocol.startsWith("http")) {  // file:, data:, etc. = opened without the server
+    return fatal("<h2>This page needs the labelling server</h2><p>It was opened as a file, so it cannot load CVs or " +
+                 "save labels. Start the server in a terminal:</p>" + cmd +
+                 "<p>Then open <a href='http://127.0.0.1:8765'>http://127.0.0.1:8765</a> " +
+                 "(drop <code>--practice</code> for the real labelling).</p>");
+  }
+  try {
+    const r = await fetch("/api/state");
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    S = await r.json();
+  } catch (e) {
+    return fatal(`<h2>Cannot reach the labelling server</h2><p>${e}</p><p>Is it still running? Start it with:</p>${cmd}`);
+  }
   $("who").textContent = `reviewer: ${S.reviewer}`;
   if (S.practice) {
     $("who").insertAdjacentHTML("afterend",
