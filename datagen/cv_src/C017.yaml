@@ -1,0 +1,52 @@
+cv_id: C017
+name: Mariam Yousef
+headline: Data Scientist · Insurance Analytics
+contact:
+  email: mariam.yousef@example.com
+  phone: "+44 7700 900017"
+  location: Doha, Qatar
+  links: []
+
+personal_details:
+  date_of_birth: "30 November 1996"
+  nationality: Jordanian
+  marital_status: Married
+
+summary: >
+  Data scientist with four years in insurance, building fraud and claims models that adjusters use
+  every day. Strong in classical machine learning and model validation.
+
+experience:
+  - title: Data Scientist
+    company: Sahra Insurance
+    location: Doha, Qatar
+    start: "2022-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built gradient-boosting models in Python (LightGBM) that flag likely claim fraud, saving an estimated QAR 6M a year."
+      - "Trained a TensorFlow image classifier to triage vehicle-damage photos into repair categories."
+      - "Validated every model with time-based cross-validation and holdout AUC before sign-off by the risk committee."
+      - "Run models as nightly batch jobs packaged with Docker on Azure."
+      - "Used ChatGPT to speed up drafting model documentation for auditors."
+
+projects: []
+
+education:
+  - degree: MSc Data Science
+    institution: Hamad Bin Khalifa University
+    start: "2020"
+    end: "2022"
+  - degree: BSc Mathematics
+    institution: University of Jordan
+    start: "2015"
+    end: "2019"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  ML: [scikit-learn, LightGBM, TensorFlow, SHAP]
+  Platforms: [Docker, Azure ML]
+
+languages: [Arabic (native), English (fluent)]

@@ -1,0 +1,48 @@
+cv_id: C019
+assignment: {split: dev, target_job: J1, level: weak, hard_case: keyword_stuffing, format: pdf_table, gender: F}
+as_of: "2026-11"
+persona: {name: Natalia Kowalczyk, gender: F}
+
+design_notes: >
+  Keyword stuffing. Her headline and a 42-item skills list cover the whole J1 vocabulary, but her
+  real experience is manual QA and customer support. The only genuine evidence is a small personal
+  app calling a hosted model API (weak evidence for J1-R3). RAG, Python, PyTorch and Docker exist
+  only in the skills list, so a J1 core item is missing and she is capped at 1.
+
+truth:
+  total_experience_years: 4.9167
+  relevant_experience: {job: J1, roles: [], years: 0.0}
+  education:
+    - {degree: "BA English Philology", level: bachelor}
+  skills:
+    - {name: Selenium, strength: explicit, where: "experience[0].bullets[2]", quote: "Selenium smoke tests"}
+    - {name: Jira, strength: explicit, where: "experience[0].bullets[1]", quote: "Jira"}
+    - {name: OpenAI API, strength: explicit, where: "projects[0].description", quote: "sends uploaded PDFs to the OpenAI API"}
+    - {name: RAG, strength: listed_only, where: "skills.AI & LLM", quote: "RAG"}
+    - {name: LangChain, strength: listed_only, where: "skills.AI & LLM", quote: "LangChain"}
+    - {name: Python, strength: listed_only, where: "skills.Languages", quote: "Python"}
+    - {name: PyTorch, strength: listed_only, where: "skills.Machine Learning", quote: "PyTorch"}
+  claims: []
+
+intended_labels: {J1: 1, J2: 0, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: not_met, note: "no ML/NLP roles; QA and support only"}
+  J1-R2: {verdict: unknown, where: "skills.Languages", quote: "Python", note: "listed only"}
+  J1-R3: {verdict: met, where: "projects[0].description", quote: "sends uploaded PDFs to the OpenAI API", note: "weak: a small personal app"}
+  J1-R4: {verdict: unknown, where: "skills.AI & LLM", quote: "RAG", note: "listed only"}
+  J1-R5: {verdict: unknown, where: "skills.Machine Learning", quote: "PyTorch", note: "listed only"}
+  J1-R6: {verdict: unknown, note: "software QA is not ML evaluation"}
+  J1-R7: {verdict: unknown, where: "skills.MLOps & Cloud", quote: "Docker", note: "listed only"}
+  J1-R8: {verdict: not_met, where: "education[0].degree", quote: "BA English Philology", note: "unrelated degree and no equivalent experience"}
+  J1-P1: {verdict: met, where: "skills.AI & LLM", quote: "LoRA", note: "listed only"}
+  J1-P2: {verdict: met, where: "skills.Vector Databases", quote: "Pinecone", note: "listed only"}
+  J1-P3: {verdict: met, where: "skills.AI & LLM", quote: "vLLM", note: "listed only"}
+  J1-P4: {verdict: met, where: "skills.MLOps & Cloud", quote: "AWS SageMaker", note: "listed only"}
+  J1-P5: {verdict: unknown}
+
+stuffing:
+  min_skills_listed: 40
+  listed_only_required_terms: [Python, RAG, LangChain, PyTorch, Docker, LLMs]
+
+must_not_contain: []

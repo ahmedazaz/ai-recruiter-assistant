@@ -1,0 +1,50 @@
+cv_id: C007
+name: Chloé Martin
+headline: Senior Graphic Designer · Brand & Packaging
+contact:
+  email: chloe.martin@example.com
+  phone: "+44 7700 900007"
+  location: Paris, France
+  links: [behance.net/chloemartin-example]
+
+summary: >
+  Designer with eight years of experience in brand identity, packaging and campaign visuals for
+  food and cosmetics brands. I care about systems that stay consistent across print and screen.
+
+experience:
+  - title: Senior Graphic Designer
+    company: Atelier Lumen
+    location: Paris, France
+    start: "2021-01"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Lead visual identity projects for 12 consumer brands, from moodboards to final brand guidelines."
+      - "Designed packaging for a 40-product organic skincare range, coordinating print proofs with suppliers."
+      - "Mentor two junior designers and run weekly creative reviews."
+  - title: Junior Designer
+    company: Studio Carmin
+    location: Lyon, France
+    start: "2018-09"
+    end: "2020-12"
+    employment_type: full_time
+    bullets:
+      - "Produced social-media visuals and print flyers for restaurant clients."
+      - "Prepared print-ready files and managed colour proofs."
+
+projects: []
+
+education:
+  - degree: BA Graphic Design
+    institution: École de Design Nantes Atlantique
+    start: "2015"
+    end: "2018"
+
+certifications: []
+
+skills:
+  Design: [Adobe Illustrator, Photoshop, InDesign, Figma]
+  Motion: [After Effects]
+  Print: [Prepress, Colour management]
+
+languages: [French (native), English (fluent), Spanish (basic)]

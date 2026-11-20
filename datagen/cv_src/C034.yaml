@@ -1,0 +1,47 @@
+cv_id: C034
+name: Khalid Nasser
+headline: Data Analyst · Hypermarket Retail
+contact:
+  email: khalid.nasser@example.com
+  phone: "+44 7700 900034"
+  location: Riyadh, Saudi Arabia
+  links: []
+
+personal_details:
+  date_of_birth: "2 February 1998"
+  nationality: Saudi
+  marital_status: Married
+
+summary: >
+  Data analyst at a hypermarket chain with three and a half years of experience. I help store
+  and commercial teams see what is selling, what is not, and why.
+
+experience:
+  - title: Data Analyst
+    company: Nakheel Hypermarkets
+    location: Riyadh, Saudi Arabia
+    start: "2023-06"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Develop Power BI dashboards for store sales, shrinkage and staffing across 22 hypermarkets."
+      - "Write SQL in SQL Server with window functions for week-over-week and year-over-year comparisons."
+      - "Use R to measure promotion uplift with t-tests and difference-in-differences."
+      - "Present findings to store managers and the commercial director every month."
+
+projects: []
+
+education:
+  - degree: BSc Mathematics
+    institution: King Abdulaziz University
+    start: "2017"
+    end: "2022"
+
+certifications: []
+
+skills:
+  Data: [SQL Server, R]
+  BI: [Power BI, DAX]
+  Methods: [Hypothesis testing, Difference-in-differences]
+
+languages: [Arabic (native), English (fluent)]

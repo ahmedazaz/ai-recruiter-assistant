@@ -1,0 +1,52 @@
+cv_id: C046
+name: Olivia Bennett
+headline: Senior Data Analyst · Retail Trading
+contact:
+  email: olivia.bennett@example.com
+  phone: "+44 7700 900046"
+  location: Leeds, United Kingdom
+  links: [linkedin.com/in/obennett-example]
+
+summary: >
+  Senior analyst with eight years in energy and retail. I run the trading analytics for a homeware
+  retailer and help buyers and the commercial director decide what to stock, price and promote.
+
+experience:
+  - title: Senior Data Analyst
+    company: Hearth & Home
+    location: Leeds, United Kingdom
+    start: "2021-01"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Own the Tableau dashboards for trading, stock cover and online conversion."
+      - "Write advanced SQL in Snowflake with window functions, CTEs and incremental logic."
+      - "Maintain dbt models for the trading data mart with the analytics engineer."
+      - "Run and analyse A/B tests on the website and in-store pricing using hypothesis tests and Bayesian methods."
+      - "Use Python (pandas) for ad-hoc analysis and to automate weekly checks."
+      - "Present weekly trading insights to the commercial director and buyers."
+  - title: Data Analyst
+    company: Lumen Energy
+    location: Sheffield, United Kingdom
+    start: "2018-07"
+    end: "2020-12"
+    employment_type: full_time
+    bullets:
+      - "Built Excel and Power BI reports on household energy consumption."
+
+projects: []
+
+education:
+  - degree: BSc Statistics
+    institution: University of Sheffield
+    start: "2015"
+    end: "2018"
+
+certifications: []
+
+skills:
+  Data: [SQL, Snowflake, dbt, Python (pandas)]
+  BI: [Tableau, Power BI, Excel]
+  Methods: [A/B testing, Bayesian analysis]
+
+languages: [English (native), French (intermediate)]

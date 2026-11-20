@@ -1,0 +1,51 @@
+cv_id: C021
+name: Jonas Weber
+headline: Data Analyst | SQL | Python | Power BI | Tableau | Statistics | Machine Learning
+contact:
+  email: jonas.weber@example.com
+  phone: "+44 7700 900021"
+  location: Cologne, Germany
+  links: [linkedin.com/in/jweber-example]
+
+personal_details:
+  date_of_birth: "17 July 1994"
+  nationality: German
+  marital_status: Single
+
+summary: >
+  Numbers-driven sales professional moving into data analytics. Proven record of exceeding targets
+  and a passion for turning information into decisions.
+
+experience:
+  - title: Sales Executive
+    company: Rheinwerk Office Supplies
+    location: Cologne, Germany
+    start: "2021-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Manage 120 business accounts and grew territory revenue by 18% in 2025."
+      - "Track pipeline and monthly targets in Excel and Salesforce reports."
+      - "Present quarterly sales reviews to the regional sales director with recommendations on which accounts to prioritise."
+
+projects:
+  - name: Bike-share case study
+    description: "Capstone for an online analytics certificate: explored a public bike-share dataset in spreadsheets and wrote up usage patterns."
+
+education:
+  - degree: BA Business Administration
+    institution: University of Cologne
+    start: "2016"
+    end: "2020"
+
+certifications:
+  - Google Data Analytics Professional Certificate (2025)
+
+skills:
+  Analytics: [SQL, Python, pandas, NumPy, R, Statistics, A/B testing, Hypothesis Testing, Regression, Machine Learning, Time Series Forecasting, Data Mining]
+  BI & Visualisation: [Power BI, Tableau, Looker, Qlik, Matplotlib, Seaborn, Excel, Google Sheets]
+  Data Platforms: [BigQuery, Snowflake, Redshift, dbt, Airflow, Spark, Databricks, PostgreSQL, MySQL]
+  Business: [Salesforce, CRM, KPI Reporting, Stakeholder Management, Storytelling, Agile, Scrum]
+  Other: [Jira, Confluence, Git, Jupyter, VS Code]
+
+languages: [German (native), English (fluent)]

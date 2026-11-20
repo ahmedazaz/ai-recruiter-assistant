@@ -98,11 +98,52 @@ uv run --no-project --python 3.12 datagen/check_jobs.py
 The validator checks that every quote appears verbatim in the job description and that every
 bullet is covered. It caught all 7 kinds of deliberately injected error.
 
+## CV files
+
+| File | Visible to | Content |
+|---|---|---|
+| `datagen/cv_src/Cxxx.yaml` | Generator only | Structured CV content (sections, dated roles with `employment_type`). It is rendered to PDF/DOCX |
+| `data/cvs/Cxxx.pdf` / `.docx` | System, reviewers | The rendered CV, the only thing the system reads |
+| `eval/gold/cv_specs/Cxxx.yaml` | Evaluation only | Hidden truth: assignment, true experience years, skills with evidence strength (`explicit` / `paraphrased` / `listed_only`) and a verbatim quote at an exact path, per-requirement verdicts for the target job, intended labels, forbidden terms |
+
+Extraction gold for a CV = every item in its skills section ∪ the skills in `truth.skills`.
+Evidence strengths: `explicit`, `paraphrased`, `listed_only` (skills list only) and `coursework`
+(education details only).
+
+Validate every CV against its spec with:
+
+```bash
+uv run datagen/check_cvs.py
+```
+
+The checker verifies the quotes and paths, recomputes the years from the dates (internships count
+at half), checks forbidden terms, enforces hard-case invariants, and confirms that each intended
+label agrees with the rubric applied to the verdicts. It caught all 12 kinds of deliberately
+injected error.
+
+A full run (no arguments) also runs **dataset-level checks**: every planned CV has a spec and a
+source, names, emails and phones are unique, and the paraphrase share meets the brief Q10 target.
+
+**Paraphrase share (measured, not claimed):** a CV counts if at least one *skill* requirement of its
+target job is evidenced by a quote that contains none of that requirement's gold `any_of` terms.
+Degrees and company names are excluded because they are ordinary wording. Result: **30/50 CVs (60%)**,
+against a target of ≥ 40%. All five synonym CVs carry 2–6 such paraphrased requirements each.
+
+### Final composition (generator's intended labels)
+
+These are used only for disagreement analysis. Human labels are the ground truth.
+
+| | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| J1 | 33 | 5 | 7 | 5 |
+| J2 | 25 | 13 | 7 | 5 |
+| J3 | 33 | 8 | 6 | 3 |
+
 ## Remaining Phase 3 steps
 
 1. ~~Job descriptions and gold requirements.~~ ✅
 2. ~~Labelling rubric.~~ ✅ See [eval/labels/RUBRIC.md](../eval/labels/RUBRIC.md).
-3. 50 hidden specs, then the CV text.
+3. ~~50 hidden specs, then the CV text.~~ ✅ All 50 pass `check_cvs.py`, including the dataset checks.
 4. Rendering to PDF/DOCX, plus checks that every CV matches its spec.
 5. Labelling tool.
 6. Blind labelling (primary reviewer: all 150 pairs; second reviewer: 30 pairs).

@@ -1,0 +1,40 @@
+cv_id: C027
+assignment: {split: test, target_job: J3, level: good, hard_case: none, format: pdf_two_column, gender: M}
+as_of: "2026-11"
+persona: {name: Ethan Walker, gender: M}
+
+design_notes: >
+  Ordinary good J3 candidate. Strong technical evidence (SQL with window functions, Tableau,
+  A/B tests, forecasting, Snowflake), but nothing shows him presenting or explaining insights to
+  people. J3-R6 is unverified, so he is good, not strong.
+
+truth:
+  total_experience_years: 3.75
+  relevant_experience: {job: J3, roles: [0], years: 3.75}
+  education:
+    - {degree: "BSc Economics", level: bachelor}
+  skills:
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[0]", quote: "Write SQL with window functions in Snowflake"}
+    - {name: Tableau, strength: explicit, where: "experience[0].bullets[1]", quote: "Build Tableau dashboards"}
+    - {name: A/B testing, strength: explicit, where: "experience[0].bullets[2]", quote: "Ran A/B tests"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[3]", quote: "Python (statsmodels)"}
+    - {name: Forecasting, strength: explicit, where: "experience[0].bullets[3]", quote: "monthly churn forecasts"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 2}
+
+verdicts:
+  J3-R1: {verdict: met, note: "3.75 yrs as data analyst"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "SQL with window functions"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Build Tableau dashboards"}
+  J3-R4: {verdict: met, where: "experience[0].bullets[3]", quote: "Python (statsmodels)"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "evaluated them with t-tests and confidence intervals"}
+  J3-R6: {verdict: unknown, note: "no evidence of presenting or explaining insights"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Economics"}
+  J3-P1: {verdict: met, where: "experience[0].bullets[0]", quote: "Snowflake"}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: met, where: "experience[0].bullets[3]", quote: "Built monthly churn forecasts"}
+  J3-P4: {verdict: unknown}
+  J3-P5: {verdict: unknown}
+
+must_not_contain: [presented, presenting, presentation, presentations, stakeholder, stakeholders, communicated, communicating, briefed, explained]

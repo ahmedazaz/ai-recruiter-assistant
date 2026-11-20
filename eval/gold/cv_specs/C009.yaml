@@ -1,0 +1,40 @@
+cv_id: C009
+assignment: {split: test, target_job: J2, level: weak, hard_case: none, format: pdf_two_column, gender: F}
+as_of: "2026-11"
+persona: {name: María González, gender: F}
+
+design_notes: >
+  Ordinary weak J2 candidate. She has the right stack (Python, Django REST, SQL), but only 1.75
+  years of experience (internship at half), which is more than a year below the minimum, and no
+  evidence of Docker/CI/CD or testing.
+
+truth:
+  total_experience_years: 1.75
+  relevant_experience: {job: J2, roles: [0, 1], years: 1.75}
+  education:
+    - {degree: "BSc Computer Engineering", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[0].bullets[0]", quote: "in Python"}
+    - {name: Django, strength: explicit, where: "experience[0].bullets[0]", quote: "Build Django views and REST endpoints"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Write SQL queries"}
+    - {name: MySQL, strength: explicit, where: "experience[0].bullets[1]", quote: "MySQL"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 1, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: not_met, note: "1.75 yrs from dates, more than 1 yr below the minimum"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "REST endpoints"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Write SQL queries and Django ORM models on MySQL"}
+  J2-R5: {verdict: unknown}
+  J2-R6: {verdict: unknown}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Computer Engineering"}
+  J2-P1: {verdict: unknown}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: unknown}
+
+must_not_contain: [Docker, pytest, CI/CD]

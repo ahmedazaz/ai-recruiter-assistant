@@ -1,0 +1,23 @@
+cv_id: C003
+assignment: {split: test, target_job: "-", level: none, hard_case: irrelevant_python, format: docx_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Lukas Brenner, gender: M}
+
+design_notes: >
+  Hard negative. A mechanical engineer who genuinely uses Python, but only to automate simulations.
+  He shares the word "Python" with all three jobs and should rank at the bottom for each.
+
+truth:
+  total_experience_years: 6.9167
+  relevant_experience: {job: "-", roles: [], years: 0.0}
+  education:
+    - {degree: "BEng Mechanical Engineering", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[0].bullets[2]", quote: "Wrote Python scripts to batch-run ANSYS simulations"}
+    - {name: SolidWorks, strength: explicit, where: "experience[0].bullets[0]", quote: "SolidWorks"}
+    - {name: ANSYS, strength: explicit, where: "experience[0].bullets[1]", quote: "ANSYS Mechanical"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 0}
+
+must_not_contain: []

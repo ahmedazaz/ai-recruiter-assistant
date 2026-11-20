@@ -1,0 +1,58 @@
+cv_id: C020
+name: Wanjiru Kamau
+headline: Machine Learning Engineer · Education Technology
+contact:
+  email: wanjiru.kamau@example.com
+  phone: "+44 7700 900020"
+  location: Nairobi, Kenya
+  links: [github.com/wkamau-example]
+
+summary: >
+  Former physics teacher who taught herself machine learning and now builds AI tutors for
+  students in East Africa. Seven years in the classroom taught me to care about whether an
+  answer is actually right.
+
+experience:
+  - title: Machine Learning Engineer
+    company: Somo AI
+    location: Nairobi, Kenya
+    start: "2024-03"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built a Swahili-English homework helper: RAG over 4,000 curriculum pages with hybrid BM25 and embedding search, and answers grounded in the cited pages."
+      - "Constrained an LLM to return step-by-step solutions as JSON that the mobile app renders directly."
+      - "Fine-tuned a small multilingual model with LoRA in PyTorch to grade short written answers."
+      - "Built an evaluation set of 600 teacher-graded answers and measure agreement with teachers before every release."
+      - "Write the backend in Python and ship it as Docker containers on GCP."
+  - title: Physics and Mathematics Teacher
+    company: Riverside Academy
+    location: Nairobi, Kenya
+    start: "2017-01"
+    end: "2023-12"
+    employment_type: full_time
+    bullets:
+      - "Taught physics and mathematics to 180 students a year and raised national exam pass rates by 14 points."
+      - "Built the school's first online quiz bank used across three departments."
+
+projects:
+  - name: swahili-normalise
+    description: "Open-source text-normalisation library for Swahili NLP that I maintain (1.2k GitHub stars)."
+
+education:
+  - degree: BEd Science (Physics and Mathematics)
+    institution: Kenyatta University
+    start: "2012"
+    end: "2016"
+
+certifications:
+  - Practical Deep Learning for Coders (fast.ai, self-study)
+  - Hugging Face NLP Course (self-study)
+
+skills:
+  Languages: [Python, SQL]
+  ML: [PyTorch, Hugging Face Transformers, LoRA]
+  Retrieval: [BM25, sentence-transformers]
+  Infrastructure: [Docker, GCP, FastAPI]
+
+languages: [Swahili (native), English (fluent), Kikuyu (native)]

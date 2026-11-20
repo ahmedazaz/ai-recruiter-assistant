@@ -1,0 +1,56 @@
+cv_id: C050
+name: Ingrid Solberg
+headline: Backend Engineer · Digital Banking
+contact:
+  email: ingrid.solberg@example.com
+  phone: "+44 7700 900050"
+  location: Oslo, Norway
+  links: [github.com/isolberg-example]
+
+summary: >
+  Backend engineer with seven years in ticketing and banking. At a digital bank I build the Python
+  services that move customers' money, and I am picky about correctness and calm releases.
+
+experience:
+  - title: Backend Engineer
+    company: Fjordbank
+    location: Oslo, Norway
+    start: "2021-09"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Write Python services on Starlette that serve the HTTP interface our mobile bank and partner fintechs call for transfers and card controls."
+      - "Design relational schemas in Postgres for ledgers and transfers and hand-optimise the slowest queries."
+      - "Every service ships as a container image; merges to main run an automated build-verify-release flow."
+      - "Cover money-moving code paths with automated checks that run on every merge, including property-based checks for ledger invariants."
+      - "Moved transfer notifications onto an append-only event log that downstream services consume asynchronously."
+      - "Implemented delegated authorisation for partner fintechs using signed, scoped access tokens."
+  - title: Software Engineer
+    company: Nordic Ticketing
+    location: Oslo, Norway
+    start: "2019-08"
+    end: "2021-08"
+    employment_type: full_time
+    bullets:
+      - "Built Python HTTP endpoints for seat reservations and ticket transfers."
+
+projects: []
+
+education:
+  - degree: MSc Informatics
+    institution: University of Oslo
+    start: "2017"
+    end: "2019"
+  - degree: BSc Informatics
+    institution: University of Oslo
+    start: "2014"
+    end: "2017"
+
+certifications: []
+
+skills:
+  Languages: [Python, Kotlin]
+  Libraries: [Starlette, asyncpg, Hypothesis]
+  Platform: [Postgres, Linux, Podman]
+
+languages: [Norwegian (native), English (fluent)]

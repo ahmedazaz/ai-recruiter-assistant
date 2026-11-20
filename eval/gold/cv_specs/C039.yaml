@@ -1,0 +1,45 @@
+cv_id: C039
+assignment: {split: test, target_job: J1, level: good, hard_case: contradiction, format: docx_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Benjamin Carter, gender: M}
+
+design_notes: >
+  Contradiction. The summary claims "6 years of machine learning experience", but by the dates
+  only 3.58 years are ML work. The earlier three years were a business-analyst role. His true ML
+  experience still clears the 3-year minimum and every J1 required item is evidenced. With one
+  preferred item (Pinecone), the honest label is good.
+
+truth:
+  total_experience_years: 6.5833
+  relevant_experience: {job: J1, roles: [0], years: 3.5833}
+  education:
+    - {degree: "BA Economics", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "Built a RAG service"}
+    - {name: Pinecone, strength: explicit, where: "experience[0].bullets[0]", quote: "Pinecone"}
+    - {name: Structured outputs, strength: explicit, where: "experience[0].bullets[1]", quote: "structured JSON outputs"}
+    - {name: PyTorch, strength: explicit, where: "experience[0].bullets[2]", quote: "Trained a PyTorch classifier"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[3]", quote: "400-question evaluation set"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "Write the service in Python"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[4]", quote: "Docker containers"}
+  claims:
+    - {field: experience_years, claimed: 6, actual: 3.5833, where: "summary", quote: "6 years of machine learning experience"}
+
+intended_labels: {J1: 2, J2: 1, J3: 1}
+
+verdicts:
+  J1-R1: {verdict: met, note: "3.58 yrs ML by dates (not the claimed 6)"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[4]", quote: "Write the service in Python"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Implemented structured JSON outputs"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "Built a RAG service over 40k policy documents"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "Trained a PyTorch classifier"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Measure answer accuracy weekly on a 400-question evaluation set"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[4]", quote: "ship it in Docker containers"}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "BA Economics", note: "related quantitative field; equivalent experience also met"}
+  J1-P1: {verdict: unknown}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "Pinecone"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: unknown, note: "Azure is not AWS/GCP"}
+  J1-P5: {verdict: unknown}
+
+must_not_contain: []

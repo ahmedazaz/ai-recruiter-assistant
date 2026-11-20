@@ -1,0 +1,43 @@
+cv_id: C013
+name: Karim Benali
+headline: Backend Developer · Node.js & TypeScript
+contact:
+  email: karim.benali@example.com
+  phone: "+44 7700 900013"
+  location: Casablanca, Morocco
+  links: [github.com/kbenali-example]
+
+summary: >
+  Backend developer with four years of experience building marketplace APIs in Node.js and
+  TypeScript. I like small services, fast feedback loops and well-documented endpoints.
+
+experience:
+  - title: Backend Developer
+    company: Souqly
+    location: Casablanca, Morocco
+    start: "2022-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build REST APIs in Node.js and TypeScript (Express) for a marketplace with 200k monthly users."
+      - "Model product, seller and order data in MongoDB, including aggregation pipelines for seller reports."
+      - "Write Jest unit tests, run builds in GitHub Actions and ship Docker images to DigitalOcean."
+      - "Integrated a local payment gateway for cash-on-delivery and card payments."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: Université Hassan II de Casablanca
+    start: "2018"
+    end: "2022"
+
+certifications: []
+
+skills:
+  Languages: [TypeScript, JavaScript]
+  Backend: [Node.js, Express, NestJS]
+  Data: [MongoDB, Redis]
+  Tooling: [Docker, GitHub Actions, Jest]
+
+languages: [Arabic (native), French (fluent), English (professional)]

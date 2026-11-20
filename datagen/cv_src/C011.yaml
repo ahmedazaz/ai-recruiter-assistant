@@ -1,0 +1,54 @@
+cv_id: C011
+name: Grace Mensah
+headline: Backend Developer (Python)
+contact:
+  email: grace.mensah@example.com
+  phone: "+44 7700 900311"
+  location: Dubai, United Arab Emirates
+  links: [github.com/gmensah-example]
+
+summary: >
+  Backend developer with five years of experience building Python web services for e-commerce and
+  logistics companies. I like clean data models, fast queries and boring, reliable deployments.
+
+experience:
+  - title: Backend Developer
+    company: Dunecart
+    location: Dubai, United Arab Emirates
+    start: "2023-02"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build and maintain REST APIs in Django REST Framework that serve the mobile app and the seller portal (about 1.5 million requests per day)."
+      - "Designed the PostgreSQL schema for the returns and refunds module and added composite indexes to slow queries, cutting p95 latency from 900 ms to 180 ms."
+      - "Containerised four services with Docker and set up GitHub Actions workflows that build images and deploy them to staging on every merge."
+      - "Integrated payment-provider webhooks for card refunds and built a job that reconciles failed callbacks."
+      - "Moved order-confirmation emails to a Celery task queue backed by Redis, removing 400 ms from checkout."
+  - title: Junior Python Developer
+    company: Swiftline Logistics
+    location: Accra, Ghana
+    start: "2021-08"
+    end: "2023-01"
+    employment_type: full_time
+    bullets:
+      - "Developed internal Flask APIs for tracking parcels across 12 warehouses."
+      - "Wrote SQL reports on late deliveries for the operations team."
+      - "Took part in code reviews and fixed production incidents during on-call weeks."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: University of Ghana
+    start: "2017"
+    end: "2021"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  Frameworks: [Django, Django REST Framework, Flask]
+  Data: [PostgreSQL, Redis]
+  Tooling: [Docker, GitHub Actions, Celery, Git, Linux]
+
+languages: [English (native), Twi (native)]

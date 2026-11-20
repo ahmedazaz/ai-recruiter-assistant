@@ -1,0 +1,47 @@
+cv_id: C047
+name: Hye-jin Park
+headline: Digital Marketing Coordinator
+contact:
+  email: hyejin.park@example.com
+  phone: "+44 7700 900047"
+  location: Seoul, South Korea
+  links: []
+
+personal_details:
+  date_of_birth: "11 December 1998"
+  nationality: South Korean
+  marital_status: Single
+
+summary: >
+  Marketing coordinator at a cosmetics retailer who enjoys the numbers side of campaigns and
+  wants to move into analytics full time.
+
+experience:
+  - title: Digital Marketing Coordinator
+    company: Bloom Cosmetics
+    location: Seoul, South Korea
+    start: "2022-03"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Track campaign performance in Google Analytics and Excel for 40 product launches a year."
+      - "Prepare monthly marketing reports in Looker Studio for the brand team."
+      - "Ran email subject-line split tests in Mailchimp and kept the version with the higher open rate."
+      - "Present campaign results to the brand managers every month."
+
+projects: []
+
+education:
+  - degree: BA Business Administration
+    institution: Yonsei University
+    start: "2017"
+    end: "2021"
+
+certifications:
+  - Google Analytics Certification (2024)
+
+skills:
+  Marketing: [Google Analytics, Mailchimp, Meta Ads Manager]
+  Reporting: [Excel, Looker Studio]
+
+languages: [Korean (native), English (fluent)]

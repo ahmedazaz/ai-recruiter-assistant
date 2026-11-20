@@ -1,0 +1,56 @@
+cv_id: C033
+name: Zeynep Aydın
+headline: Senior Backend Engineer · Digital Wallets
+contact:
+  email: zeynep.aydin@example.com
+  phone: "+44 7700 900033"
+  location: Istanbul, Türkiye
+  links: [github.com/zaydin-example]
+
+personal_details:
+  date_of_birth: "9 May 1996"
+  nationality: Turkish
+  marital_status: Single
+
+summary: >
+  Backend engineer with seven years in e-commerce and fintech. I build the wallet APIs behind
+  millions of monthly transfers and I am the person who reads the slow-query log for fun.
+
+experience:
+  - title: Senior Backend Engineer
+    company: Kasa Pay
+    location: Istanbul, Türkiye
+    start: "2021-07"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Design Django REST Framework APIs in Python for wallet top-ups and peer-to-peer transfers."
+      - "Designed PostgreSQL schemas, wrote migrations and optimised queries for 30M wallet transactions a month."
+      - "Write tests with pytest and factory_boy; GitHub Actions builds and scans Docker images on every pull request."
+      - "Moved push and SMS notifications to Celery workers backed by Redis."
+      - "Run services on AWS ECS with structured logging and Datadog dashboards and alerts."
+  - title: Software Developer
+    company: Pazarix
+    location: Istanbul, Türkiye
+    start: "2019-09"
+    end: "2021-06"
+    employment_type: full_time
+    bullets:
+      - "Built Flask APIs for product search and seller onboarding."
+
+projects: []
+
+education:
+  - degree: BSc Computer Engineering
+    institution: Boğaziçi University
+    start: "2015"
+    end: "2019"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL, Go]
+  Frameworks: [Django REST Framework, Flask, Celery, pytest]
+  Infrastructure: [PostgreSQL, Redis, Docker, AWS ECS, GitHub Actions, Datadog]
+
+languages: [Turkish (native), English (fluent), German (basic)]

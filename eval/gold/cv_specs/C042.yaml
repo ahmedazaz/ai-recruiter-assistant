@@ -1,0 +1,41 @@
+cv_id: C042
+assignment: {split: test, target_job: J1, level: weak, hard_case: none, format: pdf_two_column, gender: M}
+as_of: "2026-11"
+persona: {name: Lucas Moreau, gender: M}
+
+design_notes: >
+  Ordinary weak J1 candidate. A strong ML engineer (PyTorch, evaluation, Docker, quantisation, a
+  master's), but in computer vision, with no LLM application or retrieval work. Two J1 core items
+  are missing, so he is capped at 1.
+
+truth:
+  total_experience_years: 4.8333
+  relevant_experience: {job: J1, roles: [0], years: 4.8333}
+  education:
+    - {degree: "MEng Computer Science (Computer Vision)", level: master}
+  skills:
+    - {name: PyTorch, strength: explicit, where: "experience[0].bullets[0]", quote: "Train PyTorch object-detection models"}
+    - {name: Quantisation, strength: explicit, where: "experience[0].bullets[1]", quote: "TensorRT and INT8 quantisation"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[2]", quote: "track mAP per release"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "Package inference in Docker"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "in Python"}
+  claims: []
+
+intended_labels: {J1: 1, J2: 0, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: met, note: "4.83 yrs ML (vision)"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[4]", quote: "Write the data and training pipelines in Python"}
+  J1-R3: {verdict: unknown, note: "no LLM application work"}
+  J1-R4: {verdict: unknown, note: "no retrieval work"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[0]", quote: "Train PyTorch object-detection models"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Build evaluation datasets from warehouse footage and track mAP per release"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[3]", quote: "Package inference in Docker"}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "MEng Computer Science (Computer Vision)"}
+  J1-P1: {verdict: unknown}
+  J1-P2: {verdict: unknown}
+  J1-P3: {verdict: met, where: "experience[0].bullets[1]", quote: "INT8 quantisation"}
+  J1-P4: {verdict: unknown}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MEng Computer Science (Computer Vision)"}
+
+must_not_contain: [RAG, LLM, LLMs, retrieval, prompt, prompts, language model, NLP]

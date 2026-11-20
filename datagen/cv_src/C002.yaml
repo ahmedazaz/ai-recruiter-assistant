@@ -1,0 +1,43 @@
+cv_id: C002
+name: Elena Petrova
+headline: Insights Analyst
+contact:
+  email: elena.petrova@example.com
+  phone: "+44 7700 900002"
+  location: Kraków, Poland
+  links: []
+
+summary: >
+  Analyst who likes questions with a number at the end. For three years I have helped a group of
+  outpatient clinics understand why patients miss appointments, and what actually changes that.
+
+experience:
+  - title: Insights Analyst
+    company: Meridian Health Clinics
+    location: Kraków, Poland
+    start: "2023-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Query the clinic group's Postgres warehouse daily, using OVER (PARTITION BY ...) clauses to compare each clinic's rolling monthly no-show rate."
+      - "Maintain interactive Tableau workbooks that clinic managers open every Monday to follow appointments, cancellations and revenue."
+      - "Ran split-run experiments on appointment-reminder messages and checked significance with permutation tests before recommending a change; the winning reminder cut no-shows by 11%."
+      - "Explain findings to clinic managers and the medical director in short written briefs and monthly review meetings."
+      - "Clean and reshape appointment data in R (tidyverse) before it reaches the warehouse."
+
+projects: []
+
+education:
+  - degree: BSc Mathematics
+    institution: Jagiellonian University
+    start: "2020"
+    end: "2023"
+
+certifications: []
+
+skills:
+  Data: [Postgres, R (tidyverse)]
+  Visualisation: [Tableau, ggplot2]
+  Office: [Excel]
+
+languages: [Polish (native), English (C1), Russian (B2)]

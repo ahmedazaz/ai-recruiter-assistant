@@ -1,0 +1,49 @@
+cv_id: C044
+name: Sarah Thompson
+headline: Junior Machine Learning Engineer
+contact:
+  email: sarah.thompson@example.com
+  phone: "+44 7700 900044"
+  location: Edinburgh, United Kingdom
+  links: [github.com/sthompson-example]
+
+summary: >
+  Junior ML engineer at an early-stage startup, a little over a year into my first full-time role.
+  Keen to learn how to take LLM features from prototype to something people rely on.
+
+experience:
+  - title: Junior Machine Learning Engineer
+    company: Pagewise
+    location: Edinburgh, United Kingdom
+    start: "2025-09"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Help build a RAG chatbot over the company's help docs using LangChain and Chroma."
+      - "Write prompts and the Python glue code for the document summarisation feature."
+      - "Fix bugs and add small features under the guidance of the lead engineer."
+  - title: Machine Learning Intern
+    company: Northlight Labs
+    location: Edinburgh, United Kingdom
+    start: "2024-06"
+    end: "2024-08"
+    employment_type: internship
+    bullets:
+      - "Labelled training data and ran notebooks for a sentiment model."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: University of Edinburgh
+    start: "2020"
+    end: "2024"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  LLM: [LangChain, Chroma, OpenAI API]
+  Tools: [Jupyter, Git]
+
+languages: [English (native)]

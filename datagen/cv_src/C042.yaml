@@ -1,0 +1,43 @@
+cv_id: C042
+name: Lucas Moreau
+headline: Computer Vision Engineer · Robotics
+contact:
+  email: lucas.moreau@example.com
+  phone: "+44 7700 900042"
+  location: Lyon, France
+  links: [github.com/lmoreau-example]
+
+summary: >
+  Computer vision engineer building perception for warehouse robots. Nearly five years of taking
+  detection models from research papers to devices on the warehouse floor.
+
+experience:
+  - title: Computer Vision Engineer
+    company: Optiscan Robotics
+    location: Lyon, France
+    start: "2022-02"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Train PyTorch object-detection models (YOLO, DETR) that let robots pick 3,000 product types."
+      - "Optimise models with TensorRT and INT8 quantisation to run at 30 FPS on edge devices."
+      - "Build evaluation datasets from warehouse footage and track mAP per release."
+      - "Package inference in Docker for the robots' Jetson devices."
+      - "Write the data and training pipelines in Python."
+
+projects: []
+
+education:
+  - degree: MEng Computer Science (Computer Vision)
+    institution: INSA Lyon
+    start: "2016"
+    end: "2021"
+
+certifications: []
+
+skills:
+  Languages: [Python, C++]
+  Vision: [PyTorch, OpenCV, TensorRT, YOLO]
+  Tools: [Docker, NVIDIA Jetson, Git]
+
+languages: [French (native), English (fluent)]

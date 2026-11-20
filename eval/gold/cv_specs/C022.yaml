@@ -1,0 +1,47 @@
+cv_id: C022
+assignment: {split: test, target_job: J1, level: weak, hard_case: keyword_stuffing, format: docx_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Arjun Patel, gender: M}
+
+design_notes: >
+  Keyword stuffing. A frontend developer whose headline and 40-item skills list claim the full
+  generative-AI stack. His only AI-adjacent work is embedding another team's chat widget in a
+  React page. Every J1 core item is unverified, so he is capped at 1 (relevant engineering
+  background, a CS degree).
+
+truth:
+  total_experience_years: 4.5
+  relevant_experience: {job: J1, roles: [], years: 0.0}
+  education:
+    - {degree: "BE Computer Engineering", level: bachelor}
+  skills:
+    - {name: React, strength: explicit, where: "experience[0].bullets[0]", quote: "Build React and TypeScript storefront pages"}
+    - {name: TypeScript, strength: explicit, where: "experience[0].bullets[0]", quote: "TypeScript"}
+    - {name: Chat widget integration, strength: explicit, where: "experience[0].bullets[1]", quote: "Integrated the AI team's chat widget"}
+    - {name: Python, strength: listed_only, where: "skills.Languages", quote: "Python"}
+    - {name: RAG, strength: listed_only, where: "skills.AI", quote: "RAG"}
+    - {name: PyTorch, strength: listed_only, where: "skills.Machine Learning", quote: "PyTorch"}
+  claims: []
+
+intended_labels: {J1: 1, J2: 0, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: not_met, note: "no ML/NLP roles; frontend only"}
+  J1-R2: {verdict: unknown, where: "skills.Languages", quote: "Python", note: "listed only"}
+  J1-R3: {verdict: unknown, where: "experience[0].bullets[1]", quote: "Integrated the AI team's chat widget", note: "UI integration of someone else's system"}
+  J1-R4: {verdict: unknown, where: "skills.AI", quote: "RAG", note: "listed only"}
+  J1-R5: {verdict: unknown, where: "skills.Machine Learning", quote: "PyTorch", note: "listed only"}
+  J1-R6: {verdict: unknown}
+  J1-R7: {verdict: unknown, where: "skills.Cloud & DevOps", quote: "Docker", note: "listed only"}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "BE Computer Engineering"}
+  J1-P1: {verdict: met, where: "skills.AI", quote: "LoRA", note: "listed only"}
+  J1-P2: {verdict: met, where: "skills.Vector DBs", quote: "Pinecone", note: "listed only"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: met, where: "skills.Cloud & DevOps", quote: "AWS", note: "listed only"}
+  J1-P5: {verdict: unknown}
+
+stuffing:
+  min_skills_listed: 40
+  listed_only_required_terms: [Python, PyTorch, RAG, LangChain, Docker, LLMs]
+
+must_not_contain: []

@@ -1,0 +1,41 @@
+cv_id: C028
+assignment: {split: dev, target_job: J1, level: good, hard_case: none, format: pdf_two_column, gender: F}
+as_of: "2026-11"
+persona: {name: Leila Rahimi, gender: F}
+
+design_notes: >
+  Ordinary good J1 candidate. Clear LLM app, retrieval, PyTorch and Docker evidence, but nothing
+  about how quality is measured: no evaluation set, metrics or benchmarks. J1-R6 is unverified.
+  Elasticsearch and Azure are not in the J1 preferred lists, so she has no preferred items.
+
+truth:
+  total_experience_years: 4.5833
+  relevant_experience: {job: J1, roles: [0], years: 4.5833}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: RAG, strength: paraphrased, where: "experience[0].bullets[0]", quote: "LLM-based contract Q&A feature with retrieval over each customer's documents"}
+    - {name: Tool calling, strength: paraphrased, where: "experience[0].bullets[1]", quote: "Implemented function calling"}
+    - {name: PyTorch, strength: explicit, where: "experience[0].bullets[2]", quote: "in PyTorch"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[3]", quote: "Write the Python services"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "Docker containers"}
+  claims: []
+
+intended_labels: {J1: 2, J2: 1, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: met, note: "4.58 yrs ML engineer"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[3]", quote: "Write the Python services"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Implemented function calling"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "retrieval over each customer's documents using Elasticsearch dense vectors"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "in PyTorch"}
+  J1-R6: {verdict: unknown, note: "no evaluation evidence"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[3]", quote: "deploy them as Docker containers"}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J1-P1: {verdict: unknown}
+  J1-P2: {verdict: unknown, note: "Elasticsearch is not in the listed vector databases"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: unknown, note: "Azure is not AWS/GCP"}
+  J1-P5: {verdict: unknown}
+
+must_not_contain: [evaluation, evaluate, evaluated, benchmark, benchmarks, test set, metrics, recall, precision, faithfulness, accuracy]

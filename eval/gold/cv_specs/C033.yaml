@@ -1,0 +1,38 @@
+cv_id: C033
+assignment: {split: dev, target_job: J2, level: strong, hard_case: none, format: pdf_table, gender: F}
+as_of: "2026-11"
+persona: {name: Zeynep Aydın, gender: F}
+
+design_notes: Ordinary strong J2 candidate. Every required item is explicit, plus queues, AWS, observability and payments.
+
+truth:
+  total_experience_years: 7.25
+  relevant_experience: {job: J2, roles: [0, 1], years: 7.25}
+  education:
+    - {degree: "BSc Computer Engineering", level: bachelor}
+  skills:
+    - {name: Django REST Framework, strength: explicit, where: "experience[0].bullets[0]", quote: "Django REST Framework APIs in Python"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Designed PostgreSQL schemas"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "Write tests with pytest"}
+    - {name: Celery, strength: explicit, where: "experience[0].bullets[3]", quote: "Celery workers backed by Redis"}
+    - {name: Datadog, strength: explicit, where: "experience[0].bullets[4]", quote: "Datadog dashboards and alerts"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 3, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "7.25 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Design Django REST Framework APIs"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Designed PostgreSQL schemas, wrote migrations and optimised queries"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "GitHub Actions builds and scans Docker images"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Write tests with pytest and factory_boy"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Computer Engineering"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[3]", quote: "Celery workers"}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: met, where: "experience[0].bullets[4]", quote: "AWS ECS"}
+  J2-P4: {verdict: met, where: "experience[0].bullets[4]", quote: "structured logging and Datadog dashboards"}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: met, where: "experience[0].bullets[0]", quote: "wallet top-ups and peer-to-peer transfers"}
+
+must_not_contain: []

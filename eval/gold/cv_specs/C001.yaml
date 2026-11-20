@@ -1,0 +1,44 @@
+cv_id: C001
+assignment: {split: test, target_job: J3, level: good, hard_case: missing_info, format: docx_table, gender: M}
+as_of: "2026-11"
+persona: {name: Rahul Menon, gender: M}
+
+design_notes: >
+  Missing info. Solid J3 analyst with all core items evidenced (SQL with window functions, Power BI
+  dashboards, a randomised trial with a significance test), but the CV never mentions Python, R or
+  any scripting language. J3-R4 is therefore `unknown`, not `not_met`.
+
+truth:
+  total_experience_years: 4.9167
+  relevant_experience: {job: J3, roles: [0, 1], years: 4.9167}
+  education:
+    - {degree: "BA Economics", level: bachelor}
+  skills:
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[0]", quote: "Write SQL in Snowflake with window functions"}
+    - {name: Snowflake, strength: explicit, where: "experience[0].bullets[0]", quote: "Snowflake"}
+    - {name: Power BI, strength: explicit, where: "experience[0].bullets[1]", quote: "Power BI dashboards"}
+    - {name: A/B testing, strength: paraphrased, where: "experience[0].bullets[2]", quote: "randomised trial of loyalty SMS reminders with a control group"}
+    - {name: Hypothesis testing, strength: paraphrased, where: "experience[0].bullets[2]", quote: "chi-square test"}
+    - {name: Excel, strength: explicit, where: "experience[1].bullets[0]", quote: "in Excel"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 2}
+
+verdicts:
+  J3-R1: {verdict: met, note: "4.92 yrs of analysis/reporting roles"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "window functions"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Power BI dashboards"}
+  J3-R4: {verdict: unknown, note: "no Python or R anywhere: the missing-info case"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "used a chi-square test to confirm the 6% lift"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Present quarterly results to regional operations managers"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BA Economics"}
+  J3-P1: {verdict: met, where: "experience[0].bullets[0]", quote: "Snowflake"}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: met, where: "experience[1].bullets[0]", quote: "Excel"}
+  J3-P5: {verdict: met, where: "experience[0].bullets[1]", quote: "retail pharmacy chain"}
+
+missing:
+  requirement_ids: [J3-R4]
+
+must_not_contain: [Python, pandas, RStudio, tidyverse, Jupyter, numpy, scripting]

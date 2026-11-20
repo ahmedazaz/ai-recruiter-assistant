@@ -1,0 +1,68 @@
+cv_id: C043
+assignment: {split: dev, target_job: J1, level: strong, hard_case: synonym, format: pdf_table, gender: F}
+as_of: "2026-11"
+persona: {name: Priya Raman, gender: F}
+
+design_notes: >
+  Strong J1 candidate whose CV never uses the JD's key phrases (RAG, LLM, vector search,
+  fine-tuning, offline metrics, structured outputs). Every capability is described in other
+  words. Keyword matching should under-rank her, while a semantic matcher should not.
+
+truth:
+  total_experience_years: 7.25
+  relevant_experience: {job: J1, roles: [0, 1], years: 7.25}
+  education:
+    - {degree: "MSc Artificial Intelligence", level: master}
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[0].bullets[5]", quote: "containerised Python service"}
+    - {name: RAG, strength: paraphrased, where: "experience[0].bullets[0]", quote: "the closest passages are handed to a generative language model that must cite them"}
+    - {name: Vector search, strength: paraphrased, where: "experience[0].bullets[1]", quote: "approximate nearest-neighbour search (HNSW) inside our Postgres cluster"}
+    - {name: Structured outputs, strength: paraphrased, where: "experience[0].bullets[2]", quote: "JSON-schema-constrained generation"}
+    - {name: Offline evaluation, strength: paraphrased, where: "experience[0].bullets[3]", quote: "nightly regression benchmark"}
+    - {name: Fine-tuning, strength: paraphrased, where: "experience[0].bullets[4]", quote: "low-rank adapters"}
+    - {name: Model serving, strength: paraphrased, where: "experience[0].bullets[5]", quote: "continuous-batching inference server"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[5]", quote: "Docker"}
+    - {name: AWS, strength: explicit, where: "experience[0].bullets[5]", quote: "AWS GPU instances"}
+    - {name: PyTorch, strength: explicit, where: "experience[1].bullets[0]", quote: "in PyTorch"}
+  claims: []
+
+intended_labels: {J1: 3, J2: 1, J3: 0}
+
+verdicts:   # target job J1
+  J1-R1: {verdict: met, note: "7.25 years from dates, all ML roles"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[5]", quote: "containerised Python service"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[2]", quote: "JSON-schema-constrained generation"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "segmented into clause-level passages, encoded as dense semantic representations"}
+  J1-R5: {verdict: met, where: "experience[1].bullets[0]", quote: "in PyTorch"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "golden test set of 1,200 annotated questions"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[5]", quote: "Docker"}
+  J1-R8: {verdict: met, where: "education[1].degree", quote: "BSc Computer Science"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "low-rank adapters"}
+  J1-P2: {verdict: met, where: "experience[0].bullets[1]", quote: "inside our Postgres cluster"}
+  J1-P3: {verdict: met, where: "experience[0].bullets[5]", quote: "continuous-batching inference server"}
+  J1-P4: {verdict: met, where: "experience[0].bullets[5]", quote: "AWS"}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MSc Artificial Intelligence"}
+
+must_not_contain:
+  - RAG
+  - retrieval-augmented
+  - retrieval augmented
+  - LLM
+  - LLMs
+  - large language model
+  - vector search
+  - vector database
+  - embeddings
+  - fine-tuning
+  - fine-tuned
+  - LoRA
+  - QLoRA
+  - vLLM
+  - quantisation
+  - quantization
+  - offline metrics
+  - tool calling
+  - structured outputs
+  - prompting
+  - pgvector

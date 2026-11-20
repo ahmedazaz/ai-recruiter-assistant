@@ -1,0 +1,60 @@
+cv_id: C040
+name: Arash Karimi
+headline: Postdoctoral Researcher in NLP · Retrieval & Language Models
+contact:
+  email: arash.karimi@example.com
+  phone: "+44 7700 900040"
+  location: Edinburgh, United Kingdom
+  links: [github.com/akarimi-example, "Google Scholar: A. Karimi (example)"]
+
+summary: >
+  NLP researcher moving to industry. Seven years of research on retrieval and language models,
+  with open-source systems that other labs build on.
+
+experience:
+  - title: Postdoctoral Research Associate, NLP Group
+    company: University of Edinburgh
+    location: Edinburgh, United Kingdom
+    start: "2023-01"
+    end: present
+    employment_type: academic
+    bullets:
+      - "Lead a project on retrieval-augmented generation for scientific literature: built the pipeline (chunking, dense retrieval with FAISS, cross-encoder reranking) and released it as open source."
+      - "Fine-tuned 7B models with LoRA in PyTorch on multi-GPU A100 nodes."
+      - "Designed a benchmark for citation faithfulness, now used for evaluation by three other research groups."
+      - "Built a public demo with structured JSON outputs and tool use, packaged with Docker for the university GPU cluster."
+      - "Supervise four MSc theses; all research code is written in Python."
+  - title: PhD Researcher
+    company: University of Edinburgh
+    location: Edinburgh, United Kingdom
+    start: "2019-10"
+    end: "2022-12"
+    employment_type: academic
+    bullets:
+      - "Thesis on cross-lingual dense retrieval; six papers at ACL, EMNLP and NAACL."
+
+projects: []
+
+education:
+  - degree: PhD Informatics (Natural Language Processing)
+    institution: University of Edinburgh
+    start: "2019"
+    end: "2022"
+  - degree: MSc Artificial Intelligence
+    institution: University of Edinburgh
+    start: "2018"
+    end: "2019"
+  - degree: BSc Computer Engineering
+    institution: Sharif University of Technology
+    start: "2013"
+    end: "2017"
+
+certifications: []
+
+skills:
+  Languages: [Python, C++]
+  ML & NLP: [PyTorch, Hugging Face Transformers, LoRA, DeepSpeed]
+  Retrieval: [FAISS, BM25, ColBERT]
+  Tools: [Docker, Slurm, Git]
+
+languages: [Persian (native), English (fluent)]

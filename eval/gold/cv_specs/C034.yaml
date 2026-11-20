@@ -1,0 +1,36 @@
+cv_id: C034
+assignment: {split: dev, target_job: J3, level: good, hard_case: none, format: pdf_two_column, gender: M}
+as_of: "2026-11"
+persona: {name: Khalid Nasser, gender: M}
+
+design_notes: Ordinary good J3 candidate. Every required item is evidenced (R instead of Python), but the only preferred item is retail.
+
+truth:
+  total_experience_years: 3.5
+  relevant_experience: {job: J3, roles: [0], years: 3.5}
+  education:
+    - {degree: "BSc Mathematics", level: bachelor}
+  skills:
+    - {name: Power BI, strength: explicit, where: "experience[0].bullets[0]", quote: "Develop Power BI dashboards"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Write SQL in SQL Server with window functions"}
+    - {name: R, strength: explicit, where: "experience[0].bullets[2]", quote: "Use R to measure promotion uplift"}
+    - {name: Hypothesis testing, strength: explicit, where: "experience[0].bullets[2]", quote: "t-tests and difference-in-differences"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 2}
+
+verdicts:
+  J3-R1: {verdict: met, note: "3.5 yrs data analyst"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[1]", quote: "with window functions"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Develop Power BI dashboards"}
+  J3-R4: {verdict: met, where: "experience[0].bullets[2]", quote: "Use R"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "measure promotion uplift with t-tests"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Present findings to store managers and the commercial director"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Mathematics"}
+  J3-P1: {verdict: unknown}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: unknown}
+  J3-P5: {verdict: met, where: "experience[0].company", quote: "Nakheel Hypermarkets"}
+
+must_not_contain: [Excel, BigQuery, Snowflake, Redshift, dbt, forecast, forecasting]

@@ -1,0 +1,49 @@
+cv_id: C012
+name: Viktor Novák
+headline: Backend Developer (Java / Spring)
+contact:
+  email: viktor.novak@example.com
+  phone: "+44 7700 900012"
+  location: Bratislava, Slovakia
+  links: []
+
+personal_details:
+  date_of_birth: "14 February 1996"
+  nationality: Slovak
+  marital_status: Single
+
+summary: >
+  Java backend developer in banking for almost six years. I build card-management services that
+  have to be correct, auditable and fast.
+
+experience:
+  - title: Backend Developer (Java)
+    company: Danubia Bank
+    location: Bratislava, Slovakia
+    start: "2021-03"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build Spring Boot REST APIs for the bank's card-management platform (card issuing, limits, blocking)."
+      - "Design Oracle and PostgreSQL schemas and write complex SQL for daily settlement reports."
+      - "Write JUnit and integration tests and maintain the Jenkins CI pipeline for six services."
+      - "Containerised the services with Docker and deployed them to OpenShift (Kubernetes)."
+      - "Integrated Kafka to publish card transaction events to the fraud-monitoring team."
+
+projects: []
+
+education:
+  - degree: BSc Applied Informatics
+    institution: Comenius University Bratislava
+    start: "2016"
+    end: "2020"
+
+certifications:
+  - Oracle Certified Professional, Java SE 17 Developer
+
+skills:
+  Languages: [Java, SQL, Kotlin]
+  Frameworks: [Spring Boot, Hibernate, JUnit]
+  Infrastructure: [PostgreSQL, Oracle, Kafka, Docker, OpenShift, Jenkins]
+
+languages: [Slovak (native), Czech (fluent), English (B2)]

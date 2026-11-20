@@ -1,0 +1,42 @@
+cv_id: C018
+assignment: {split: test, target_job: J1, level: strong, hard_case: none, format: pdf_table, gender: F}
+as_of: "2026-11"
+persona: {name: Isabella Rossi, gender: F}
+
+design_notes: Ordinary strong J1 candidate. Every required and preferred item is explicitly evidenced.
+
+truth:
+  total_experience_years: 7.9167
+  relevant_experience: {job: J1, roles: [0, 1], years: 7.9167}
+  education:
+    - {degree: "MSc Computer Engineering", level: master}
+    - {degree: "BSc Computer Engineering", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "RAG over 2M medical records"}
+    - {name: Weaviate, strength: explicit, where: "experience[0].bullets[0]", quote: "Weaviate"}
+    - {name: Tool calling, strength: explicit, where: "experience[0].bullets[1]", quote: "tool-calling agents"}
+    - {name: LoRA, strength: explicit, where: "experience[0].bullets[2]", quote: "with LoRA"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[3]", quote: "evaluation harness of 3,000 clinician-labelled questions"}
+    - {name: vLLM, strength: explicit, where: "experience[0].bullets[4]", quote: "vLLM"}
+    - {name: PyTorch, strength: explicit, where: "experience[1].bullets[0]", quote: "PyTorch sequence models"}
+    - {name: Python, strength: explicit, where: "experience[1].bullets[1]", quote: "Python feature pipelines"}
+  claims: []
+
+intended_labels: {J1: 3, J2: 1, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: met, note: "7.92 yrs applied NLP/ML"}
+  J1-R2: {verdict: met, where: "experience[1].bullets[1]", quote: "Python feature pipelines"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "tool-calling agents that query lab systems and return structured outputs"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "RAG over 2M medical records with hybrid search"}
+  J1-R5: {verdict: met, where: "experience[1].bullets[0]", quote: "Trained PyTorch sequence models"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "faithfulness and retrieval recall act as release gates"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[4]", quote: "containerised in Docker"}
+  J1-R8: {verdict: met, where: "education[1].degree", quote: "BSc Computer Engineering"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[2]", quote: "Fine-tuned Llama-family models with LoRA"}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "Weaviate"}
+  J1-P3: {verdict: met, where: "experience[0].bullets[4]", quote: "Serve models with vLLM"}
+  J1-P4: {verdict: met, where: "experience[0].bullets[4]", quote: "AWS EKS"}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MSc Computer Engineering"}
+
+must_not_contain: []

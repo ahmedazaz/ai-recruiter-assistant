@@ -1,0 +1,40 @@
+cv_id: C026
+assignment: {split: test, target_job: J2, level: strong, hard_case: none, format: pdf_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Mohammed Al-Farsi, gender: M}
+
+design_notes: Ordinary strong J2 candidate with explicit evidence for every required and preferred item, including payments.
+
+truth:
+  total_experience_years: 7.9167
+  relevant_experience: {job: J2, roles: [0, 1], years: 7.9167}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: FastAPI, strength: explicit, where: "experience[0].bullets[0]", quote: "design FastAPI services in Python"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Designed PostgreSQL schemas"}
+    - {name: Kafka, strength: explicit, where: "experience[0].bullets[2]", quote: "Publish payment events to Kafka"}
+    - {name: Kubernetes, strength: explicit, where: "experience[0].bullets[3]", quote: "Kubernetes (EKS)"}
+    - {name: OpenTelemetry, strength: explicit, where: "experience[0].bullets[4]", quote: "OpenTelemetry tracing"}
+    - {name: OAuth 2.0, strength: explicit, where: "experience[0].bullets[5]", quote: "OAuth 2.0 client-credentials flow"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[6]", quote: "pytest suites"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 3, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "7.92 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "design FastAPI services"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Designed PostgreSQL schemas for the ledger"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "Docker images built and tested in GitHub Actions"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[6]", quote: "Maintain pytest suites"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[2]", quote: "Kafka"}
+  J2-P2: {verdict: met, where: "experience[0].bullets[3]", quote: "Kubernetes (EKS)"}
+  J2-P3: {verdict: met, where: "experience[0].bullets[3]", quote: "on AWS"}
+  J2-P4: {verdict: met, where: "experience[0].bullets[4]", quote: "Prometheus and Grafana"}
+  J2-P5: {verdict: met, where: "experience[0].bullets[5]", quote: "OAuth 2.0"}
+  J2-P6: {verdict: met, where: "experience[0].bullets[0]", quote: "payments-authorisation team"}
+
+must_not_contain: []

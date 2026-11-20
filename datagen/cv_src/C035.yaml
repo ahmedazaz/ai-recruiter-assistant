@@ -1,0 +1,43 @@
+cv_id: C035
+name: Linh Nguyen
+headline: Growth Data Analyst · E-commerce
+contact:
+  email: linh.nguyen@example.com
+  phone: "+44 7700 900035"
+  location: Ho Chi Minh City, Vietnam
+  links: [github.com/lnguyen-example]
+
+summary: >
+  Growth analyst at a fast-growing online grocery marketplace. I sit between marketing and
+  product, and I turn funnel data into decisions every week.
+
+experience:
+  - title: Data Analyst
+    company: Lotus Mart Online
+    location: Ho Chi Minh City, Vietnam
+    start: "2025-06"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build Tableau dashboards for the marketing funnel and monthly order cohorts."
+      - "Write BigQuery SQL with window functions for cohort retention and repeat-purchase rates."
+      - "Analyse A/B tests on the checkout page with Python (pandas, SciPy) and report statistical significance and effect sizes."
+      - "Present weekly growth insights to the marketing and product leads."
+      - "Maintain dbt models for the orders data mart."
+
+projects: []
+
+education:
+  - degree: BSc Economics
+    institution: Saigon University of Economics
+    start: "2021"
+    end: "2025"
+
+certifications: []
+
+skills:
+  Data: [SQL, BigQuery, dbt, Python (pandas, SciPy)]
+  BI: [Tableau, Looker Studio]
+  Methods: [A/B testing, Cohort analysis]
+
+languages: [Vietnamese (native), English (fluent)]

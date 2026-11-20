@@ -1,0 +1,40 @@
+cv_id: C045
+assignment: {split: test, target_job: J2, level: good, hard_case: none, format: pdf_table, gender: F}
+as_of: "2026-11"
+persona: {name: Amira Saleh, gender: F}
+
+design_notes: >
+  Ordinary good J2 candidate. Every skill item is explicit, with AWS and OAuth 2.0 as preferred,
+  but she has 2.58 years of experience (within 1 year of the minimum), so she is good.
+
+truth:
+  total_experience_years: 2.5833
+  relevant_experience: {job: J2, roles: [0], years: 2.5833}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: FastAPI, strength: explicit, where: "experience[0].bullets[0]", quote: "Build FastAPI services in Python"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Design PostgreSQL schemas"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "Write pytest unit and integration tests"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "Ship Docker images through GitHub Actions"}
+    - {name: OAuth 2.0, strength: explicit, where: "experience[0].bullets[4]", quote: "OAuth 2.0 and JWT authentication"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 2, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: not_met, note: "2.58 yrs; within 1 yr of the minimum"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build FastAPI services"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Design PostgreSQL schemas"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "Ship Docker images through GitHub Actions"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Write pytest unit and integration tests"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J2-P1: {verdict: unknown}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: met, where: "experience[0].bullets[3]", quote: "to AWS"}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: met, where: "experience[0].bullets[4]", quote: "Implemented OAuth 2.0"}
+  J2-P6: {verdict: unknown}
+
+must_not_contain: []

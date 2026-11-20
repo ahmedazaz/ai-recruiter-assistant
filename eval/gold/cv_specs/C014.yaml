@@ -1,0 +1,50 @@
+cv_id: C014
+assignment: {split: dev, target_job: J3, level: weak, hard_case: contradiction, format: pdf_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Sara Al-Mutairi, gender: F}
+
+design_notes: >
+  Contradiction. The summary claims "5+ years" and "advanced SQL", but the dated roles show about
+  1.9 years of analysis work (1.75 yrs junior analyst + a 3-month internship counted at half).
+  The work bullets show only basic SQL and Excel reporting. Power BI, Tableau, Python and
+  statistics appear only in the skills list. A matcher that trusts the summary will over-rank
+  her. Also carries PII (date of birth, nationality, marital status) for the stripping tests.
+
+truth:
+  total_experience_years: 3.2917
+  relevant_experience: {job: J3, roles: [0, 2], years: 1.875}
+  education:
+    - {degree: "BSc Business Administration", level: bachelor}
+  skills:
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "SQL queries (SELECT, WHERE, GROUP BY)"}
+    - {name: Excel, strength: explicit, where: "experience[0].bullets[0]", quote: "Excel using pivot tables"}
+    - {name: Power BI, strength: listed_only, where: "skills.Tools", quote: "Power BI"}
+    - {name: Tableau, strength: listed_only, where: "skills.Tools", quote: "Tableau"}
+    - {name: Python, strength: listed_only, where: "skills.Tools", quote: "Python"}
+    - {name: Statistics, strength: listed_only, where: "skills.Analysis", quote: "Statistical Analysis"}
+  claims:
+    - {field: experience_years, claimed: 5, actual: 1.875, where: "summary", quote: "5+ years of experience"}
+    - {field: sql_level, claimed: advanced, actual: basic, where: "summary", quote: "Expert in advanced SQL"}
+
+intended_labels: {J1: 0, J2: 0, J3: 1}
+
+verdicts:   # target job J3
+  J3-R1: {verdict: not_met, note: "dates give 1.875 yrs of analysis work; the 5+ claim is contradicted"}
+  J3-R2: {verdict: unknown, where: "experience[0].bullets[1]", quote: "SELECT, WHERE, GROUP BY", note: "SQL shown, but only basic; 'advanced' is claimed, not evidenced"}
+  J3-R3: {verdict: unknown, where: "experience[2].bullets[0]", quote: "refreshing data sources", note: "refreshed existing Power BI reports; never built one"}
+  J3-R4: {verdict: unknown, where: "skills.Tools", quote: "Python", note: "listed only"}
+  J3-R5: {verdict: unknown, where: "skills.Analysis", quote: "Statistical Analysis", note: "listed only"}
+  J3-R6: {verdict: unknown, where: "experience[0].bullets[0]", quote: "for the store operations team", note: "produces reports, no evidence of presenting insights"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Business Administration", note: "related field"}
+  J3-P1: {verdict: unknown}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: met, where: "experience[0].bullets[0]", quote: "pivot tables"}
+  J3-P5: {verdict: met, where: "experience[0].company", quote: "Rawdah Home Furnishings", note: "retail employer"}
+
+must_not_contain:
+  - window function
+  - window functions
+  - A/B
+  - hypothesis
+  - dashboard built

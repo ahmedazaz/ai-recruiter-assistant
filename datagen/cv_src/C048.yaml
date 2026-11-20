@@ -1,0 +1,59 @@
+cv_id: C048
+name: Omar Haddad
+headline: Full-Stack & Cloud Engineer | Python | FastAPI | Kubernetes | AWS | Kafka | DevOps | AI
+contact:
+  email: omar.haddad@example.com
+  phone: "+44 7700 900148"
+  location: Amman, Jordan
+  links: [linkedin.com/in/omar-haddad-example]
+
+summary: >
+  Passionate, results-driven engineer with expertise across the full software lifecycle, from
+  microservices and event-driven architecture to cloud-native DevOps and AI. Quick learner who
+  thrives in fast-paced environments and loves new technologies.
+
+experience:
+  - title: Web Developer
+    company: Sandstone Digital
+    location: Amman, Jordan
+    start: "2023-06"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build and maintain WordPress websites for 15+ small-business clients, customising PHP themes and plugins."
+      - "Write MySQL queries to export order and contact-form data for clients every month."
+      - "Improved page load times by compressing images and enabling caching plugins."
+      - "Handle hosting migrations and DNS changes through cPanel."
+  - title: IT Support Technician
+    company: Al-Noor Trading
+    location: Amman, Jordan
+    start: "2021-09"
+    end: "2023-05"
+    employment_type: full_time
+    bullets:
+      - "Provided first-line support for 80 staff: laptops, printers, email accounts and network issues."
+      - "Wrote small batch scripts to automate new user-account setup."
+
+projects:
+  - name: To-Do App
+    description: "A to-do list web app built with HTML, CSS and JavaScript, hosted on GitHub Pages."
+
+education:
+  - degree: BSc Management Information Systems
+    institution: Petra Valley University
+    start: "2017"
+    end: "2021"
+
+certifications:
+  - AWS Certified Cloud Practitioner (2024)
+
+skills:
+  Languages: [Python, JavaScript, TypeScript, PHP, Go, Java, SQL, Bash]
+  Backend: [FastAPI, Django, Flask, Node.js, Express, GraphQL, REST, gRPC, Microservices]
+  Data & Messaging: [PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, Kafka, RabbitMQ]
+  DevOps & Cloud: [Docker, Kubernetes, Helm, Terraform, Ansible, Jenkins, GitHub Actions, CI/CD, AWS, Azure, GCP, Prometheus, Grafana, OpenTelemetry]
+  Testing: [pytest, Jest, Selenium, TDD]
+  Security: [OAuth 2.0, JWT]
+  AI: [Machine Learning, TensorFlow, PyTorch, LLMs, RAG, LangChain]
+
+languages: [Arabic (native), English (professional)]

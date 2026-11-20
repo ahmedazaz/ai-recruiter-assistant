@@ -1,0 +1,39 @@
+cv_id: C023
+assignment: {split: dev, target_job: J3, level: weak, hard_case: none, format: pdf_two_column, gender: M}
+as_of: "2026-11"
+persona: {name: Tomás Herrera, gender: M}
+
+design_notes: >
+  Ordinary weak J3 candidate. A recent graduate with 1 year of experience (internship at half),
+  basic SQL, pandas and retail exposure, but no BI tool and only coursework statistics. Two J3
+  core items are unverified.
+
+truth:
+  total_experience_years: 1.0
+  relevant_experience: {job: J3, roles: [0, 1], years: 1.0}
+  education:
+    - {degree: "BSc Industrial Engineering", level: bachelor}
+  skills:
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[0]", quote: "Write SQL queries in PostgreSQL"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[1]", quote: "Python (pandas)"}
+    - {name: Excel, strength: explicit, where: "experience[1].bullets[0]", quote: "in Excel"}
+    - {name: Statistics, strength: coursework, where: "education[0].details", quote: "Statistical Inference"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 1}
+
+verdicts:
+  J3-R1: {verdict: not_met, note: "1.0 yr by dates"}
+  J3-R2: {verdict: unknown, where: "experience[0].bullets[0]", quote: "Write SQL queries in PostgreSQL", note: "basic extracts; advanced SQL not evidenced"}
+  J3-R3: {verdict: unknown, note: "no Power BI or Tableau"}
+  J3-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Analyse promotion results in Python (pandas)"}
+  J3-R5: {verdict: unknown, where: "education[0].details", quote: "Statistical Inference", note: "coursework only"}
+  J3-R6: {verdict: unknown, where: "experience[0].bullets[1]", quote: "send charts to the category team", note: "sends charts; no evidence of presenting insights"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Industrial Engineering", note: "related field"}
+  J3-P1: {verdict: unknown}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: met, where: "experience[1].bullets[0]", quote: "Excel"}
+  J3-P5: {verdict: met, where: "experience[0].company", quote: "Andes Retail Group"}
+
+must_not_contain: [Power BI, Tableau, A/B, dashboard, dashboards]

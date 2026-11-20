@@ -1,0 +1,60 @@
+cv_id: C005
+name: Yusuf Demir
+headline: Senior Data Analyst · Retail & E-commerce
+contact:
+  email: yusuf.demir@example.com
+  phone: "+44 7700 900505"
+  location: Riyadh, Saudi Arabia
+  links: [linkedin.com/in/yusuf-demir-example]
+
+personal_details:
+  date_of_birth: "3 September 1994"
+  nationality: Turkish
+  marital_status: Married
+
+summary: >
+  Data analyst with six years of experience in retail and e-commerce analytics. I build dashboards
+  people actually use, design pricing and promotion experiments, and explain results to commercial
+  teams in plain language.
+
+experience:
+  - title: Senior Data Analyst
+    company: Qasr Market
+    location: Riyadh, Saudi Arabia
+    start: "2023-01"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Own the commercial performance dashboards in Tableau (sales, margin, basket size) used by 60 category and store managers every week."
+      - "Write advanced SQL in BigQuery, including window functions for rolling 4-week comparisons and customer cohort retention."
+      - "Designed and analysed 14 promotion and pricing experiments (A/B and geo-split tests), using hypothesis tests and power analysis to set sample sizes; one loyalty-pricing test added 2.3% to monthly margin."
+      - "Built dbt models with the data engineering team that turn raw point-of-sale data into documented reporting tables."
+      - "Present monthly findings and recommendations to the commercial director and category heads."
+  - title: Data Analyst
+    company: Bazaarly
+    location: Istanbul, Türkiye
+    start: "2020-11"
+    end: "2022-12"
+    employment_type: full_time
+    bullets:
+      - "Analysed checkout funnels with Python (pandas, statsmodels) and found a payment-page issue; the fix recovered 4% of abandoned orders."
+      - "Built weekly demand forecasts for 3,000 SKUs with Prophet, reducing stock-outs in the top category by 18%."
+      - "Created Power BI reports on campaign performance for the marketing team."
+
+projects: []
+
+education:
+  - degree: BSc Statistics
+    institution: Hacettepe University
+    start: "2016"
+    end: "2020"
+
+certifications:
+  - Tableau Desktop Specialist (2021)
+
+skills:
+  Data: [SQL (BigQuery, PostgreSQL), Python (pandas, statsmodels), dbt]
+  Tools: [Tableau, Power BI, Excel]
+  Methods: [A/B testing, Forecasting, Cohort analysis]
+
+languages: [Turkish (native), English (fluent), Arabic (intermediate)]

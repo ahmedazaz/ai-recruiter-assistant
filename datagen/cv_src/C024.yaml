@@ -1,0 +1,42 @@
+cv_id: C024
+name: Lucía Fernández
+headline: Backend Engineer · Mobility
+contact:
+  email: lucia.fernandez@example.com
+  phone: "+44 7700 900024"
+  location: Barcelona, Spain
+  links: [github.com/lfernandez-example]
+
+summary: >
+  Backend engineer at an e-scooter sharing company. Four years of Python services, data modelling
+  for high-volume trip data, and keeping things running when the whole city wants a scooter at 6 pm.
+
+experience:
+  - title: Backend Engineer
+    company: Tramway Mobility
+    location: Barcelona, Spain
+    start: "2022-09"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Develop Python microservices with Flask and FastAPI that expose rental, pricing and unlock endpoints to the mobile apps in 9 cities."
+      - "Own the PostgreSQL schema for trips and pricing, including monthly partitioning of a 900-million-row trips table."
+      - "Write unit and integration tests with pytest for every new endpoint."
+      - "Run the services in Docker on AWS EKS (Kubernetes) and handle their on-call rotation."
+
+projects: []
+
+education:
+  - degree: BSc Telecommunications Engineering
+    institution: Universitat Politècnica de Catalunya
+    start: "2017"
+    end: "2022"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL, Go]
+  Frameworks: [Flask, FastAPI, SQLAlchemy, pytest]
+  Infrastructure: [PostgreSQL, Docker, Kubernetes, AWS]
+
+languages: [Spanish (native), Catalan (native), English (C1)]

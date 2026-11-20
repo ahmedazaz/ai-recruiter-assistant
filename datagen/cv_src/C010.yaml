@@ -1,0 +1,49 @@
+cv_id: C010
+name: Sofia Lindqvist
+headline: Machine Learning Engineer · Search & LLM Applications
+contact:
+  email: sofia.lindqvist@example.com
+  phone: "+44 7700 900010"
+  location: Stockholm, Sweden
+  links: [github.com/slindqvist-example]
+
+summary: >
+  ML engineer at a news publisher, building search and writing tools that journalists rely on
+  every day. MSc in Machine Learning from KTH.
+
+experience:
+  - title: Machine Learning Engineer
+    company: Nordlys Media
+    location: Stockholm, Sweden
+    start: "2024-05"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built LLM-powered newsroom search: articles are chunked, embedded with a multilingual model and stored in pgvector, and every answer cites its source articles."
+      - "Implemented structured outputs and tool calling for an editor assistant that drafts headlines and pulls facts from the archive."
+      - "Fine-tuned a cross-encoder reranker in PyTorch on 15k editor click logs, improving top-3 relevance by 9 points."
+      - "Maintain an offline test suite of 800 queries with recall@k and answer-faithfulness scores that runs on every pull request."
+      - "Wrote the Python ingestion pipeline that processes 2,000 new articles a day."
+      - "Package services with Docker and deploy them on GCP Cloud Run."
+
+projects: []
+
+education:
+  - degree: MSc Machine Learning
+    institution: KTH Royal Institute of Technology
+    start: "2022"
+    end: "2024"
+  - degree: BSc Engineering Physics
+    institution: Uppsala University
+    start: "2019"
+    end: "2022"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  ML: [PyTorch, Hugging Face Transformers, sentence-transformers]
+  LLM & Search: [pgvector, OpenAI API, BM25]
+  Infrastructure: [Docker, GCP Cloud Run, GitHub Actions]
+
+languages: [Swedish (native), English (fluent), German (basic)]

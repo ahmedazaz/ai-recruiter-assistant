@@ -1,0 +1,45 @@
+cv_id: C041
+assignment: {split: test, target_job: J1, level: good, hard_case: synonym, format: pdf_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Mei Chen, gender: F}
+
+design_notes: >
+  Synonym. A J1-capable applied scientist whose CV avoids every JD key phrase: RAG is "finds the
+  most relevant paragraphs through dense semantic matching, then has a generative language model
+  write an answer that cites them", structured outputs are "response schemas ... machine-readable",
+  evaluation is "a curated gold set", fine-tuning is "parameter-efficient training", Docker is
+  "container images". Only one preferred item (the paraphrased fine-tuning), so the label is good.
+
+truth:
+  total_experience_years: 6.4167
+  relevant_experience: {job: J1, roles: [0], years: 4.1667}
+  education:
+    - {degree: "BEng Computer Engineering", level: bachelor}
+  skills:
+    - {name: RAG, strength: paraphrased, where: "experience[0].bullets[0]", quote: "finds the most relevant paragraphs through dense semantic matching, then has a generative language model write an answer that cites them"}
+    - {name: Structured outputs, strength: paraphrased, where: "experience[0].bullets[1]", quote: "response schemas so the model returns machine-readable claim fields"}
+    - {name: PyTorch, strength: explicit, where: "experience[0].bullets[2]", quote: "Trained PyTorch sequence classifiers"}
+    - {name: Offline evaluation, strength: paraphrased, where: "experience[0].bullets[3]", quote: "curated gold set of 900 questions"}
+    - {name: Fine-tuning, strength: paraphrased, where: "experience[0].bullets[4]", quote: "parameter-efficient training"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[5]", quote: "in Python"}
+    - {name: Docker, strength: paraphrased, where: "experience[0].bullets[5]", quote: "container images"}
+  claims: []
+
+intended_labels: {J1: 2, J2: 0, J3: 1}
+
+verdicts:
+  J1-R1: {verdict: met, note: "4.17 yrs applied scientist"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[5]", quote: "Ship the services in Python"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Designed instructions and response schemas so the model returns machine-readable claim fields"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "first finds the most relevant paragraphs through dense semantic matching"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "Trained PyTorch sequence classifiers"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "re-score every model change against it"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[5]", quote: "inside container images on our Kubernetes cluster"}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "BEng Computer Engineering"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "parameter-efficient training on 25k labelled examples"}
+  J1-P2: {verdict: unknown}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: unknown}
+  J1-P5: {verdict: unknown}
+
+must_not_contain: [RAG, retrieval-augmented, retrieval augmented, LLM, LLMs, large language model, vector search, vector database, embeddings, fine-tuning, fine-tuned, LoRA, QLoRA, prompt, prompts, prompting, structured outputs, JSON, tool calling, function calling, Docker, evaluation, benchmark]

@@ -1,0 +1,52 @@
+cv_id: C004
+name: Daniel Okafor
+headline: Machine Learning Engineer
+contact:
+  email: daniel.okafor@example.com
+  phone: "+44 7700 900004"
+  location: London, United Kingdom
+  links: [github.com/dokafor-example]
+
+summary: >
+  ML engineer focused on practical LLM applications for customer support. Previously a data
+  scientist working on churn prediction.
+
+experience:
+  - title: Machine Learning Engineer
+    company: Brightpath Support
+    location: London, United Kingdom
+    start: "2023-06"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built a RAG assistant that answers support agents' questions from 8,000 help-centre articles, using Qdrant for vector search and a hosted LLM API for generation."
+      - "Designed prompts and function-calling flows that let the assistant look up order status and open tickets automatically."
+      - "Created an evaluation set of 500 real agent questions and track answer accuracy and retrieval hit rate before every release."
+      - "Deployed the assistant as a Python service with Docker on AWS ECS."
+  - title: Data Scientist
+    company: Fernway Telecom
+    location: London, United Kingdom
+    start: "2021-07"
+    end: "2023-05"
+    employment_type: full_time
+    bullets:
+      - "Built churn prediction models with scikit-learn and XGBoost in Python, used to target retention offers to 200k customers."
+      - "Presented monthly model results to the retention team."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: University of Lagos
+    start: "2016"
+    end: "2020"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  ML: [scikit-learn, XGBoost, LangChain]
+  LLM & Retrieval: [Qdrant, OpenAI API, prompt design]
+  Infrastructure: [Docker, AWS ECS, Git]
+
+languages: [English (native), Yoruba (native)]

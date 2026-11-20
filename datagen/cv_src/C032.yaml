@@ -1,0 +1,46 @@
+cv_id: C032
+name: Diego Morales
+headline: Site Engineer · Residential Construction
+contact:
+  email: diego.morales@example.com
+  phone: "+44 7700 900032"
+  location: Bogotá, Colombia
+  links: []
+
+personal_details:
+  date_of_birth: "22 October 1991"
+  nationality: Colombian
+  marital_status: Married
+
+summary: >
+  Civil engineer with nearly eight years on residential tower projects. I keep sites safe, on
+  schedule and on budget.
+
+experience:
+  - title: Site Engineer
+    company: Torres Constructora
+    location: Bogotá, Colombia
+    start: "2019-02"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Supervise reinforced-concrete works for residential towers of up to 25 floors."
+      - "Prepare quantity take-offs and monthly cost reports in Excel for the project director."
+      - "Coordinate eight subcontractors and weekly safety inspections."
+
+projects: []
+
+education:
+  - degree: BEng Civil Engineering
+    institution: Universidad Nacional de Colombia
+    start: "2013"
+    end: "2018"
+
+certifications:
+  - PMP (Project Management Professional)
+
+skills:
+  Engineering: [AutoCAD, Revit, Structural detailing]
+  Management: [MS Project, Excel, Cost control]
+
+languages: [Spanish (native), English (B2)]

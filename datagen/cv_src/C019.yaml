@@ -1,0 +1,55 @@
+cv_id: C019
+name: Natalia Kowalczyk
+headline: AI Engineer | LLMs | RAG | LangChain | Prompt Engineering | MLOps | Python
+contact:
+  email: natalia.kowalczyk@example.com
+  phone: "+44 7700 900019"
+  location: Warsaw, Poland
+  links: [linkedin.com/in/nkowalczyk-example]
+
+summary: >
+  Aspiring AI engineer passionate about generative AI and intelligent applications. Detail-oriented
+  professional with a quality-assurance background, eager to bring AI innovation to a forward-thinking team.
+
+experience:
+  - title: QA Analyst
+    company: Finlo Apps
+    location: Warsaw, Poland
+    start: "2023-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Execute manual regression test plans for a mobile banking app before each fortnightly release."
+      - "Log defects in Jira, reproduce customer-reported issues and verify fixes."
+      - "Wrote a handful of Selenium smoke tests together with a senior engineer."
+  - title: Customer Support Specialist
+    company: Finlo Apps
+    location: Warsaw, Poland
+    start: "2022-01"
+    end: "2023-11"
+    employment_type: full_time
+    bullets:
+      - "Answered customer tickets by chat and email in Polish and English."
+
+projects:
+  - name: PDF Summariser
+    description: "Personal Streamlit app that sends uploaded PDFs to the OpenAI API and shows a one-page summary."
+
+education:
+  - degree: BA English Philology
+    institution: University of Warsaw
+    start: "2018"
+    end: "2021"
+
+certifications:
+  - Generative AI for Everyone (online course, 2024)
+
+skills:
+  AI & LLM: [LLMs, RAG, LangChain, LlamaIndex, Prompt Engineering, Function Calling, Agents, AutoGen, CrewAI, OpenAI API, Hugging Face, Transformers, LoRA, QLoRA, PEFT, vLLM, Ollama]
+  Vector Databases: [Pinecone, Weaviate, Qdrant, Chroma, FAISS, pgvector, Milvus]
+  Machine Learning: [PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, MLflow]
+  Languages: [Python, SQL, R]
+  MLOps & Cloud: [Docker, Kubernetes, AWS SageMaker, GCP Vertex AI, Airflow, CI/CD]
+  Testing: [Selenium, Jira, Postman]
+
+languages: [Polish (native), English (C1)]

@@ -1,0 +1,42 @@
+cv_id: C017
+assignment: {split: test, target_job: J1, level: weak, hard_case: none, format: docx_table, gender: F}
+as_of: "2026-11"
+persona: {name: Mariam Yousef, gender: F}
+
+design_notes: >
+  Ordinary weak J1 candidate and the rubric's classic trap: a capable classical-ML data scientist
+  with no LLM application or retrieval work. "Used ChatGPT to draft documentation" is using an LLM,
+  not building one. Two J1 core items are missing, so she is capped at 1.
+
+truth:
+  total_experience_years: 4.0
+  relevant_experience: {job: J1, roles: [0], years: 4.0}
+  education:
+    - {degree: "MSc Data Science", level: master}
+    - {degree: "BSc Mathematics", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[0].bullets[0]", quote: "in Python (LightGBM)"}
+    - {name: TensorFlow, strength: explicit, where: "experience[0].bullets[1]", quote: "TensorFlow image classifier"}
+    - {name: Model validation, strength: explicit, where: "experience[0].bullets[2]", quote: "holdout AUC"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "packaged with Docker"}
+    - {name: ChatGPT, strength: explicit, where: "experience[0].bullets[4]", quote: "Used ChatGPT"}
+  claims: []
+
+intended_labels: {J1: 1, J2: 0, J3: 1}
+
+verdicts:
+  J1-R1: {verdict: met, note: "4.0 yrs as data scientist"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J1-R3: {verdict: unknown, where: "experience[0].bullets[4]", quote: "Used ChatGPT", note: "using an LLM is not building LLM applications"}
+  J1-R4: {verdict: unknown, note: "no retrieval work"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[1]", quote: "Trained a TensorFlow image classifier"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "time-based cross-validation and holdout AUC"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[3]", quote: "packaged with Docker"}
+  J1-R8: {verdict: met, where: "education[1].degree", quote: "BSc Mathematics"}
+  J1-P1: {verdict: unknown}
+  J1-P2: {verdict: unknown}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: unknown, note: "Azure is not in the AWS/GCP list"}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MSc Data Science"}
+
+must_not_contain: [RAG, retrieval, vector, LangChain, embeddings, prompt engineering, LLM, LLMs]

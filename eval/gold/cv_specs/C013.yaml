@@ -1,0 +1,39 @@
+cv_id: C013
+assignment: {split: test, target_job: J2, level: weak, hard_case: none, format: docx_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Karim Benali, gender: M}
+
+design_notes: >
+  Ordinary weak J2 candidate. A real backend developer, but on the Node.js/MongoDB stack. Two J2
+  core items (Python, relational SQL) have no evidence, so the rubric caps him at 1.
+
+truth:
+  total_experience_years: 4.0
+  relevant_experience: {job: J2, roles: [0], years: 4.0}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: Node.js, strength: explicit, where: "experience[0].bullets[0]", quote: "Node.js and TypeScript (Express)"}
+    - {name: MongoDB, strength: explicit, where: "experience[0].bullets[1]", quote: "MongoDB"}
+    - {name: Jest, strength: explicit, where: "experience[0].bullets[2]", quote: "Jest unit tests"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[2]", quote: "Docker images"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 1, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "4.0 yrs backend"}
+  J2-R2: {verdict: unknown, note: "no Python anywhere"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build REST APIs in Node.js and TypeScript (Express)"}
+  J2-R4: {verdict: unknown, note: "MongoDB only; no relational database or SQL"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "run builds in GitHub Actions and ship Docker images"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Write Jest unit tests"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J2-P1: {verdict: unknown}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: met, where: "experience[0].bullets[3]", quote: "Integrated a local payment gateway"}
+
+must_not_contain: [Python, SQL, PostgreSQL, MySQL, Django, FastAPI, Flask]

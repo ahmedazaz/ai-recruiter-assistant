@@ -1,0 +1,41 @@
+cv_id: C029
+assignment: {split: dev, target_job: J1, level: strong, hard_case: none, format: pdf_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Samuel Adeyemi, gender: M}
+
+design_notes: Ordinary strong J1 candidate. Every required item and four preferred items are explicit.
+
+truth:
+  total_experience_years: 7.5
+  relevant_experience: {job: J1, roles: [0, 1], years: 7.5}
+  education:
+    - {degree: "MSc Computer Science", level: master}
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "building enterprise RAG"}
+    - {name: pgvector, strength: explicit, where: "experience[0].bullets[0]", quote: "embeddings stored in pgvector"}
+    - {name: Tool calling, strength: explicit, where: "experience[0].bullets[1]", quote: "tool calling and JSON-schema structured outputs"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[2]", quote: "Run offline evaluation on 5,000 labelled queries"}
+    - {name: vLLM, strength: explicit, where: "experience[0].bullets[3]", quote: "vLLM and 8-bit quantisation"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "in Python"}
+    - {name: PyTorch, strength: explicit, where: "experience[1].bullets[0]", quote: "Trained PyTorch NER"}
+  claims: []
+
+intended_labels: {J1: 3, J2: 1, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: met, note: "7.5 yrs ML"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[4]", quote: "retrieval stack in Python"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "tool calling and JSON-schema structured outputs"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "building enterprise RAG"}
+  J1-R5: {verdict: met, where: "experience[1].bullets[0]", quote: "Trained PyTorch NER and document-classification models"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Run offline evaluation on 5,000 labelled queries"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[3]", quote: "all services ship as Docker images"}
+  J1-R8: {verdict: met, where: "education[1].degree", quote: "BSc Computer Science"}
+  J1-P1: {verdict: unknown}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "pgvector"}
+  J1-P3: {verdict: met, where: "experience[0].bullets[3]", quote: "Serve open-weights models with vLLM"}
+  J1-P4: {verdict: met, where: "experience[0].bullets[3]", quote: "on GCP"}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MSc Computer Science"}
+
+must_not_contain: []

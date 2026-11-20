@@ -1,0 +1,41 @@
+cv_id: C006
+assignment: {split: test, target_job: J2, level: good, hard_case: none, format: pdf_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Aisha Rahman, gender: F}
+
+design_notes: >
+  Ordinary good J2 candidate. Every required item is evidenced and she just clears 3 years, but
+  only one preferred item (AWS), so the label is good, not strong.
+
+truth:
+  total_experience_years: 3.25
+  relevant_experience: {job: J2, roles: [0], years: 3.25}
+  education:
+    - {degree: "BSc Software Engineering", level: bachelor}
+  skills:
+    - {name: FastAPI, strength: explicit, where: "experience[0].bullets[0]", quote: "Build FastAPI services in Python"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "PostgreSQL migrations"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "pytest coverage"}
+    - {name: GitHub Actions, strength: explicit, where: "experience[0].bullets[3]", quote: "GitHub Actions pipeline"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "builds Docker images"}
+    - {name: AWS, strength: explicit, where: "experience[0].bullets[3]", quote: "deploys them to AWS"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 2, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "3.25 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build FastAPI services"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Write PostgreSQL migrations"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "GitHub Actions pipeline that builds Docker images"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Keep pytest coverage above 85%"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Software Engineering"}
+  J2-P1: {verdict: unknown}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: met, where: "experience[0].bullets[3]", quote: "AWS"}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: unknown, note: "accounting SaaS with bank feeds; not payments"}
+
+must_not_contain: []

@@ -1,0 +1,44 @@
+cv_id: C005
+assignment: {split: dev, target_job: J3, level: strong, hard_case: none, format: pdf_two_column, gender: M}
+as_of: "2026-11"
+persona: {name: Yusuf Demir, gender: M}
+
+design_notes: >
+  Ordinary strong J3 candidate. Every required item has clear evidence in the work bullets, and he
+  meets all five preferred items (BigQuery, dbt, forecasting, Excel listed, retail). Carries PII
+  (date of birth, nationality, marital status) for the stripping tests.
+
+truth:
+  total_experience_years: 6.0833
+  relevant_experience: {job: J3, roles: [0, 1], years: 6.0833}
+  education:
+    - {degree: "BSc Statistics", level: bachelor}
+  skills:
+    - {name: Tableau, strength: explicit, where: "experience[0].bullets[0]", quote: "dashboards in Tableau"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Write advanced SQL in BigQuery"}
+    - {name: BigQuery, strength: explicit, where: "experience[0].bullets[1]", quote: "BigQuery"}
+    - {name: A/B testing, strength: explicit, where: "experience[0].bullets[2]", quote: "A/B and geo-split tests"}
+    - {name: dbt, strength: explicit, where: "experience[0].bullets[3]", quote: "Built dbt models"}
+    - {name: Python, strength: explicit, where: "experience[1].bullets[0]", quote: "Python (pandas, statsmodels)"}
+    - {name: Forecasting, strength: explicit, where: "experience[1].bullets[1]", quote: "demand forecasts"}
+    - {name: Power BI, strength: explicit, where: "experience[1].bullets[2]", quote: "Power BI reports"}
+    - {name: Excel, strength: listed_only, where: "skills.Tools", quote: "Excel"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 3}
+
+verdicts:   # target job J3
+  J3-R1: {verdict: met, note: "6.08 yrs of analyst roles from dates"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[1]", quote: "including window functions"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "commercial performance dashboards in Tableau"}
+  J3-R4: {verdict: met, where: "experience[1].bullets[0]", quote: "Python (pandas, statsmodels)"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "using hypothesis tests and power analysis"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[4]", quote: "Present monthly findings and recommendations to the commercial director"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Statistics"}
+  J3-P1: {verdict: met, where: "experience[0].bullets[1]", quote: "BigQuery"}
+  J3-P2: {verdict: met, where: "experience[0].bullets[3]", quote: "dbt models"}
+  J3-P3: {verdict: met, where: "experience[1].bullets[1]", quote: "weekly demand forecasts"}
+  J3-P4: {verdict: met, where: "skills.Tools", quote: "Excel", note: "listed only; counts for preferred"}
+  J3-P5: {verdict: met, where: "experience[0].company", quote: "Qasr Market", note: "grocery retail"}
+
+must_not_contain: []

@@ -1,0 +1,48 @@
+cv_id: C023
+name: Tomás Herrera
+headline: Junior Data Analyst
+contact:
+  email: tomas.herrera@example.com
+  phone: "+44 7700 900023"
+  location: Santiago, Chile
+  links: []
+
+summary: >
+  Industrial engineer at the start of my analytics career. I enjoy retail problems: why one store
+  sells more than another, and whether a promotion actually paid off.
+
+experience:
+  - title: Junior Data Analyst
+    company: Andes Retail Group
+    location: Santiago, Chile
+    start: "2026-03"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Write SQL queries in PostgreSQL to produce weekly store sales extracts for the commercial team."
+      - "Analyse promotion results in Python (pandas) and send charts to the category team."
+  - title: Data Analyst Intern
+    company: Andes Retail Group
+    location: Santiago, Chile
+    start: "2025-09"
+    end: "2026-02"
+    employment_type: internship
+    bullets:
+      - "Cleaned and de-duplicated the product master data in Excel."
+
+projects: []
+
+education:
+  - degree: BSc Industrial Engineering
+    institution: Universidad de Chile
+    start: "2020"
+    end: "2025"
+    details: "Coursework: Statistical Inference, Econometrics, Operations Research"
+
+certifications: []
+
+skills:
+  Data: [SQL, PostgreSQL, Python (pandas)]
+  Tools: [Excel, Google Sheets]
+
+languages: [Spanish (native), English (B2)]

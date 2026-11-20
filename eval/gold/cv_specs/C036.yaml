@@ -1,0 +1,46 @@
+cv_id: C036
+assignment: {split: test, target_job: J2, level: good, hard_case: synonym, format: pdf_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Andrei Popescu, gender: M}
+
+design_notes: >
+  Synonym. A competent J2 backend developer who never uses the JD's vocabulary: APIs are
+  "JSON-over-HTTP endpoints" (aiohttp), SQL is "hand-tuned queries ... in Postgres", Docker is
+  "OCI container image", CI/CD is "automated build, check and rollout", testing is
+  "property-based checks" and "request suites", observability is "metrics and distributed
+  traces". Only one preferred item, so the label is good.
+
+truth:
+  total_experience_years: 4.75
+  relevant_experience: {job: J2, roles: [0], years: 4.75}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[0].bullets[0]", quote: "asynchronous Python services"}
+    - {name: REST API, strength: paraphrased, where: "experience[0].bullets[0]", quote: "JSON-over-HTTP endpoints"}
+    - {name: SQL, strength: paraphrased, where: "experience[0].bullets[1]", quote: "hand-tuned queries using CTEs and covering indexes"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Postgres"}
+    - {name: Docker, strength: paraphrased, where: "experience[0].bullets[2]", quote: "OCI container image"}
+    - {name: CI/CD, strength: paraphrased, where: "experience[0].bullets[2]", quote: "automated build, check and rollout through Buildkite"}
+    - {name: Automated testing, strength: paraphrased, where: "experience[0].bullets[3]", quote: "property-based checks (Hypothesis)"}
+    - {name: Observability, strength: paraphrased, where: "experience[0].bullets[4]", quote: "metrics and distributed traces"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 2, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "4.75 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "asynchronous Python services"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "expose JSON-over-HTTP endpoints"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Model shipments, quotes and invoices in Postgres"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "Package every service as an OCI container image; each merge triggers an automated build, check and rollout"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "property-based checks (Hypothesis) and end-to-end request suites"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J2-P1: {verdict: unknown}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: met, where: "experience[0].bullets[4]", quote: "Added metrics and distributed traces to all endpoints"}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: unknown}
+
+must_not_contain: [REST, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, CI/CD, pytest, unit test, unit tests, integration test, integration tests, test, tests, testing, Prometheus, Grafana, OpenTelemetry, API, APIs]

@@ -1,0 +1,38 @@
+cv_id: C046
+assignment: {split: dev, target_job: J3, level: strong, hard_case: none, format: docx_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Olivia Bennett, gender: F}
+
+design_notes: Ordinary strong J3 candidate. Every required item is explicit, with Snowflake, dbt, Excel and retail.
+
+truth:
+  total_experience_years: 8.4167
+  relevant_experience: {job: J3, roles: [0, 1], years: 8.4167}
+  education:
+    - {degree: "BSc Statistics", level: bachelor}
+  skills:
+    - {name: Tableau, strength: explicit, where: "experience[0].bullets[0]", quote: "Own the Tableau dashboards"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Write advanced SQL in Snowflake"}
+    - {name: dbt, strength: explicit, where: "experience[0].bullets[2]", quote: "Maintain dbt models"}
+    - {name: A/B testing, strength: explicit, where: "experience[0].bullets[3]", quote: "Run and analyse A/B tests"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "Python (pandas)"}
+    - {name: Excel, strength: explicit, where: "experience[1].bullets[0]", quote: "Excel and Power BI reports"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 3}
+
+verdicts:
+  J3-R1: {verdict: met, note: "8.42 yrs data analyst"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[1]", quote: "Write advanced SQL in Snowflake with window functions"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Own the Tableau dashboards"}
+  J3-R4: {verdict: met, where: "experience[0].bullets[4]", quote: "Use Python (pandas)"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "using hypothesis tests and Bayesian methods"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[5]", quote: "Present weekly trading insights to the commercial director and buyers"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Statistics"}
+  J3-P1: {verdict: met, where: "experience[0].bullets[1]", quote: "Snowflake"}
+  J3-P2: {verdict: met, where: "experience[0].bullets[2]", quote: "dbt models"}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: met, where: "experience[1].bullets[0]", quote: "Excel"}
+  J3-P5: {verdict: met, where: "experience[0].company", quote: "Hearth & Home", note: "homeware retailer"}
+
+must_not_contain: []

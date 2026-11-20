@@ -1,0 +1,43 @@
+cv_id: C028
+name: Leila Rahimi
+headline: Machine Learning Engineer
+contact:
+  email: leila.rahimi@example.com
+  phone: "+44 7700 900028"
+  location: Toronto, Canada
+  links: [github.com/lrahimi-example]
+
+summary: >
+  ML engineer at a B2B software company, shipping language-model features that customers use
+  inside their daily workflows. Four and a half years in industry.
+
+experience:
+  - title: Machine Learning Engineer
+    company: Corvid Analytics
+    location: Toronto, Canada
+    start: "2022-05"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built an LLM-based contract Q&A feature with retrieval over each customer's documents using Elasticsearch dense vectors and a hosted model."
+      - "Implemented function calling so the assistant can create follow-up tasks in the customer's CRM."
+      - "Trained document-type classifiers in PyTorch to route 50k incoming files a day."
+      - "Write the Python services behind these features and deploy them as Docker containers on Azure Kubernetes Service."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: University of Toronto
+    start: "2016"
+    end: "2020"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  ML & LLM: [PyTorch, Hugging Face Transformers, OpenAI API]
+  Search: [Elasticsearch]
+  Infrastructure: [Docker, Azure Kubernetes Service]
+
+languages: [English (fluent), Persian (native), French (intermediate)]

@@ -1,0 +1,52 @@
+cv_id: C041
+name: Mei Chen
+headline: Applied Scientist · Document Automation
+contact:
+  email: mei.chen@example.com
+  phone: "+44 7700 900041"
+  location: Singapore
+  links: [github.com/meichen-example]
+
+summary: >
+  Applied scientist who builds language technology for insurance paperwork. I like systems that
+  answer with evidence, and I like proving they work before customers see them.
+
+experience:
+  - title: Applied Scientist
+    company: Lumen Docs
+    location: Singapore
+    start: "2022-10"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built question answering over insurance manuals that first finds the most relevant paragraphs through dense semantic matching, then has a generative language model write an answer that cites them."
+      - "Designed instructions and response schemas so the model returns machine-readable claim fields that downstream systems accept without manual fixes."
+      - "Trained PyTorch sequence classifiers that route 20k incoming claims a week."
+      - "Maintain a curated gold set of 900 questions with reference answers and re-score every model change against it."
+      - "Adapted an open model to insurance wording with parameter-efficient training on 25k labelled examples."
+      - "Ship the services in Python inside container images on our Kubernetes cluster."
+  - title: Data Analyst
+    company: Harbourfront Insurance
+    location: Singapore
+    start: "2020-07"
+    end: "2022-09"
+    employment_type: full_time
+    bullets:
+      - "Built claims reports and analysed settlement times for the operations team."
+
+projects: []
+
+education:
+  - degree: BEng Computer Engineering
+    institution: National University of Singapore
+    start: "2016"
+    end: "2020"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  ML: [PyTorch, Hugging Face Transformers]
+  Platform: [Kubernetes, Linux]
+
+languages: [English (fluent), Mandarin (native)]

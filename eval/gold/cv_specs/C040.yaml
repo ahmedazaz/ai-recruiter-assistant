@@ -1,0 +1,46 @@
+cv_id: C040
+assignment: {split: test, target_job: J1, level: strong, hard_case: non_traditional, format: pdf_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Arash Karimi, gender: M}
+
+design_notes: >
+  Non-traditional path. An academic (PhD and postdoc) with no industry job titles. Under the
+  rubric, relevant academic research counts fully as experience, and every J1 item is evidenced,
+  including RAG, LoRA, evaluation benchmarks and Docker. Strong. A system that only counts
+  "industry" roles would under-rank him.
+
+truth:
+  total_experience_years: 7.1667
+  relevant_experience: {job: J1, roles: [0, 1], years: 7.1667}
+  education:
+    - {degree: "PhD Informatics (Natural Language Processing)", level: phd}
+    - {degree: "MSc Artificial Intelligence", level: master}
+    - {degree: "BSc Computer Engineering", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "retrieval-augmented generation for scientific literature"}
+    - {name: FAISS, strength: explicit, where: "experience[0].bullets[0]", quote: "dense retrieval with FAISS"}
+    - {name: LoRA, strength: explicit, where: "experience[0].bullets[1]", quote: "Fine-tuned 7B models with LoRA in PyTorch"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[2]", quote: "Designed a benchmark for citation faithfulness"}
+    - {name: Tool calling, strength: explicit, where: "experience[0].bullets[3]", quote: "structured JSON outputs and tool use"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "packaged with Docker"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "written in Python"}
+  claims: []
+
+intended_labels: {J1: 3, J2: 0, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: met, note: "7.17 yrs relevant academic research (counts fully per rubric)"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[4]", quote: "all research code is written in Python"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[3]", quote: "Built a public demo with structured JSON outputs and tool use"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "built the pipeline (chunking, dense retrieval with FAISS, cross-encoder reranking)"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[1]", quote: "in PyTorch"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Designed a benchmark for citation faithfulness"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[3]", quote: "packaged with Docker"}
+  J1-R8: {verdict: met, where: "education[2].degree", quote: "BSc Computer Engineering"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[1]", quote: "Fine-tuned 7B models with LoRA"}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "FAISS"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: unknown}
+  J1-P5: {verdict: met, where: "education[1].degree", quote: "MSc Artificial Intelligence"}
+
+must_not_contain: []

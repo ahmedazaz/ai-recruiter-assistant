@@ -1,0 +1,58 @@
+cv_id: C018
+name: Isabella Rossi
+headline: Senior Machine Learning Engineer · LLM Platform
+contact:
+  email: isabella.rossi@example.com
+  phone: "+44 7700 900018"
+  location: Milan, Italy
+  links: [github.com/irossi-example]
+
+summary: >
+  Senior ML engineer leading an LLM platform team in healthcare. Eight years in applied NLP, from
+  intent classifiers to retrieval-grounded assistants used by clinicians every day.
+
+experience:
+  - title: Senior Machine Learning Engineer
+    company: Quanta Health AI
+    location: Milan, Italy
+    start: "2021-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Lead the LLM platform team building clinical-document assistants: RAG over 2M medical records with hybrid search in Weaviate and citation-grounded answers."
+      - "Designed tool-calling agents that query lab systems and return structured outputs validated with Pydantic."
+      - "Fine-tuned Llama-family models with LoRA on Italian medical terminology, reducing terminology errors by 38%."
+      - "Built an evaluation harness of 3,000 clinician-labelled questions; faithfulness and retrieval recall act as release gates."
+      - "Serve models with vLLM on Kubernetes (AWS EKS), with every service containerised in Docker; 4-bit quantisation cut GPU cost by 45%."
+  - title: Machine Learning Engineer
+    company: Telenova
+    location: Milan, Italy
+    start: "2019-01"
+    end: "2021-11"
+    employment_type: full_time
+    bullets:
+      - "Trained PyTorch sequence models for customer-intent detection across 140 intents."
+      - "Wrote Python feature pipelines and model APIs for the contact-centre platform."
+
+projects: []
+
+education:
+  - degree: MSc Computer Engineering
+    institution: Politecnico di Milano
+    start: "2016"
+    end: "2018"
+  - degree: BSc Computer Engineering
+    institution: Politecnico di Milano
+    start: "2013"
+    end: "2016"
+
+certifications:
+  - AWS Certified Machine Learning – Specialty
+
+skills:
+  Languages: [Python, SQL]
+  ML & LLM: [PyTorch, Hugging Face Transformers, LoRA, vLLM, Pydantic]
+  Retrieval: [Weaviate, Elasticsearch]
+  Infrastructure: [Docker, Kubernetes, AWS EKS]
+
+languages: [Italian (native), English (fluent), French (B1)]

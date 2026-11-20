@@ -1,0 +1,42 @@
+cv_id: C027
+name: Ethan Walker
+headline: Data Analyst · Telecom
+contact:
+  email: ethan.walker@example.com
+  phone: "+44 7700 900027"
+  location: Glasgow, United Kingdom
+  links: []
+
+summary: >
+  Analyst at a mobile network operator, focused on churn and network usage. I like getting the
+  data model right first so that every chart afterwards is quick and correct.
+
+experience:
+  - title: Data Analyst
+    company: Fieldstone Telecom
+    location: Glasgow, United Kingdom
+    start: "2023-03"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Write SQL with window functions in Snowflake to build churn, tenure and usage tables."
+      - "Build Tableau dashboards on network usage and monthly churn for the retention and network teams."
+      - "Ran A/B tests on retention offers and evaluated them with t-tests and confidence intervals."
+      - "Built monthly churn forecasts in Python (statsmodels) used for budget planning."
+
+projects: []
+
+education:
+  - degree: BSc Economics
+    institution: University of Glasgow
+    start: "2018"
+    end: "2022"
+
+certifications: []
+
+skills:
+  Data: [SQL, Snowflake, Python (pandas, statsmodels)]
+  BI: [Tableau]
+  Methods: [A/B testing, Time-series forecasting]
+
+languages: [English (native)]
