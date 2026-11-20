@@ -125,6 +125,19 @@ and discuss any differences. Calibration pairs are not counted.
 
 ---
 
+## The labelling tool
+
+```bash
+uv run eval/label_tool.py --reviewer primary     # all 50 CVs (150 pairs)
+uv run eval/label_tool.py --reviewer reviewer2   # the 10 CVs in eval/labels/queues/queue_reviewer2.csv
+```
+
+Open http://127.0.0.1:8765. The CV is on the left, and the three jobs are tabs on the right with
+their core items. Press **0–3** to label the active job (the tool moves to the next unlabelled job),
+**n** / **p** for the next or previous CV, and use **First unfinished** to resume. Every label is
+saved immediately, so you can stop at any time and continue later. The CV order is shuffled per
+reviewer. The tool never reads `eval/gold/` (this is covered by a test).
+
 ## Output format
 
 Labels are saved by the labelling tool to `eval/labels/labels_<reviewer>.csv`:
@@ -138,3 +151,4 @@ Labels are saved by the labelling tool to `eval/labels/labels_<reviewer>.csv`:
 | `note` | `§3.4 dates = 2 yrs, capped at 1` |
 | `reviewer` | `primary` / `reviewer2` |
 | `labelled_at` | ISO timestamp |
+| `seconds` | Time spent on this pair, used to spot hard pairs |

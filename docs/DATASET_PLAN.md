@@ -172,6 +172,11 @@ uv run datagen/check_render.py   # read the files back and verify them
 2. ~~Labelling rubric.~~ ✅ See [eval/labels/RUBRIC.md](../eval/labels/RUBRIC.md).
 3. ~~50 hidden specs, then the CV text.~~ ✅ All 50 pass `check_cvs.py`, including the dataset checks.
 4. ~~Rendering to PDF/DOCX, plus checks that every CV matches its spec.~~ ✅ See [Rendering](#rendering).
-5. Labelling tool.
+5. ~~Labelling tool.~~ ✅ `eval/label_tool.py`, a local stdlib web server. It saves every label
+   atomically, resumes where you left off, uses a per-reviewer shuffled order and is blind to
+   `eval/gold/`. Covered by `tests/test_label_tool.py` (14 tests, including a blindness test that
+   was verified to fail on a simulated leak). The second reviewer's 10 CVs (30 pairs) come from
+   `datagen/make_review_queue.py`, which picks one strong, good and weak CV per job plus one
+   irrelevant CV, prefers hard cases, and is gender-balanced at 5/5.
 6. Blind labelling (primary reviewer: all 150 pairs; second reviewer: 30 pairs).
 7. Freeze as `dataset-v1`.

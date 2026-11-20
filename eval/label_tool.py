@@ -1,0 +1,283 @@
+"""Local labelling tool for the benchmark (Phase 3).
+
+Serves a small web page on 127.0.0.1 that shows one CV next to the three job descriptions and
+records a 0-3 label per (CV, job) pair, following eval/labels/RUBRIC.md.
+
+Blind by design: this tool reads only data/ and eval/labels/. It never opens eval/gold/.
+
+Every click is saved immediately to eval/labels/labels_<reviewer>.csv (upsert by pair), so the
+reviewer can close the browser and resume later. The CV order is shuffled per reviewer.
+
+Usage:
+    uv run eval/label_tool.py --reviewer primary
+    uv run eval/label_tool.py --reviewer reviewer2      # uses eval/labels/queues/queue_reviewer2.csv
+Then open http://127.0.0.1:8765
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import html
+import json
+import logging
+import os
+import random
+import re
+import tempfile
+import threading
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+from docx import Document
+from docx.table import Table
+from docx.text.paragraph import Paragraph
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+JOBS_DIR = DATA / "jobs"
+LABEL_DIR = ROOT / "eval" / "labels"
+QUEUE_DIR = LABEL_DIR / "queues"
+PAGE = Path(__file__).with_name("label_tool.html")
+
+JOB_IDS = ("J1", "J2", "J3")
+FIELDS = ["cv_id", "job_id", "label", "unsure", "note", "reviewer", "labelled_at", "seconds"]
+CV_ID = re.compile(r"^C\d{3}$")
+REVIEWER = re.compile(r"^[a-z0-9_]{1,32}$")
+MAX_NOTE = 500
+
+log = logging.getLogger("label_tool")
+
+
+# ---------------------------------------------------------------- data access
+
+def load_manifest() -> dict[str, dict[str, str]]:
+    with (DATA / "MANIFEST.csv").open() as f:
+        return {r["cv_id"]: r for r in csv.DictReader(f)}
+
+
+def load_queue(reviewer: str, manifest: dict[str, dict[str, str]]) -> list[str]:
+    """CV ids for this reviewer, in a stable per-reviewer shuffled order."""
+    queue_file = QUEUE_DIR / f"queue_{reviewer}.csv"
+    if queue_file.exists():
+        with queue_file.open() as f:
+            ids = [r["cv_id"] for r in csv.DictReader(f)]
+        unknown = [i for i in ids if i not in manifest]
+        if unknown:
+            raise ValueError(f"queue has unknown CVs: {unknown}")
+    else:
+        ids = sorted(manifest)
+    random.Random(f"order-{reviewer}").shuffle(ids)
+    return ids
+
+
+def job_html(job_id: str) -> tuple[str, str]:
+    """Render our small Markdown subset (headings, bullets, **bold**) to HTML. Returns (title, html)."""
+    path = next(JOBS_DIR.glob(f"{job_id}_*.md"))
+    out: list[str] = []
+    title = job_id
+    in_list = False
+    para: list[str] = []  # consecutive plain lines form one paragraph (Markdown soft wraps)
+
+    def flush() -> None:
+        if para:
+            out.append(f"<p>{' '.join(para)}</p>")
+            para.clear()
+
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(raw.strip()))
+        if line.startswith("- "):
+            flush()
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{line[2:]}</li>")
+            continue
+        if in_list:
+            out.append("</ul>")
+            in_list = False
+        if line.startswith("# "):
+            flush()
+            title = line[2:]
+            out.append(f"<h2>{line[2:]}</h2>")
+        elif line.startswith("## "):
+            flush()
+            out.append(f"<h3>{line[3:]}</h3>")
+        elif re.match(r"<b>[^<]+:</b>", line):
+            flush()  # "**Company:** ..." metadata lines stay on their own line
+            out.append(f"<p>{line}</p>")
+        elif line:
+            para.append(line)
+        else:
+            flush()
+    flush()
+    if in_list:
+        out.append("</ul>")
+    return title, "\n".join(out)
+
+
+def docx_html(path: Path) -> str:
+    """Readable HTML view of a DOCX (browsers cannot display DOCX natively)."""
+    doc = Document(str(path))
+
+    def para(p: Paragraph) -> str:
+        text = html.escape(p.text)
+        if not text.strip():
+            return ""
+        if p.style is not None and p.style.name.startswith("List"):
+            return f"<li>{text}</li>"
+        if p.runs and all(r.bold for r in p.runs if r.text.strip()):
+            return f"<p><b>{text}</b></p>"
+        return f"<p>{text}</p>"
+
+    parts: list[str] = []
+    for child in doc.element.body.iterchildren():
+        if child.tag.endswith("}p"):
+            parts.append(para(Paragraph(child, doc)))
+        elif child.tag.endswith("}tbl"):
+            rows = []
+            for row in Table(child, doc).rows:
+                cells = "".join("<td>" + "".join(para(p) for p in cell.paragraphs) + "</td>" for cell in row.cells)
+                rows.append(f"<tr>{cells}</tr>")
+            parts.append("<table>" + "".join(rows) + "</table>")
+    body = "\n".join(parts).replace("</li>\n<li>", "</li><li>")
+    return ("<!doctype html><meta charset='utf-8'><style>body{font:14px/1.45 Arial,sans-serif;margin:24px;"
+            "color:#222}td{vertical-align:top;padding:6px 10px;border-bottom:1px solid #ddd}"
+            "li{margin:2px 0}</style>" + body)
+
+
+class LabelStore:
+    """CSV-backed labels, upserted by (cv_id, job_id) and written atomically."""
+
+    def __init__(self, reviewer: str) -> None:
+        self.reviewer = reviewer
+        self.path = LABEL_DIR / f"labels_{reviewer}.csv"
+        self.lock = threading.Lock()
+        self.rows: dict[tuple[str, str], dict[str, str]] = {}
+        if self.path.exists():
+            with self.path.open() as f:
+                for r in csv.DictReader(f):
+                    self.rows[(r["cv_id"], r["job_id"])] = r
+
+    def save(self, cv_id: str, job_id: str, label: int, unsure: bool, note: str, seconds: int) -> None:
+        with self.lock:
+            self.rows[(cv_id, job_id)] = {
+                "cv_id": cv_id, "job_id": job_id, "label": str(label), "unsure": str(unsure).lower(),
+                "note": note, "reviewer": self.reviewer,
+                "labelled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "seconds": str(seconds),
+            }
+            LABEL_DIR.mkdir(parents=True, exist_ok=True)
+            fd, tmp = tempfile.mkstemp(dir=LABEL_DIR, suffix=".tmp")
+            with os.fdopen(fd, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=FIELDS)
+                w.writeheader()
+                w.writerows(self.rows[k] for k in sorted(self.rows))
+            os.replace(tmp, self.path)  # atomic: a crash never leaves a half-written file
+
+
+# ---------------------------------------------------------------- HTTP
+
+class App:
+    def __init__(self, reviewer: str) -> None:
+        self.reviewer = reviewer
+        self.manifest = load_manifest()
+        self.queue = load_queue(reviewer, self.manifest)
+        self.store = LabelStore(reviewer)
+        self.jobs = {j: job_html(j) for j in JOB_IDS}
+
+    def state(self) -> dict[str, Any]:
+        return {
+            "reviewer": self.reviewer,
+            "queue": [{"cv_id": c, "format": self.manifest[c]["format"]} for c in self.queue],
+            "jobs": [{"id": j, "title": self.jobs[j][0], "html": self.jobs[j][1]} for j in JOB_IDS],
+            "labels": {f"{c}|{j}": {"label": int(r["label"]), "unsure": r["unsure"] == "true", "note": r["note"]}
+                       for (c, j), r in self.store.rows.items()},
+        }
+
+
+def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, fmt: str, *args: Any) -> None:  # quieter, no CV content in logs
+            log.debug("%s %s", self.command, self.path)
+
+        def send(self, status: int, body: bytes, ctype: str) -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def error(self, status: int, msg: str) -> None:
+            self.send(status, json.dumps({"error": msg}).encode(), "application/json")
+
+        def do_GET(self) -> None:  # noqa: N802
+            if self.path == "/":
+                self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif self.path == "/api/state":
+                self.send(200, json.dumps(app.state()).encode(), "application/json")
+            elif m := re.fullmatch(r"/cv/(C\d{3})", self.path):
+                cv_id = m.group(1)
+                if cv_id not in app.queue:
+                    return self.error(HTTPStatus.NOT_FOUND, "unknown CV")
+                fmt = app.manifest[cv_id]["format"]
+                path = DATA / app.manifest[cv_id]["file"]
+                if fmt == "pdf":
+                    self.send(200, path.read_bytes(), "application/pdf")
+                else:
+                    self.send(200, docx_html(path).encode(), "text/html; charset=utf-8")
+            else:
+                self.error(HTTPStatus.NOT_FOUND, "not found")
+
+        def do_POST(self) -> None:  # noqa: N802
+            if self.path != "/api/label":
+                return self.error(HTTPStatus.NOT_FOUND, "not found")
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length > 10_000:
+                    raise ValueError("body too large")
+                body = json.loads(self.rfile.read(length))
+                cv_id, job_id, label = body["cv_id"], body["job_id"], body["label"]
+                if not (isinstance(cv_id, str) and CV_ID.match(cv_id) and cv_id in app.queue):
+                    raise ValueError("bad cv_id")
+                if job_id not in JOB_IDS:
+                    raise ValueError("bad job_id")
+                if not (isinstance(label, int) and not isinstance(label, bool) and 0 <= label <= 3):
+                    raise ValueError("label must be an integer 0-3")
+                note = str(body.get("note", ""))[:MAX_NOTE].replace("\n", " ")
+                seconds = max(0, min(int(body.get("seconds", 0)), 24 * 3600))
+                app.store.save(cv_id, job_id, label, bool(body.get("unsure", False)), note, seconds)
+            except (KeyError, ValueError, TypeError, json.JSONDecodeError) as e:
+                return self.error(HTTPStatus.BAD_REQUEST, str(e))
+            self.send(200, b'{"ok": true}', "application/json")
+
+    return Handler
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--reviewer", required=True, help="reviewer id, e.g. primary or reviewer2")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    if not REVIEWER.match(args.reviewer):
+        parser.error("reviewer must match [a-z0-9_]{1,32}")
+
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    app = App(args.reviewer)
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(app))
+    done = sum(1 for c in app.queue for j in JOB_IDS if (c, j) in app.store.rows)
+    log.info("Reviewer %r: %d CVs (%d pairs), %d already labelled -> %s",
+             args.reviewer, len(app.queue), 3 * len(app.queue), done, app.store.path.relative_to(ROOT))
+    log.info("Open http://127.0.0.1:%d  (Ctrl+C to stop)", args.port)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        log.info("stopped")
+
+
+if __name__ == "__main__":
+    main()
