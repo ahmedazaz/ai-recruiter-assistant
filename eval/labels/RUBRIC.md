@@ -132,11 +132,20 @@ uv run eval/label_tool.py --reviewer primary     # all 50 CVs (150 pairs)
 uv run eval/label_tool.py --reviewer reviewer2   # the 10 CVs in eval/labels/queues/queue_reviewer2.csv
 ```
 
-Open http://127.0.0.1:8765. The CV is on the left, and the three jobs are tabs on the right with
-their core items. Press **0–3** to label the active job (the tool moves to the next unlabelled job),
-**n** / **p** for the next or previous CV, and use **First unfinished** to resume. Every label is
-saved immediately, so you can stop at any time and continue later. The CV order is shuffled per
-reviewer. The tool never reads `eval/gold/` (this is covered by a test).
+Open http://127.0.0.1:8765. The CV is on the left, and the three jobs are tabs on the right. For the
+active job, which is shown in a coloured banner ("Labelling: CV 2 of 50 → J3 · Data Analyst"):
+
+1. **Tick the checklist.** Tick a required item only if it has clear evidence (§2); tick a preferred
+   item for any evidence, a skills-list mention included. Core items are marked **CORE**.
+2. The tool shows the **rubric suggestion** (§1). For "0 or 1" you decide relevance yourself.
+3. **Choose the label.** If it differs from the suggestion, a short **note is required**.
+4. **Open the next job tab yourself.** There is no auto-advance, by design: in the first practice
+   round, labels landed on the wrong job.
+
+Keys **0–3** label only an unlabelled pair. A saved label changes only with a mouse click. Use
+**n** / **p** for the next or previous CV and **First unfinished** to resume. Every label is saved
+immediately, together with the checklist (`checks` column). The CV order is shuffled per reviewer.
+The tool never reads `eval/gold/` (this is covered by a test).
 
 ## Output format
 
@@ -152,3 +161,4 @@ Labels are saved by the labelling tool to `eval/labels/labels_<reviewer>.csv`:
 | `reviewer` | `primary` / `reviewer2` |
 | `labelled_at` | ISO timestamp |
 | `seconds` | Time spent on this pair, used to spot hard pairs |
+| `checks` | Checklist ticks, e.g. `R=1110111;P=00011` (one digit per required / preferred item, in job-description order). This gives a human per-requirement verdict for evaluating the matcher in Phase 10 |

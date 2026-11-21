@@ -133,6 +133,53 @@ def test_cv_endpoints(server: str) -> None:
         assert get(f"{server}{path}")[0] == 404, path
 
 
+@pytest.mark.parametrize("job_id, expected", [
+    ("J1", ["Python", "large language models", "retrieval-augmented generation"]),
+    ("J2", ["Python", "REST APIs", "SQL"]),
+    ("J3", ["SQL", "Power BI or Tableau", "statistics"]),
+])
+def test_core_items_point_at_the_rubric_core(job_id: str, expected: list[str]) -> None:
+    """If a job description's bullet order changes, CORE_BULLETS must be updated too."""
+    core = [q["text"] for q in label_tool.job_checklist(job_id)["required"] if q["core"]]
+    assert len(core) == len(expected)
+    for text, word in zip(core, expected):
+        assert word in text, f"{job_id} core item {text!r} should mention {word!r}"
+
+
+@pytest.mark.parametrize("req, pref, expected", [
+    ("11111111", "00000", (2, 2)),  # all required, too few preferred
+    ("11111111", "11000", (3, 3)),  # all required + 2 preferred
+    ("01111111", "11111", (2, 2)),  # one non-core gap (experience) -> still 2
+    ("01111110", "11111", (0, 1)),  # two non-core gaps -> capped
+    ("10111111", "11111", (0, 1)),  # core gap (Python) -> capped
+    ("00000000", "00000", (0, 1)),
+])
+def test_suggest_label_follows_rubric(req: str, pref: str, expected: tuple[int, int]) -> None:
+    got = label_tool.suggest_label("J1", [c == "1" for c in req], [c == "1" for c in pref])
+    assert got == expected
+
+
+def test_checks_are_validated_and_saved(server: str, tmp_labels: Path) -> None:
+    base = {"cv_id": "C043", "job_id": "J1"}
+    strong = "R=11111111;P=11000"
+    assert post(f"{server}/api/label", {**base, "label": 3, "checks": strong}) == 200
+    assert read_labels(tmp_labels / "labels_tester.csv")[0]["checks"] == strong
+
+    # Label outside the rubric suggestion: rejected without a note, accepted with one.
+    assert post(f"{server}/api/label", {**base, "label": 1, "checks": strong}) == 400
+    assert post(f"{server}/api/label", {**base, "label": 1, "checks": strong, "note": "experience is academic"}) == 200
+
+    for bad in ("R=111;P=11000", "R=11111111;P=1", "garbage", "R=1111111x;P=11000"):
+        assert post(f"{server}/api/label", {**base, "label": 2, "checks": bad}) == 400, bad
+
+
+def test_old_label_files_without_checks_still_load(tmp_labels: Path) -> None:
+    (tmp_labels / "labels_legacy.csv").write_text(
+        "cv_id,job_id,label,unsure,note,reviewer,labelled_at,seconds\nC043,J1,2,false,,legacy,x,5\n")
+    state = label_tool.App("legacy").state()
+    assert state["labels"]["C043|J1"] == {"label": 2, "unsure": False, "note": "", "checks": ""}
+
+
 @pytest.fixture()
 def practice_server(tmp_labels: Path) -> Iterator[str]:
     app = label_tool.App("tester", practice=True)

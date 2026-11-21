@@ -182,5 +182,13 @@ uv run datagen/check_render.py   # read the files back and verify them
    They are kept outside `data/`, never counted, and labelled with `label_tool.py --practice`. Compare
    with `eval/compare_calibration.py`, then open `KEY.md`, which gives the reference label and the
    deciding rubric rule for each pair. Every quote in the key was checked against the rendered CVs.
+
+   **Round 1 (primary reviewer): 0/9 agreement with the key, labels about 2 points too high on
+   average** (kept as `labels_primary_round1.csv`). Diagnosis: the labels were not tied to the
+   active job. The tool auto-advanced between job tabs, did not make the active job obvious, and let
+   a key press overwrite a saved label. Changes made in response: a coloured "Labelling: CV → job"
+   banner, no auto-advance, keyboard limited to unlabelled pairs, and a per-requirement checklist
+   with the rubric's suggested label (the same logic as `check_cvs.py`, verified on 46/46 CVs), with
+   a note required to deviate from it. Round 2 measures whether this fixed it.
 7. Blind labelling (primary reviewer: all 150 pairs; second reviewer: 30 pairs).
 8. Freeze as `dataset-v1`.

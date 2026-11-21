@@ -46,7 +46,12 @@ CALIBRATION_DIR = LABEL_DIR / "calibration"  # practice CVs (P001-P003), never p
 PAGE = Path(__file__).with_name("label_tool.html")
 
 JOB_IDS = ("J1", "J2", "J3")
-FIELDS = ["cv_id", "job_id", "label", "unsure", "note", "reviewer", "labelled_at", "seconds"]
+FIELDS = ["cv_id", "job_id", "label", "unsure", "note", "reviewer", "labelled_at", "seconds", "checks"]
+
+# Core items per job (RUBRIC.md quick reference), as 0-based positions in the job description's
+# "## Requirements" bullet list. tests/test_label_tool.py pins these to the expected wording.
+CORE_BULLETS = {"J1": (1, 2, 3), "J2": (1, 2, 3), "J3": (1, 2, 4)}
+CHECKS = re.compile(r"^R=([01]+);P=([01]*)$")
 CV_ID = re.compile(r"^[CP]\d{3}$")
 REVIEWER = re.compile(r"^[a-z0-9_]{1,32}$")
 MAX_NOTE = 500
@@ -121,6 +126,39 @@ def job_html(job_id: str) -> tuple[str, str]:
     return title, "\n".join(out)
 
 
+def job_checklist(job_id: str) -> dict[str, list[Any]]:
+    """Required and preferred items for the checklist, read from the job description bullets."""
+    path = next(JOBS_DIR.glob(f"{job_id}_*.md"))
+    sections: dict[str, list[str]] = {}
+    current = ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            current = line[3:].strip()
+        elif line.startswith("- ") and current in ("Requirements", "Nice to have"):
+            sections.setdefault(current, []).append(line[2:].strip())
+    required = sections.get("Requirements", [])
+    core = set(CORE_BULLETS[job_id])
+    if max(core) >= len(required):
+        raise ValueError(f"{job_id}: core positions {sorted(core)} exceed {len(required)} requirements")
+    return {"required": [{"text": t, "core": i in core} for i, t in enumerate(required)],
+            "preferred": sections.get("Nice to have", [])}
+
+
+def suggest_label(job_id: str, required_met: list[bool], preferred_met: list[bool]) -> tuple[int, int]:
+    """The mechanical part of RUBRIC.md §1. Returns the allowed (min, max) label.
+
+    Any core item missing, or 2+ required items missing -> 0 or 1 (reviewer judges relevance).
+    All required met and >= 2 preferred met -> 3. Otherwise -> 2.
+    """
+    core = CORE_BULLETS[job_id]
+    missing = [i for i, met in enumerate(required_met) if not met]
+    if any(i in core for i in missing) or len(missing) >= 2:
+        return (0, 1)
+    if not missing and sum(preferred_met) >= 2:
+        return (3, 3)
+    return (2, 2)
+
+
 def docx_html(path: Path) -> str:
     """Readable HTML view of a DOCX (browsers cannot display DOCX natively)."""
     doc = Document(str(path))
@@ -163,15 +201,18 @@ class LabelStore:
         if self.path.exists():
             with self.path.open() as f:
                 for r in csv.DictReader(f):
+                    r.setdefault("checks", "")  # files written before the checklist existed
+                    r["checks"] = r["checks"] or ""
                     self.rows[(r["cv_id"], r["job_id"])] = r
 
-    def save(self, cv_id: str, job_id: str, label: int, unsure: bool, note: str, seconds: int) -> None:
+    def save(self, cv_id: str, job_id: str, label: int, unsure: bool, note: str, seconds: int,
+             checks: str = "") -> None:
         with self.lock:
             self.rows[(cv_id, job_id)] = {
                 "cv_id": cv_id, "job_id": job_id, "label": str(label), "unsure": str(unsure).lower(),
                 "note": note, "reviewer": self.reviewer,
                 "labelled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                "seconds": str(seconds),
+                "seconds": str(seconds), "checks": checks,
             }
             self.label_dir.mkdir(parents=True, exist_ok=True)
             fd, tmp = tempfile.mkstemp(dir=self.label_dir, suffix=".tmp")
@@ -194,16 +235,33 @@ class App:
         self.queue = load_queue(reviewer, self.manifest, use_queue_file=not practice)
         self.store = LabelStore(reviewer, LABEL_DIR / "calibration" if practice else None)
         self.jobs = {j: job_html(j) for j in JOB_IDS}
+        self.checklists = {j: job_checklist(j) for j in JOB_IDS}
 
     def state(self) -> dict[str, Any]:
         return {
             "reviewer": self.reviewer,
             "practice": self.practice,
             "queue": [{"cv_id": c, "format": self.manifest[c]["format"]} for c in self.queue],
-            "jobs": [{"id": j, "title": self.jobs[j][0], "html": self.jobs[j][1]} for j in JOB_IDS],
-            "labels": {f"{c}|{j}": {"label": int(r["label"]), "unsure": r["unsure"] == "true", "note": r["note"]}
+            "jobs": [{"id": j, "title": self.jobs[j][0], "html": self.jobs[j][1], **self.checklists[j]}
+                     for j in JOB_IDS],
+            "labels": {f"{c}|{j}": {"label": int(r["label"]), "unsure": r["unsure"] == "true", "note": r["note"],
+                                    "checks": r.get("checks", "")}
                        for (c, j), r in self.store.rows.items()},
         }
+
+    def validate_checks(self, job_id: str, checks: str, label: int, note: str) -> None:
+        """Checks look like 'R=10110111;P=01000'. A label outside the rubric's suggestion needs a note."""
+        m = CHECKS.match(checks)
+        if not m:
+            raise ValueError("checks must look like R=0101...;P=01...")
+        req, pref = m.group(1), m.group(2)
+        cl = self.checklists[job_id]
+        if len(req) != len(cl["required"]) or len(pref) != len(cl["preferred"]):
+            raise ValueError("checks do not match the job's requirement count")
+        lo, hi = suggest_label(job_id, [c == "1" for c in req], [c == "1" for c in pref])
+        if not lo <= label <= hi and not note:
+            allowed = str(lo) if lo == hi else f"{lo} or {hi}"
+            raise ValueError(f"label {label} differs from the rubric suggestion ({allowed}); add a note explaining why")
 
 
 def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
@@ -255,9 +313,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     raise ValueError("bad job_id")
                 if not (isinstance(label, int) and not isinstance(label, bool) and 0 <= label <= 3):
                     raise ValueError("label must be an integer 0-3")
-                note = str(body.get("note", ""))[:MAX_NOTE].replace("\n", " ")
+                note = str(body.get("note", ""))[:MAX_NOTE].replace("\n", " ").strip()
                 seconds = max(0, min(int(body.get("seconds", 0)), 24 * 3600))
-                app.store.save(cv_id, job_id, label, bool(body.get("unsure", False)), note, seconds)
+                checks = str(body.get("checks", ""))
+                if checks:  # optional for API clients; the page always sends it
+                    app.validate_checks(job_id, checks, label, note)
+                app.store.save(cv_id, job_id, label, bool(body.get("unsure", False)), note, seconds, checks)
             except (KeyError, ValueError, TypeError, json.JSONDecodeError) as e:
                 return self.error(HTTPStatus.BAD_REQUEST, str(e))
             self.send(200, b'{"ok": true}', "application/json")
