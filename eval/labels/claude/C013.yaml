@@ -1,0 +1,22 @@
+cv_id: C013
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Node.js backend developer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: "Backend Developer — Souqly", note: "Dec 2022 to Nov 2026 = 3.9 yrs"}
+    R2: {verdict: unknown, note: "TypeScript/JavaScript only; no Python"}
+    R3: {verdict: met, quote: "Build REST APIs in Node.js and TypeScript (Express)"}
+    R4: {verdict: unknown, note: "MongoDB only; no relational database or SQL"}
+    R5: {verdict: met, quote: "run builds in GitHub Actions and ship Docker images"}
+    R6: {verdict: met, quote: "Write Jest unit tests"}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P6: {verdict: met, quote: "Integrated a local payment gateway"}
+  label: 1
+  note: "Backend background, but Python and SQL core items are missing (Node.js-only trap)"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend developer; no SQL, BI or statistics"

@@ -1,0 +1,24 @@
+cv_id: C012
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Applied Informatics"}}
+  label: 0
+  note: "Java backend developer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: "Backend Developer (Java) — Danubia Bank", note: "Mar 2021 to Nov 2026 = 5.7 yrs"}
+    R2: {verdict: unknown, note: "Java and Kotlin only; no Python"}
+    R3: {verdict: met, quote: "Build Spring Boot REST APIs"}
+    R4: {verdict: met, quote: "Design Oracle and PostgreSQL schemas and write complex SQL"}
+    R5: {verdict: met, quote: ["Containerised the services with Docker", "maintain the Jenkins CI pipeline"]}
+    R6: {verdict: met, quote: "Write JUnit and integration tests"}
+    R7: {verdict: met, quote: "BSc Applied Informatics"}
+  preferred:
+    P1: {verdict: met, quote: "Integrated Kafka to publish card transaction events"}
+    P2: {verdict: met, quote: "deployed them to OpenShift (Kubernetes)"}
+    P6: {verdict: met, quote: "card-management platform"}
+  label: 1
+  note: "Strong backend, but the Python core item is missing (Java-only trap)"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "settlement SQL, not an analysis role"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Applied Informatics"}}
+  label: 0
+  note: "Backend developer; no BI or statistics"

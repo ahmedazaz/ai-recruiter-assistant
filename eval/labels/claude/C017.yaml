@@ -1,0 +1,23 @@
+cv_id: C017
+J1:
+  required:
+    R1: {verdict: met, quote: "Data Scientist — Sahra Insurance", note: "Dec 2022 to Nov 2026 = 3.9 yrs"}
+    R2: {verdict: met, quote: "Built gradient-boosting models in Python (LightGBM)"}
+    R3: {verdict: unknown, note: "used ChatGPT for drafting; using is not building (J1 trap)"}
+    R4: {verdict: unknown}
+    R5: {verdict: met, quote: "Trained a TensorFlow image classifier"}
+    R6: {verdict: met, quote: "Validated every model with time-based cross-validation and holdout AUC"}
+    R7: {verdict: met, quote: "Run models as nightly batch jobs packaged with Docker on Azure"}
+    R8: {verdict: met, quote: "BSc Mathematics"}
+  preferred:
+    P5: {verdict: met, quote: "MSc Data Science"}
+  label: 1
+  note: "Classical-ML data scientist with no LLM/RAG work (J1 trap)"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Built gradient-boosting models in Python (LightGBM)"}, R3: {verdict: unknown}, R4: {verdict: unknown, note: "SQL listed only"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Data scientist; no APIs or backend work"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Built gradient-boosting models in Python (LightGBM)"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Mathematics"}}
+  label: 0
+  note: "Data scientist; no SQL analysis, BI or hypothesis testing"

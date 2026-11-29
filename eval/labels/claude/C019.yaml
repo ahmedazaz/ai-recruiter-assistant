@@ -1,0 +1,38 @@
+cv_id: C019
+J1:
+  required:
+    R1: {verdict: unknown, note: "QA and support roles only"}
+    R2: {verdict: unknown, note: "Python listed only"}
+    R3: {verdict: unknown, note: "one hobby app that sends PDFs to the OpenAI API: weak evidence (J1 trap)"}
+    R4: {verdict: unknown, note: "RAG listed only"}
+    R5: {verdict: unknown, note: "listed only"}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown, note: "Docker listed only"}
+    R8: {verdict: unknown, note: "BA English Philology; no equivalent experience"}
+  preferred:
+    P1: {verdict: met, quote: "LoRA, QLoRA, PEFT"}
+    P2: {verdict: met, quote: "Pinecone, Weaviate, Qdrant, Chroma, FAISS, pgvector, Milvus"}
+    P3: {verdict: met, quote: "vLLM"}
+    P4: {verdict: met, quote: "AWS SageMaker, GCP Vertex AI"}
+  label: 0
+  note: "Long AI keyword list (§3.2) with no matching experience; QA analyst"
+  unsure: true
+J2:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown, note: "Python listed only"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown, note: "SQL listed only"}
+    R5: {verdict: unknown, note: "listed only"}
+    R6: {verdict: met, quote: "Wrote a handful of Selenium smoke tests"}
+    R7: {verdict: unknown}
+  preferred:
+    P2: {verdict: met, quote: "Docker, Kubernetes"}
+    P3: {verdict: met, quote: "AWS SageMaker"}
+    P6: {verdict: met, quote: "mobile banking app"}
+  label: 0
+  note: "QA analyst; no backend development"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: unknown, note: "listed only"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "QA analyst; no analysis work"

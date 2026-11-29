@@ -1,0 +1,23 @@
+cv_id: C014
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: unknown}}
+  label: 0
+  note: "Junior analyst; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Pull order data with SQL queries"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Junior analyst; no programming or APIs"
+J3:
+  required:
+    R1: {verdict: not_met, quote: ["Junior Data Analyst — Rawdah Home Furnishings", "Data Analytics Intern (Internship) — Gulf Point Telecom"], note: "Mar 2025-Nov 2026 = 1.7 yrs + 3-month internship at half = 1.8 yrs; summary claims 5+ yrs (§3.5)"}
+    R2: {verdict: unknown, note: "basic SELECT/WHERE/GROUP BY only; 'Advanced SQL' is listed only"}
+    R3: {verdict: unknown, note: "refreshed existing Power BI reports; did not build dashboards"}
+    R4: {verdict: unknown, note: "Python listed only"}
+    R5: {verdict: unknown, note: "statistics listed only"}
+    R6: {verdict: unknown, note: "'Communication' listed only (§3.9)"}
+    R7: {verdict: unknown, note: "business administration is not a listed or clearly related field"}
+  preferred:
+    P4: {verdict: met, quote: "Prepare weekly sales reports in Excel using pivot tables"}
+    P5: {verdict: met, quote: "Rawdah Home Furnishings"}
+  label: 1
+  note: "Relevant junior analyst, but advanced SQL, BI and statistics are only claimed; dates contradict the 5+ yrs claim"
