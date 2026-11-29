@@ -208,19 +208,26 @@ class LabelStore:
     def save(self, cv_id: str, job_id: str, label: int, unsure: bool, note: str, seconds: int,
              checks: str = "") -> None:
         with self.lock:
-            self.rows[(cv_id, job_id)] = {
+            # Build the new state, write it, and only then keep it in memory. If the write fails,
+            # memory still matches the file, so a label reported as "not saved" never resurfaces.
+            rows = {**self.rows, (cv_id, job_id): {
                 "cv_id": cv_id, "job_id": job_id, "label": str(label), "unsure": str(unsure).lower(),
                 "note": note, "reviewer": self.reviewer,
                 "labelled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "seconds": str(seconds), "checks": checks,
-            }
+            }}
             self.label_dir.mkdir(parents=True, exist_ok=True)
             fd, tmp = tempfile.mkstemp(dir=self.label_dir, suffix=".tmp")
-            with os.fdopen(fd, "w", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=FIELDS)
-                w.writeheader()
-                w.writerows(self.rows[k] for k in sorted(self.rows))
-            os.replace(tmp, self.path)  # atomic: a crash never leaves a half-written file
+            try:
+                with os.fdopen(fd, "w", newline="") as f:
+                    w = csv.DictWriter(f, fieldnames=FIELDS)
+                    w.writeheader()
+                    w.writerows(rows[k] for k in sorted(rows))
+                os.replace(tmp, self.path)  # atomic: a crash never leaves a half-written file
+            except BaseException:
+                Path(tmp).unlink(missing_ok=True)
+                raise
+            self.rows = rows
 
 
 # ---------------------------------------------------------------- HTTP
@@ -321,6 +328,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 app.store.save(cv_id, job_id, label, bool(body.get("unsure", False)), note, seconds, checks)
             except (KeyError, ValueError, TypeError, json.JSONDecodeError) as e:
                 return self.error(HTTPStatus.BAD_REQUEST, str(e))
+            except OSError as e:
+                log.error("could not write labels file: %s", e.strerror)
+                return self.error(HTTPStatus.INTERNAL_SERVER_ERROR, "label NOT saved: could not write the labels file")
             self.send(200, b'{"ok": true}', "application/json")
 
     return Handler

@@ -234,3 +234,24 @@ def test_never_reads_hidden_gold_files(tmp_labels: Path, monkeypatch: pytest.Mon
         assert post(f"{base}/api/label", {"cv_id": app.queue[0], "job_id": "J2", "label": 1}) == 200
     finally:
         httpd.shutdown()
+
+
+def test_failed_write_is_not_kept(server: str, tmp_labels: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A label whose disk write fails must not reach the file later via another save."""
+    pair = {"cv_id": "C043", "unsure": False, "note": "", "seconds": 5}
+    assert post(f"{server}/api/label", {**pair, "job_id": "J1", "label": 1}) == 200
+
+    real_replace = label_tool.os.replace
+
+    def disk_full(*args: Any) -> None:
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(label_tool.os, "replace", disk_full)
+    assert post(f"{server}/api/label", {**pair, "job_id": "J1", "label": 3}) == 500
+    assert not list(tmp_labels.glob("*.tmp")), "temp file must be cleaned up"
+
+    monkeypatch.setattr(label_tool.os, "replace", real_replace)
+    assert post(f"{server}/api/label", {**pair, "job_id": "J2", "label": 0}) == 200
+
+    labels = {(r["cv_id"], r["job_id"]): r["label"] for r in read_labels(tmp_labels / "labels_tester.csv")}
+    assert labels == {("C043", "J1"): "1", ("C043", "J2"): "0"}, "the failed label 3 must not appear"
