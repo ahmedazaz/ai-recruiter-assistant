@@ -1,0 +1,24 @@
+cv_id: C040
+J1:
+  required:
+    R1: {verdict: met, quote: ["Postdoctoral Research Associate, NLP Group — University of Edinburgh", "PhD Researcher — University of Edinburgh"], note: "Oct 2019 to Nov 2026 = 7.1 yrs of relevant research; counts fully (§3.4)"}
+    R2: {verdict: met, quote: "all research code is written in Python"}
+    R3: {verdict: met, quote: "Built a public demo with structured JSON outputs and tool use"}
+    R4: {verdict: met, quote: "built the pipeline (chunking, dense retrieval with FAISS, cross-encoder reranking)"}
+    R5: {verdict: met, quote: "Fine-tuned 7B models with LoRA in PyTorch"}
+    R6: {verdict: met, quote: "Designed a benchmark for citation faithfulness"}
+    R7: {verdict: met, quote: "packaged with Docker for the university GPU cluster"}
+    R8: {verdict: met, quote: "BSc Computer Engineering"}
+  preferred:
+    P1: {verdict: met, quote: "Fine-tuned 7B models with LoRA"}
+    P2: {verdict: met, quote: "dense retrieval with FAISS"}
+    P5: {verdict: met, quote: "MSc Artificial Intelligence"}
+  note: "Academic path judged on evidence (§3.7)"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "all research code is written in Python"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Engineering"}}
+  label: 0
+  note: "NLP researcher; no APIs, databases or backend work"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: met, quote: "all research code is written in Python"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Engineering"}}
+  label: 0
+  note: "NLP researcher; no SQL, BI or statistics"

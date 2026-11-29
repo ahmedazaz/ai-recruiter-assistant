@@ -1,0 +1,25 @@
+cv_id: C026
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "design FastAPI services in Python"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend engineer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: ["Senior Backend Engineer — Paylane", "Backend Engineer — Souk Online"], note: "Jan 2019 to Nov 2026 = 7.9 yrs"}
+    R2: {verdict: met, quote: "design FastAPI services in Python"}
+    R3: {verdict: met, quote: "Built Django REST APIs for the marketplace catalogue"}
+    R4: {verdict: met, quote: "Designed PostgreSQL schemas for the ledger"}
+    R5: {verdict: met, quote: "Docker images built and tested in GitHub Actions"}
+    R6: {verdict: met, quote: "Maintain pytest suites"}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P1: {verdict: met, quote: "Publish payment events to Kafka"}
+    P2: {verdict: met, quote: "Run services on Kubernetes (EKS) on AWS"}
+    P3: {verdict: met, quote: "Run services on Kubernetes (EKS) on AWS"}
+    P4: {verdict: met, quote: "Set up Prometheus and Grafana for service-level objectives and OpenTelemetry tracing"}
+    P5: {verdict: met, quote: "Implemented the OAuth 2.0 client-credentials flow"}
+    P6: {verdict: met, quote: "Lead the payments-authorisation team"}
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "reconciliation queries, not an analysis role"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend engineer; no BI or statistics"

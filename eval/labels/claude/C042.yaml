@@ -1,0 +1,24 @@
+cv_id: C042
+J1:
+  required:
+    R1: {verdict: met, quote: "Computer Vision Engineer — Optiscan Robotics", note: "Feb 2022 to Nov 2026 = 4.8 yrs"}
+    R2: {verdict: met, quote: "Write the data and training pipelines in Python"}
+    R3: {verdict: unknown, note: "computer vision; no LLM work"}
+    R4: {verdict: unknown}
+    R5: {verdict: met, quote: "Train PyTorch object-detection models"}
+    R6: {verdict: met, quote: "track mAP per release"}
+    R7: {verdict: met, quote: "Package inference in Docker"}
+    R8: {verdict: met, quote: "MEng Computer Science"}
+  preferred:
+    P3: {verdict: met, quote: "Optimise models with TensorRT and INT8 quantisation"}
+    P5: {verdict: met, quote: "MEng Computer Science (Computer"}
+  label: 1
+  note: "Strong ML engineer in a different subfield; LLM and RAG core items missing"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Write the data and training pipelines in Python"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "MEng Computer Science"}}
+  label: 0
+  note: "Computer vision engineer; no backend work"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write the data and training pipelines in Python"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "MEng Computer Science"}}
+  label: 0
+  note: "Computer vision engineer; no analysis work"

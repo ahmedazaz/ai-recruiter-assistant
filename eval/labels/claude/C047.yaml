@@ -1,0 +1,24 @@
+cv_id: C047
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: unknown}}
+  label: 0
+  note: "Marketing coordinator; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Marketing coordinator; no backend work"
+J3:
+  required:
+    R1: {verdict: unknown, note: "marketing coordination role, not data analysis"}
+    R2: {verdict: unknown, note: "no SQL"}
+    R3: {verdict: unknown, note: "Looker Studio reports; not Power BI or Tableau"}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown, note: "split tests without any statistical testing"}
+    R6: {verdict: met, quote: "Present campaign results to the brand managers every month"}
+    R7: {verdict: unknown, note: "business administration is not a listed or clearly related field"}
+  preferred:
+    P4: {verdict: met, quote: "Track campaign performance in Google Analytics and Excel"}
+    P5: {verdict: met, quote: "cosmetics retailer"}
+  label: 1
+  note: "Adjacent background (campaign reporting, split tests, presenting) but all core items missing"
+  unsure: true

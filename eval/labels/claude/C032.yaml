@@ -1,0 +1,15 @@
+cv_id: C032
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BEng Civil Engineering"}}
+  label: 0
+  note: "Civil engineer; different profession"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Civil engineer; different profession"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  preferred:
+    P4: {verdict: met, quote: "Prepare quantity take-offs and monthly cost reports in Excel"}
+  label: 0
+  note: "Civil engineer; different profession"

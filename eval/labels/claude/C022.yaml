@@ -1,0 +1,28 @@
+cv_id: C022
+J1:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown, note: "Python listed only"}
+    R3: {verdict: unknown, note: "integrated another team's chat widget in the UI; did not build the LLM app"}
+    R4: {verdict: unknown, note: "listed only"}
+    R5: {verdict: unknown, note: "listed only"}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown, note: "listed only"}
+    R8: {verdict: met, quote: "BE Computer Engineering"}
+  preferred:
+    P1: {verdict: met, quote: "Fine-tuning, LoRA"}
+    P2: {verdict: met, quote: "Pinecone, Chroma, FAISS"}
+    P4: {verdict: met, quote: "AWS, GCP"}
+  label: 0
+  note: "Frontend developer with an AI keyword list (§3.2)"
+J2:
+  required: {R1: {verdict: unknown, note: "frontend roles"}, R2: {verdict: unknown, note: "listed only"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown, note: "listed only"}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BE Computer Engineering"}}
+  preferred:
+    P2: {verdict: met, quote: "Docker, Kubernetes"}
+    P3: {verdict: met, quote: "Docker, Kubernetes, AWS"}
+  label: 0
+  note: "Frontend developer; no backend work"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown, note: "listed only"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BE Computer Engineering"}}
+  label: 0
+  note: "Frontend developer; no analysis work"

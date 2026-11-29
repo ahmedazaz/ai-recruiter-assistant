@@ -1,0 +1,22 @@
+cv_id: C027
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Built monthly churn forecasts in Python (statsmodels)"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: unknown, note: "economics is not CS/engineering/maths"}}
+  label: 0
+  note: "Data analyst; no ML engineering work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Built monthly churn forecasts in Python (statsmodels)"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write SQL with window functions in Snowflake"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Data analyst; no APIs or backend work"
+J3:
+  required:
+    R1: {verdict: met, quote: "Data Analyst — Fieldstone Telecom", note: "Mar 2023 to Nov 2026 = 3.7 yrs"}
+    R2: {verdict: met, quote: "Write SQL with window functions in Snowflake"}
+    R3: {verdict: met, quote: "Build Tableau dashboards on network usage and monthly churn"}
+    R4: {verdict: met, quote: "Built monthly churn forecasts in Python (statsmodels)"}
+    R5: {verdict: met, quote: "Ran A/B tests on retention offers and evaluated them with t-tests and confidence intervals"}
+    R6: {verdict: unknown, note: "builds dashboards for teams, but no described presenting or explaining (§3.9)"}
+    R7: {verdict: met, quote: "BSc Economics"}
+  preferred:
+    P1: {verdict: met, quote: "Write SQL with window functions in Snowflake"}
+    P3: {verdict: met, quote: "Built monthly churn forecasts"}
+  note: "Would be 3 with any described stakeholder communication"

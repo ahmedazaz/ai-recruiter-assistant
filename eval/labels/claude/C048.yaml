@@ -1,0 +1,29 @@
+cv_id: C048
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "listed only"}, R3: {verdict: unknown, note: "listed only"}, R4: {verdict: unknown, note: "listed only"}, R5: {verdict: unknown, note: "listed only"}, R6: {verdict: unknown}, R7: {verdict: unknown, note: "listed only"}, R8: {verdict: met, quote: "BSc Management Information Systems", note: "related field"}}
+  preferred:
+    P4: {verdict: met, quote: "GitHub Actions, CI/CD, AWS, Azure,"}
+  label: 0
+  note: "Web developer with a long keyword list (§3.2); no ML work"
+J2:
+  required:
+    R1: {verdict: unknown, note: "WordPress/PHP site customisation and IT support, not backend development"}
+    R2: {verdict: unknown, note: "Python listed only"}
+    R3: {verdict: unknown, note: "REST/FastAPI listed only"}
+    R4: {verdict: met, quote: "Write MySQL queries to export order and contact-form data"}
+    R5: {verdict: unknown, note: "listed only"}
+    R6: {verdict: unknown, note: "listed only"}
+    R7: {verdict: met, quote: "BSc Management Information Systems", note: "related field"}
+  preferred:
+    P1: {verdict: met, quote: "Elasticsearch, Kafka, RabbitMQ"}
+    P2: {verdict: met, quote: "Docker, Kubernetes,"}
+    P3: {verdict: met, quote: "GitHub Actions, CI/CD, AWS"}
+    P4: {verdict: met, quote: "Prometheus, Grafana,"}
+    P5: {verdict: met, quote: "Security: OAuth 2.0, JWT"}
+  label: 0
+  note: "Long backend keyword list (§3.2); experience is WordPress sites and IT support"
+  unsure: true
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "data exports only"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Management Information Systems"}}
+  label: 0
+  note: "Web developer; no analysis work"

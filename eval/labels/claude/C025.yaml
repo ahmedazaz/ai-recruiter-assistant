@@ -1,0 +1,22 @@
+cv_id: C025
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Use Python (pandas) to automate monthly data-quality checks"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: unknown}}
+  label: 0
+  note: "Data analyst; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Use Python (pandas) to automate monthly data-quality checks"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write SQL with CTEs and window functions"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Data analyst; no APIs or backend work"
+J3:
+  required:
+    R1: {verdict: met, quote: "Data Analyst — Brightway Energy", note: "Sep 2024 to Nov 2026 = 2.2 yrs"}
+    R2: {verdict: met, quote: "Write SQL with CTEs and window functions"}
+    R3: {verdict: met, quote: "Build Power BI dashboards on customer arrears"}
+    R4: {verdict: met, quote: "Use Python (pandas) to automate monthly data-quality checks"}
+    R5: {verdict: met, quote: "two-proportion z-test"}
+    R6: {verdict: met, quote: "Walk collections managers through the results in fortnightly reviews"}
+    R7: {verdict: met, quote: "BA Accounting and Finance", note: "finance is related to economics"}
+  preferred:
+    P1: {verdict: met, quote: "against the Azure SQL warehouse"}
+    P4: {verdict: met, quote: "Built complex Excel models with pivot tables and Power Query"}
+  note: "Career change not penalised (§3.7)"

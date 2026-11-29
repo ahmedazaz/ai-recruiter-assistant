@@ -1,0 +1,22 @@
+cv_id: C050
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Write Python services on Starlette"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Informatics"}}
+  label: 0
+  note: "Backend engineer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: ["Backend Engineer — Fjordbank", "Software Engineer — Nordic Ticketing"], note: "Aug 2019 to Nov 2026 = 7.3 yrs"}
+    R2: {verdict: met, quote: "Write Python services on Starlette"}
+    R3: {verdict: met, quote: ["serve the HTTP interface our mobile bank and partner fintechs call", "Built Python HTTP endpoints for seat reservations"], note: "HTTP APIs on Starlette, a FastAPI-like framework (§3.1)"}
+    R4: {verdict: met, quote: "Design relational schemas in Postgres for ledgers and transfers and hand-optimise the slowest queries"}
+    R5: {verdict: met, quote: ["Every service ships as a container image", "merges to main run an automated build-verify-release flow"], note: "containers + CI/CD in other words"}
+    R6: {verdict: met, quote: "Cover money-moving code paths with automated checks that run on every merge"}
+    R7: {verdict: met, quote: "BSc Informatics"}
+  preferred:
+    P1: {verdict: met, quote: "append-only event log that downstream services consume asynchronously"}
+    P5: {verdict: met, quote: "delegated authorisation for partner fintechs using signed, scoped access tokens"}
+    P6: {verdict: met, quote: "Backend Engineer · Digital Banking"}
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Informatics"}}
+  label: 0
+  note: "Backend engineer; no BI or statistics"

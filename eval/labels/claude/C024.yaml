@@ -1,0 +1,21 @@
+cv_id: C024
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Develop Python microservices with Flask and FastAPI"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Telecommunications Engineering"}}
+  label: 0
+  note: "Backend engineer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: "Backend Engineer — Tramway Mobility", note: "Sep 2022 to Nov 2026 = 4.2 yrs"}
+    R2: {verdict: met, quote: "Develop Python microservices with Flask and FastAPI"}
+    R3: {verdict: met, quote: "expose rental, pricing and unlock endpoints to the mobile apps"}
+    R4: {verdict: met, quote: "Own the PostgreSQL schema for trips and pricing"}
+    R5: {verdict: unknown, note: "Docker yes, CI/CD not mentioned"}
+    R6: {verdict: met, quote: "Write unit and integration tests with pytest"}
+    R7: {verdict: met, quote: "BSc Telecommunications Engineering"}
+  preferred:
+    P2: {verdict: met, quote: "AWS EKS (Kubernetes)"}
+    P3: {verdict: met, quote: "Docker on AWS EKS"}
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Telecommunications Engineering"}}
+  label: 0
+  note: "Backend engineer; no BI or statistics"

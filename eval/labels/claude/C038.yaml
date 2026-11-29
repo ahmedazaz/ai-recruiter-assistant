@@ -1,0 +1,23 @@
+cv_id: C038
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Built demand forecasts by store and category with Python (pandas, Prophet)"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Actuarial Science", note: "mathematical field"}}
+  label: 0
+  note: "Analytics lead; no ML engineering or LLM work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "with Python (pandas, Prophet)"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write advanced SQL (window functions, CTEs) in Redshift"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Analytics lead; no APIs or backend work"
+J3:
+  required:
+    R1: {verdict: met, quote: ["Analytics Lead — Mercado Verde", "Data Analyst — Banco Sol"], note: "Aug 2018 to Nov 2026 = 8.3 yrs"}
+    R2: {verdict: met, quote: "Write advanced SQL (window functions, CTEs) in Redshift"}
+    R3: {verdict: met, quote: "Power BI reporting on sales, delivery times and customer retention"}
+    R4: {verdict: met, quote: "Built demand forecasts by store and category with Python (pandas, Prophet)"}
+    R5: {verdict: met, quote: "A/B test sizing, sequential testing rules and a hypothesis-testing checklist"}
+    R6: {verdict: met, quote: "Present the monthly business review to the CEO and leadership team"}
+    R7: {verdict: met, quote: "BSc Actuarial Science", note: "statistics-related field"}
+  preferred:
+    P1: {verdict: met, quote: "in Redshift"}
+    P3: {verdict: met, quote: "Built demand forecasts by store and category"}
+    P4: {verdict: met, quote: "Built credit-card spending reports in Excel and SQL"}
+    P5: {verdict: met, quote: "Analytics Lead · Grocery E-commerce"}
