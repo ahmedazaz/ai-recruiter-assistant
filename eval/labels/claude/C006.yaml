@@ -1,0 +1,38 @@
+cv_id: C006
+J1:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "Build FastAPI services in Python"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown, note: "Docker for web services, not models"}
+    R8: {verdict: met, quote: "BSc Software Engineering"}
+  label: 0
+  note: "Backend engineer; no ML, LLM or RAG work"
+J2:
+  required:
+    R1: {verdict: met, quote: "Backend Engineer — Tallyhub", note: "Sep 2023 to Nov 2026 = 3.2 yrs"}
+    R2: {verdict: met, quote: "Build FastAPI services in Python"}
+    R3: {verdict: met, quote: ["Build FastAPI services in Python", "contract tests for every public endpoint"]}
+    R4: {verdict: met, quote: "Write PostgreSQL migrations with Alembic and tune slow reports with EXPLAIN ANALYZE and better indexes"}
+    R5: {verdict: met, quote: "Ship through a GitHub Actions pipeline that builds Docker images"}
+    R6: {verdict: met, quote: "Keep pytest coverage above 85%"}
+    R7: {verdict: met, quote: "BSc Software Engineering"}
+  preferred:
+    P3: {verdict: met, quote: "deploys them to AWS"}
+    P6: {verdict: met, quote: "invoicing side of an accounting platform", note: "accounting / bank feeds read as fintech"}
+  unsure: true
+  note: "3 depends on reading invoicing and bank feeds as fintech; otherwise 2"
+J3:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown, note: "SQL for migrations and tuning, not analysis"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BSc Software Engineering"}
+  label: 0
+  note: "Backend engineer; no BI or statistics"

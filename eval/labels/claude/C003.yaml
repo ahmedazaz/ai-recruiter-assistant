@@ -1,0 +1,35 @@
+cv_id: C003
+J1:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "Wrote Python scripts to batch-run ANSYS simulations"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+    R8: {verdict: met, quote: "BEng Mechanical Engineering"}
+  label: 0
+  note: "Mechanical engineer; different profession"
+J2:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "Wrote Python scripts to batch-run ANSYS simulations"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown, note: "mechanical engineering is not CS-related"}
+  label: 0
+  note: "Mechanical engineer; different profession"
+J3:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Wrote Python scripts to batch-run ANSYS simulations"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown, note: "mechanical engineering is not a listed or related field"}
+  label: 0
+  note: "Mechanical engineer; different profession"

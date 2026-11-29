@@ -1,0 +1,38 @@
+cv_id: C010
+J1:
+  required:
+    R1: {verdict: not_met, quote: "Machine Learning Engineer — Nordlys Media", note: "May 2024 to Nov 2026 = 2.5 yrs; within 1 yr of the minimum (§3.4)"}
+    R2: {verdict: met, quote: "Wrote the Python ingestion pipeline"}
+    R3: {verdict: met, quote: "Implemented structured outputs and tool calling"}
+    R4: {verdict: met, quote: "articles are chunked, embedded with a multilingual model and stored in pgvector, and every answer cites its source articles"}
+    R5: {verdict: met, quote: "Fine-tuned a cross-encoder reranker in PyTorch"}
+    R6: {verdict: met, quote: "Maintain an offline test suite of 800 queries with recall@k"}
+    R7: {verdict: met, quote: "Package services with Docker and deploy them on GCP Cloud Run"}
+    R8: {verdict: met, quote: "BSc Engineering Physics"}
+  preferred:
+    P2: {verdict: met, quote: "stored in pgvector"}
+    P4: {verdict: met, quote: "deploy them on GCP Cloud Run"}
+    P5: {verdict: met, quote: "MSc Machine Learning"}
+  note: "§3.4: 2.5 yrs is within 1 yr of the minimum, so 2"
+J2:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "Wrote the Python ingestion pipeline"}
+    R3: {verdict: unknown, note: "services deployed, but no REST API described"}
+    R4: {verdict: unknown, note: "SQL only listed"}
+    R5: {verdict: met, quote: ["Package services with Docker", "runs on every pull request"]}
+    R6: {verdict: unknown, note: "offline ML evaluation, not code tests"}
+    R7: {verdict: unknown, note: "engineering physics is not CS-related"}
+  label: 1
+  note: "Relevant background (Python services, Docker, CI) but API core item missing"
+J3:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown, note: "SQL only listed"}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Wrote the Python ingestion pipeline"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+  label: 0
+  note: "ML engineer; no BI, statistics or analyst SQL"

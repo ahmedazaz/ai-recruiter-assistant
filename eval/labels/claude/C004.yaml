@@ -1,0 +1,38 @@
+cv_id: C004
+J1:
+  required:
+    R1: {verdict: met, quote: ["Machine Learning Engineer — Brightpath Support", "Data Scientist — Fernway Telecom"], note: "Jun 2023-Nov 2026 + Jul 2021-May 2023 = 5.3 yrs ML"}
+    R2: {verdict: met, quote: "Built churn prediction models with scikit-learn and XGBoost in Python"}
+    R3: {verdict: met, quote: "Designed prompts and function-calling flows"}
+    R4: {verdict: met, quote: "Built a RAG assistant that answers support agents"}
+    R5: {verdict: unknown, note: "scikit-learn and XGBoost only; no deep learning framework"}
+    R6: {verdict: met, quote: "Created an evaluation set of 500 real agent questions and track answer accuracy and retrieval hit rate"}
+    R7: {verdict: met, quote: "Deployed the assistant as a Python service with Docker on AWS ECS"}
+    R8: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P2: {verdict: met, quote: "using Qdrant for vector search"}
+    P4: {verdict: met, quote: "with Docker on AWS ECS"}
+J2:
+  required:
+    R1: {verdict: unknown, note: "ML roles, not backend development"}
+    R2: {verdict: met, quote: "Deployed the assistant as a Python service"}
+    R3: {verdict: unknown, note: "a service, but no REST API described"}
+    R4: {verdict: unknown, note: "SQL only listed"}
+    R5: {verdict: unknown, note: "Docker yes, CI/CD not mentioned"}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P3: {verdict: met, quote: "AWS ECS"}
+  label: 1
+  note: "Relevant background (Python services, Docker) but API core item missing"
+J3:
+  required:
+    R1: {verdict: unknown, note: "data science / ML roles, not data analysis"}
+    R2: {verdict: unknown, note: "SQL only listed"}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Built churn prediction models with scikit-learn and XGBoost in Python"}
+    R5: {verdict: unknown}
+    R6: {verdict: met, quote: "Presented monthly model results to the retention team"}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  label: 0
+  note: "ML engineer; no BI, statistics or analyst SQL"
