@@ -255,3 +255,22 @@ def test_failed_write_is_not_kept(server: str, tmp_labels: Path, monkeypatch: py
 
     labels = {(r["cv_id"], r["job_id"]): r["label"] for r in read_labels(tmp_labels / "labels_tester.csv")}
     assert labels == {("C043", "J1"): "1", ("C043", "J2"): "0"}, "the failed label 3 must not appear"
+
+
+def test_missing_or_corrupt_cv_file_gives_an_error_not_a_crash(tmp_labels: Path, tmp_path: Path) -> None:
+    app = label_tool.App("tester")
+    broken = tmp_path / "broken.docx"
+    broken.write_bytes(b"not a zip")
+    app.cv_root = tmp_path
+    app.manifest["C043"] = {**app.manifest["C043"], "file": "missing.pdf"}
+    app.manifest["C001"] = {**app.manifest["C001"], "file": "broken.docx"}
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), label_tool.make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        status, _, body = get(f"{base}/cv/C043")
+        assert status == 404 and b"re-run" in body
+        status, _, body = get(f"{base}/cv/C001")
+        assert status == 500 and b"re-run" in body
+    finally:
+        httpd.shutdown()

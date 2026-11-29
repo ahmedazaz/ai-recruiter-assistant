@@ -368,8 +368,13 @@ def main(argv: list[str]) -> int:
     for cv_id in sorted(formats):
         fmt, layout = formats[cv_id].split("_", 1)
         out = out_dir / f"{cv_id}.{fmt}"
-        rendered.append({"cv_id": cv_id, "file": f"{prefix}{out.name}", "format": fmt, "layout": layout})
+        row = {"cv_id": cv_id, "file": f"{prefix}{out.name}", "format": fmt, "layout": layout}
         if cv_id not in wanted:
+            # Not rebuilt this run: keep it listed only if its file is actually there.
+            if out.is_file():
+                rendered.append(row)
+            else:
+                log.warning("⚠️  %s has no file and was not rendered; left out of the manifest", cv_id)
             continue
         try:
             cv = yaml.safe_load((src_dir / f"{cv_id}.yaml").read_text(encoding="utf-8"))
@@ -378,8 +383,10 @@ def main(argv: list[str]) -> int:
                     stale.unlink()
             (build_pdf if fmt == "pdf" else build_docx)(cv, layout, out)
             log.info("✅ %s -> %s (%s)", cv_id, out.relative_to(ROOT), layout)
+            rendered.append(row)  # only CVs with a real file go into the manifest
         except Exception:  # noqa: BLE001 - report and continue with the next CV
-            log.exception("❌ %s failed", cv_id)
+            log.exception("❌ %s failed; left out of the manifest", cv_id)
+            out.unlink(missing_ok=True)  # never leave a half-written file behind
             failed += 1
 
     with manifest.open("w", newline="") as f:

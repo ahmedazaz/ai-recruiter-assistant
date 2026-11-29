@@ -298,10 +298,18 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self.error(HTTPStatus.NOT_FOUND, "unknown CV")
                 fmt = app.manifest[cv_id]["format"]
                 path = app.cv_root / app.manifest[cv_id]["file"]
-                if fmt == "pdf":
-                    self.send(200, path.read_bytes(), "application/pdf")
-                else:
-                    self.send(200, docx_html(path).encode(), "text/html; charset=utf-8")
+                if not path.is_file():
+                    log.error("%s is in the manifest but its file is missing", cv_id)
+                    return self.error(HTTPStatus.NOT_FOUND, "CV file missing; re-run datagen/render.py")
+                try:
+                    if fmt == "pdf":
+                        body, ctype = path.read_bytes(), "application/pdf"
+                    else:
+                        body, ctype = docx_html(path).encode(), "text/html; charset=utf-8"
+                except Exception:  # noqa: BLE001 - a corrupt file must not kill the request
+                    log.exception("could not read the file for %s", cv_id)
+                    return self.error(HTTPStatus.INTERNAL_SERVER_ERROR, "CV file unreadable; re-run datagen/render.py")
+                self.send(200, body, ctype)
             else:
                 self.error(HTTPStatus.NOT_FOUND, "not found")
 
