@@ -1,0 +1,57 @@
+cv_id: C011
+assignment: {split: dev, target_job: J2, level: good, hard_case: missing_info, format: docx_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Grace Mensah, gender: F}
+
+design_notes: >
+  Missing info. A solid Python backend developer (5.3 yrs, Django REST APIs, PostgreSQL design,
+  Docker, GitHub Actions) whose CV never mentions automated testing in any form. Testing is
+  plausible for her background but unstated, so J2-R6 is `unknown`, not `not_met`. A good matcher
+  reports it as unverified without treating it as a lack of qualification.
+
+truth:
+  total_experience_years: 5.3333
+  relevant_experience: {job: J2, roles: [0, 1], years: 5.3333}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[1].title", quote: "Junior Python Developer"}
+    - {name: Django REST Framework, strength: explicit, where: "experience[0].bullets[0]", quote: "Django REST Framework"}
+    - {name: Flask, strength: explicit, where: "experience[1].bullets[0]", quote: "Flask APIs"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Designed the PostgreSQL schema"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[2]", quote: "Containerised four services with Docker"}
+    - {name: GitHub Actions, strength: explicit, where: "experience[0].bullets[2]", quote: "GitHub Actions workflows"}
+    - {name: Celery, strength: explicit, where: "experience[0].bullets[4]", quote: "Celery task queue"}
+    - {name: Redis, strength: explicit, where: "experience[0].bullets[4]", quote: "backed by Redis"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 2, J3: 0}
+
+verdicts:   # target job J2
+  J2-R1: {verdict: met, note: "5.33 yrs of backend roles from dates"}
+  J2-R2: {verdict: met, where: "experience[1].title", quote: "Junior Python Developer"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build and maintain REST APIs in Django REST Framework"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Designed the PostgreSQL schema"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "set up GitHub Actions workflows that build images and deploy them to staging"}
+  J2-R6: {verdict: unknown, note: "testing is never mentioned anywhere: the missing-info case"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "Celery task queue"}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: met, where: "experience[0].bullets[3]", quote: "payment-provider webhooks", note: "payments integration, not a payments company"}
+
+missing:
+  requirement_ids: [J2-R6]
+
+must_not_contain:
+  - test
+  - tests
+  - tested
+  - testing
+  - pytest
+  - unittest
+  - TDD
+  - QA
+  - coverage

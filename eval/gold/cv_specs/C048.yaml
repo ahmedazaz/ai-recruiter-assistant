@@ -1,0 +1,54 @@
+cv_id: C048
+assignment: {split: dev, target_job: J2, level: weak, hard_case: keyword_stuffing, format: pdf_two_column, gender: M}
+as_of: "2026-11"
+persona: {name: Omar Haddad, gender: M}
+
+design_notes: >
+  Keyword stuffing. The headline and a 50-item skills list contain almost every J2 term
+  (FastAPI, Kafka, Kubernetes, pytest, OAuth 2.0...), but his real experience is WordPress/PHP
+  site work and IT support. Python, REST APIs, Docker and testing appear only in the skills list,
+  so the J2 core items are unverified. Similarity-based ranking should over-rank him; an
+  evidence-based matcher should not.
+
+truth:
+  total_experience_years: 5.25
+  relevant_experience: {job: J2, roles: [], years: 0.0, note: "WordPress theming and IT support are not backend service development"}
+  education:
+    - {degree: "BSc Management Information Systems", level: bachelor}
+  skills:
+    - {name: PHP, strength: explicit, where: "experience[0].bullets[0]", quote: "customising PHP themes and plugins"}
+    - {name: MySQL, strength: explicit, where: "experience[0].bullets[1]", quote: "MySQL queries"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "MySQL queries"}
+    - {name: WordPress, strength: explicit, where: "experience[0].bullets[0]", quote: "WordPress websites"}
+    - {name: JavaScript, strength: explicit, where: "projects[0].description", quote: "HTML, CSS and JavaScript"}
+    - {name: AWS, strength: explicit, where: "certifications[0]", quote: "AWS Certified Cloud Practitioner"}
+    - {name: Python, strength: listed_only, where: "skills.Languages", quote: "Python"}
+    - {name: FastAPI, strength: listed_only, where: "skills.Backend", quote: "FastAPI"}
+    - {name: Docker, strength: listed_only, where: "skills.DevOps & Cloud", quote: "Docker"}
+    - {name: pytest, strength: listed_only, where: "skills.Testing", quote: "pytest"}
+    - {name: Kafka, strength: listed_only, where: "skills.Data & Messaging", quote: "Kafka"}
+    - {name: Kubernetes, strength: listed_only, where: "skills.DevOps & Cloud", quote: "Kubernetes"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 1, J3: 0}
+
+verdicts:   # target job J2
+  J2-R1: {verdict: unknown, note: "5.25 yrs total, but none of it is backend service development; WordPress/PHP theming is borderline"}
+  J2-R2: {verdict: unknown, where: "skills.Languages", quote: "Python", note: "listed only"}
+  J2-R3: {verdict: unknown, where: "skills.Backend", quote: "FastAPI", note: "listed only"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Write MySQL queries", note: "basic SQL, no design evidence"}
+  J2-R5: {verdict: unknown, where: "skills.DevOps & Cloud", quote: "Docker", note: "listed only"}
+  J2-R6: {verdict: unknown, where: "skills.Testing", quote: "pytest", note: "listed only"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Management Information Systems"}
+  J2-P1: {verdict: met, where: "skills.Data & Messaging", quote: "Kafka", note: "listed only; counts for preferred per rubric"}
+  J2-P2: {verdict: met, where: "skills.DevOps & Cloud", quote: "Kubernetes", note: "listed only"}
+  J2-P3: {verdict: met, where: "certifications[0]", quote: "AWS Certified Cloud Practitioner"}
+  J2-P4: {verdict: met, where: "skills.DevOps & Cloud", quote: "Prometheus", note: "listed only"}
+  J2-P5: {verdict: met, where: "skills.Security", quote: "OAuth 2.0", note: "listed only"}
+  J2-P6: {verdict: unknown}
+
+stuffing:
+  min_skills_listed: 45
+  listed_only_required_terms: [Python, FastAPI, Docker, pytest]
+
+must_not_contain: []

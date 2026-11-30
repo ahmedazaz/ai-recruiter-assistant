@@ -1,0 +1,47 @@
+cv_id: C030
+name: Hannah Fischer
+headline: Backend Engineer · Banking Platform
+contact:
+  email: hannah.fischer@example.com
+  phone: "+44 7700 900030"
+  location: Frankfurt, Germany
+  links: [github.com/hfischer-example]
+
+summary: >
+  Backend engineer with six years at a digital bank. I own the services that move customers'
+  money, so I write a lot of tests and I like boring, predictable releases.
+
+experience:
+  - title: Backend Engineer
+    company: Klarwerk Bank
+    location: Frankfurt, Germany
+    start: "2020-10"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build and own FastAPI services in Python for SEPA transfers, standing orders and account statements."
+      - "Model PostgreSQL schemas for accounts and transfers, and tune queries with EXPLAIN and partial indexes."
+      - "Write pytest unit and integration tests and introduced mutation testing on the ledger module."
+      - "Maintain the GitLab CI pipeline that builds Docker images and deploys them to Kubernetes."
+      - "Introduced RabbitMQ for asynchronous statement generation, cutting month-end processing from 6 hours to 40 minutes."
+
+projects: []
+
+education:
+  - degree: MSc Computer Science
+    institution: Goethe University Frankfurt
+    start: "2018"
+    end: "2020"
+  - degree: BSc Computer Science
+    institution: Goethe University Frankfurt
+    start: "2015"
+    end: "2018"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL, Kotlin]
+  Frameworks: [FastAPI, SQLAlchemy, pytest]
+  Infrastructure: [PostgreSQL, RabbitMQ, Docker, Kubernetes, GitLab CI]
+
+languages: [German (native), English (fluent)]

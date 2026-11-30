@@ -1,0 +1,53 @@
+cv_id: C049
+name: Tobias Andersen
+headline: Staff Backend Engineer · Payments
+contact:
+  email: tobias.andersen@example.com
+  phone: "+44 7700 900049"
+  location: Copenhagen, Denmark
+  links: [github.com/tandersen-example]
+
+summary: >
+  Backend engineer with over nine years in e-commerce and payments, now a staff engineer on the
+  settlement platform of a card acquirer. I care about correctness, testing culture and
+  calm on-call weeks.
+
+experience:
+  - title: Staff Backend Engineer
+    company: Nordpay
+    location: Copenhagen, Denmark
+    start: "2020-01"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Design FastAPI and Django services in Python for card acquiring and merchant settlement."
+      - "Own the PostgreSQL data model for settlement and write and review the complex SQL behind payouts."
+      - "Champion testing across 20 services: pytest, contract tests and property-based tests for ledger invariants."
+      - "Maintain the GitHub Actions CI/CD that builds Docker images and rolls them out to our cloud provider's managed Kubernetes."
+      - "Publish settlement events to Kafka for finance and risk consumers."
+      - "Secure merchant APIs with OAuth 2.0 and mutual TLS; added OpenTelemetry tracing end to end."
+  - title: Backend Developer
+    company: Webshoppen
+    location: Copenhagen, Denmark
+    start: "2017-08"
+    end: "2019-12"
+    employment_type: full_time
+    bullets:
+      - "Built Django REST APIs for the checkout and order history."
+
+projects: []
+
+education:
+  - degree: BSc Software Engineering
+    institution: Technical University of Denmark
+    start: "2014"
+    end: "2017"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL, Go]
+  Frameworks: [FastAPI, Django, pytest, Hypothesis]
+  Platform: [PostgreSQL, Kafka, Docker, Kubernetes, GitHub Actions, OpenTelemetry]
+
+languages: [Danish (native), English (fluent), Swedish (good)]

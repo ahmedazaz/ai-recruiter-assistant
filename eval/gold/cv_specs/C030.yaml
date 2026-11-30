@@ -1,0 +1,39 @@
+cv_id: C030
+assignment: {split: test, target_job: J2, level: strong, hard_case: none, format: docx_table, gender: F}
+as_of: "2026-11"
+persona: {name: Hannah Fischer, gender: F}
+
+design_notes: Ordinary strong J2 candidate. Every required item is explicit, plus message queues, Kubernetes and banking.
+
+truth:
+  total_experience_years: 6.1667
+  relevant_experience: {job: J2, roles: [0], years: 6.1667}
+  education:
+    - {degree: "MSc Computer Science", level: master}
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: FastAPI, strength: explicit, where: "experience[0].bullets[0]", quote: "FastAPI services in Python"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Model PostgreSQL schemas"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "pytest unit and integration tests"}
+    - {name: GitLab CI, strength: explicit, where: "experience[0].bullets[3]", quote: "GitLab CI pipeline"}
+    - {name: RabbitMQ, strength: explicit, where: "experience[0].bullets[4]", quote: "Introduced RabbitMQ"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 3, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "6.17 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build and own FastAPI services"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Model PostgreSQL schemas for accounts and transfers"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "GitLab CI pipeline that builds Docker images"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Write pytest unit and integration tests"}
+  J2-R7: {verdict: met, where: "education[1].degree", quote: "BSc Computer Science"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "RabbitMQ"}
+  J2-P2: {verdict: met, where: "experience[0].bullets[3]", quote: "deploys them to Kubernetes"}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: met, where: "experience[0].bullets[0]", quote: "SEPA transfers"}
+
+must_not_contain: []

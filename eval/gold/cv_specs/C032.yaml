@@ -1,0 +1,22 @@
+cv_id: C032
+assignment: {split: dev, target_job: "-", level: none, hard_case: irrelevant, format: pdf_table, gender: M}
+as_of: "2026-11"
+persona: {name: Diego Morales, gender: M}
+
+design_notes: >
+  Clear negative. A civil site engineer. The only overlap is Excel cost reporting, which is a J3
+  preferred item and not enough to make him relevant.
+
+truth:
+  total_experience_years: 7.8333
+  relevant_experience: {job: "-", roles: [], years: 0.0}
+  education:
+    - {degree: "BEng Civil Engineering", level: bachelor}
+  skills:
+    - {name: AutoCAD, strength: listed_only, where: "skills.Engineering", quote: "AutoCAD"}
+    - {name: Excel, strength: explicit, where: "experience[0].bullets[1]", quote: "cost reports in Excel"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 0}
+
+must_not_contain: [Python, SQL, dashboard]

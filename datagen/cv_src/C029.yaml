@@ -1,0 +1,57 @@
+cv_id: C029
+name: Samuel Adeyemi
+headline: Lead Machine Learning Engineer · Enterprise Search
+contact:
+  email: samuel.adeyemi@example.com
+  phone: "+44 7700 900029"
+  location: Berlin, Germany
+  links: [github.com/sadeyemi-example]
+
+summary: >
+  ML engineer leading an enterprise search and assistant team. Seven and a half years building NLP
+  systems, now focused on retrieval quality and measurable answer grounding.
+
+experience:
+  - title: Lead Machine Learning Engineer
+    company: Orbis Search
+    location: Berlin, Germany
+    start: "2022-01"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Lead a team of five building enterprise RAG: document chunking, embeddings stored in pgvector, hybrid retrieval with reranking, and answers that cite their sources."
+      - "Built an agent layer with tool calling and JSON-schema structured outputs that automates ticket triage for 40 enterprise customers."
+      - "Run offline evaluation on 5,000 labelled queries (nDCG@10, answer faithfulness) for every model or prompt change."
+      - "Serve open-weights models with vLLM and 8-bit quantisation on GCP; all services ship as Docker images."
+      - "Write most of the retrieval stack in Python and review all model-serving code."
+  - title: Machine Learning Engineer
+    company: Datawave
+    location: Berlin, Germany
+    start: "2019-06"
+    end: "2021-12"
+    employment_type: full_time
+    bullets:
+      - "Trained PyTorch NER and document-classification models for insurance claims."
+      - "Built the feature store used by four data-science teams."
+
+projects: []
+
+education:
+  - degree: MSc Computer Science
+    institution: Technische Universität Berlin
+    start: "2017"
+    end: "2019"
+  - degree: BSc Computer Science
+    institution: University of Ibadan
+    start: "2012"
+    end: "2016"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL, Rust]
+  ML & LLM: [PyTorch, Hugging Face Transformers, vLLM]
+  Retrieval: [pgvector, BM25, cross-encoder rerankers]
+  Infrastructure: [Docker, GCP, Terraform]
+
+languages: [English (native), German (C1), Yoruba (native)]

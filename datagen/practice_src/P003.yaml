@@ -1,0 +1,54 @@
+cv_id: P003
+name: Yara Mansour
+headline: Data Analyst · Grocery Retail
+contact:
+  email: yara.mansour@example.com
+  phone: "+44 7700 900103"
+  location: Riyadh, Saudi Arabia
+  links: []
+
+personal_details:
+  date_of_birth: "4 August 1985"
+  nationality: Jordanian
+  marital_status: Married
+
+summary: >
+  Data analyst with 5 years of experience. Advanced Power BI and SQL user who turns store data
+  into decisions.
+
+experience:
+  - title: Data Analyst
+    company: Al Nakheel Supermarkets
+    location: Riyadh, Saudi Arabia
+    start: "2023-11"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build Power BI dashboards on sales, waste and staffing for 35 supermarkets."
+      - "Write SQL with window functions to compare each store with its region."
+      - "Measured the effect of a new shelf layout with a paired t-test on before-and-after sales."
+      - "Present monthly findings to the regional managers."
+  - title: Operations Coordinator
+    company: Al Nakheel Supermarkets
+    location: Riyadh, Saudi Arabia
+    start: "2021-10"
+    end: "2023-10"
+    employment_type: full_time
+    bullets:
+      - "Built weekly Excel reports on deliveries and stock-outs."
+
+projects: []
+
+education:
+  - degree: BSc Business Information Systems
+    institution: Princess Sumaya University for Technology
+    start: "2017"
+    end: "2021"
+
+certifications: []
+
+skills:
+  BI: [Power BI, DAX, Excel]
+  Data: [SQL, Python (pandas)]
+
+languages: [Arabic (native), English (fluent)]

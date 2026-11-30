@@ -1,0 +1,39 @@
+cv_id: C035
+assignment: {split: test, target_job: J3, level: good, hard_case: none, format: pdf_two_column, gender: F}
+as_of: "2026-11"
+persona: {name: Linh Nguyen, gender: F}
+
+design_notes: >
+  Ordinary good J3 candidate. Excellent evidence on every skill and three preferred items, but
+  only 1.5 years of experience (within 1 year of the 2-year minimum), so she is good, not strong.
+
+truth:
+  total_experience_years: 1.5
+  relevant_experience: {job: J3, roles: [0], years: 1.5}
+  education:
+    - {degree: "BSc Economics", level: bachelor}
+  skills:
+    - {name: Tableau, strength: explicit, where: "experience[0].bullets[0]", quote: "Build Tableau dashboards"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Write BigQuery SQL with window functions"}
+    - {name: A/B testing, strength: explicit, where: "experience[0].bullets[2]", quote: "Analyse A/B tests"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[2]", quote: "Python (pandas, SciPy)"}
+    - {name: dbt, strength: explicit, where: "experience[0].bullets[4]", quote: "Maintain dbt models"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 2}
+
+verdicts:
+  J3-R1: {verdict: not_met, note: "1.5 yrs; within 1 yr of the minimum"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[1]", quote: "Write BigQuery SQL with window functions"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build Tableau dashboards"}
+  J3-R4: {verdict: met, where: "experience[0].bullets[2]", quote: "Python (pandas, SciPy)"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "report statistical significance and effect sizes"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Present weekly growth insights to the marketing and product leads"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Economics"}
+  J3-P1: {verdict: met, where: "experience[0].bullets[1]", quote: "BigQuery"}
+  J3-P2: {verdict: met, where: "experience[0].bullets[4]", quote: "dbt models"}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: unknown}
+  J3-P5: {verdict: met, where: "experience[0].company", quote: "Lotus Mart Online", note: "online grocery marketplace"}
+
+must_not_contain: []

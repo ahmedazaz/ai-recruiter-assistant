@@ -1,0 +1,41 @@
+cv_id: C025
+assignment: {split: test, target_job: J3, level: good, hard_case: non_traditional, format: docx_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Fatima Malik, gender: F}
+
+design_notes: >
+  Non-traditional path. A career changer from management accounting. She has 2.25 years as a
+  data analyst and meets every J3 required item with clear evidence, but has only one preferred
+  item (advanced Excel), so the label is good. The accounting years count as context, not as
+  analysis experience.
+
+truth:
+  total_experience_years: 8.25
+  relevant_experience: {job: J3, roles: [0], years: 2.25}
+  education:
+    - {degree: "BA Accounting and Finance", level: bachelor}
+  skills:
+    - {name: Power BI, strength: explicit, where: "experience[0].bullets[0]", quote: "Build Power BI dashboards"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Write SQL with CTEs and window functions"}
+    - {name: Hypothesis testing, strength: paraphrased, where: "experience[0].bullets[2]", quote: "two-proportion z-test"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[3]", quote: "Python (pandas)"}
+    - {name: Excel, strength: explicit, where: "experience[1].bullets[1]", quote: "complex Excel models with pivot tables"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 2}
+
+verdicts:
+  J3-R1: {verdict: met, note: "2.25 yrs as data analyst"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[1]", quote: "CTEs and window functions"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build Power BI dashboards"}
+  J3-R4: {verdict: met, where: "experience[0].bullets[3]", quote: "Python (pandas)"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "Analysed a pilot of new payment-reminder letters with a two-proportion z-test"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[4]", quote: "Walk collections managers through the results"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BA Accounting and Finance", note: "related field"}
+  J3-P1: {verdict: unknown, note: "Azure SQL is not one of the listed cloud warehouses"}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: met, where: "experience[1].bullets[1]", quote: "complex Excel models with pivot tables and Power Query"}
+  J3-P5: {verdict: unknown}
+
+must_not_contain: [forecast, forecasts, forecasting, BigQuery, Snowflake, Redshift, dbt, retail]

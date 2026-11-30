@@ -1,0 +1,45 @@
+cv_id: C020
+assignment: {split: test, target_job: J1, level: good, hard_case: non_traditional, format: pdf_table, gender: F}
+as_of: "2026-11"
+persona: {name: Wanjiru Kamau, gender: F}
+
+design_notes: >
+  Non-traditional path. A former teacher who is self-taught in ML. She has 2.75 years as an ML
+  engineer (within 1 year of the minimum) and strong evidence for every other J1 required item,
+  plus a popular open-source project. The career change must not count against her: the rubric
+  judges evidence, so she is good.
+
+truth:
+  total_experience_years: 9.75
+  relevant_experience: {job: J1, roles: [0], years: 2.75}
+  education:
+    - {degree: "BEd Science (Physics and Mathematics)", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "RAG over 4,000 curriculum pages"}
+    - {name: Structured outputs, strength: paraphrased, where: "experience[0].bullets[1]", quote: "Constrained an LLM to return step-by-step solutions as JSON"}
+    - {name: LoRA, strength: explicit, where: "experience[0].bullets[2]", quote: "with LoRA in PyTorch"}
+    - {name: PyTorch, strength: explicit, where: "experience[0].bullets[2]", quote: "PyTorch"}
+    - {name: Offline evaluation, strength: paraphrased, where: "experience[0].bullets[3]", quote: "evaluation set of 600 teacher-graded answers"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "Write the backend in Python"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[4]", quote: "Docker containers"}
+    - {name: GCP, strength: explicit, where: "experience[0].bullets[4]", quote: "on GCP"}
+  claims: []
+
+intended_labels: {J1: 2, J2: 1, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: not_met, note: "2.75 yrs ML; within 1 yr of the minimum"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[4]", quote: "Write the backend in Python"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Constrained an LLM to return step-by-step solutions as JSON"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "RAG over 4,000 curriculum pages with hybrid BM25 and embedding search"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "in PyTorch"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Built an evaluation set of 600 teacher-graded answers"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[4]", quote: "ship it as Docker containers"}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "BEd Science (Physics and Mathematics)", note: "related field"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[2]", quote: "Fine-tuned a small multilingual model with LoRA"}
+  J1-P2: {verdict: unknown}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: met, where: "experience[0].bullets[4]", quote: "GCP"}
+  J1-P5: {verdict: unknown}
+
+must_not_contain: []

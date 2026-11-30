@@ -1,0 +1,20 @@
+cv_id: C034
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Mathematics"}}
+  label: 0
+  note: "Data analyst; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write SQL in SQL Server with window functions"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Data analyst; no programming or APIs"
+J3:
+  required:
+    R1: {verdict: met, quote: "Data Analyst — Nakheel Hypermarkets", note: "Jun 2023 to Nov 2026 = 3.5 yrs"}
+    R2: {verdict: met, quote: "Write SQL in SQL Server with window functions"}
+    R3: {verdict: met, quote: "Develop Power BI dashboards for store sales"}
+    R4: {verdict: met, quote: "Use R to measure promotion uplift"}
+    R5: {verdict: met, quote: "with t-tests and difference-in-differences"}
+    R6: {verdict: met, quote: "Present findings to store managers and the commercial director every month"}
+    R7: {verdict: met, quote: "BSc Mathematics"}
+  preferred:
+    P5: {verdict: met, quote: "Data Analyst · Hypermarket Retail"}

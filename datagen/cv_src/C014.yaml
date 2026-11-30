@@ -1,0 +1,64 @@
+cv_id: C014
+name: Sara Al-Mutairi
+headline: Data Analyst
+contact:
+  email: sara.almutairi@example.com
+  phone: "+44 7700 900214"
+  location: Riyadh, Saudi Arabia
+  links: []
+
+personal_details:
+  date_of_birth: "12 April 1998"
+  nationality: Saudi
+  marital_status: Single
+
+summary: >
+  Data analyst with 5+ years of experience turning data into business insights.
+  Expert in advanced SQL, data visualisation and statistical analysis.
+
+experience:
+  - title: Junior Data Analyst
+    company: Rawdah Home Furnishings
+    location: Riyadh, Saudi Arabia
+    start: "2025-03"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Prepare weekly sales reports in Excel using pivot tables and charts for the store operations team."
+      - "Pull order data with SQL queries (SELECT, WHERE, GROUP BY) from the sales database."
+      - "Clean and merge supplier spreadsheets before month-end stock counts."
+  - title: Marketing Assistant
+    company: Rawdah Home Furnishings
+    location: Riyadh, Saudi Arabia
+    start: "2023-10"
+    end: "2025-02"
+    employment_type: full_time
+    bullets:
+      - "Scheduled social-media posts and tracked follower growth in a monthly spreadsheet."
+      - "Coordinated in-store promotion materials with suppliers."
+  - title: Data Analytics Intern
+    company: Gulf Point Telecom
+    location: Riyadh, Saudi Arabia
+    start: "2023-06"
+    end: "2023-08"
+    employment_type: internship
+    bullets:
+      - "Assisted the BI team with existing Power BI reports by refreshing data sources."
+
+projects: []
+
+education:
+  - degree: BSc Business Administration
+    institution: Riyadh Business College
+    start: "2019"
+    end: "2023"
+
+certifications:
+  - Google Data Analytics Professional Certificate (Coursera, 2023)
+
+skills:
+  Tools: [Advanced SQL, Excel, Power BI, Tableau, Python]
+  Analysis: [Statistical Analysis, Data Visualization, Reporting]
+  Soft skills: [Communication, Teamwork]
+
+languages: [Arabic (native), English (fluent)]

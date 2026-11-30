@@ -1,0 +1,43 @@
+cv_id: C031
+assignment: {split: dev, target_job: J1, level: strong, hard_case: none, format: docx_table, gender: M}
+as_of: "2026-11"
+persona: {name: Rafael Costa, gender: M}
+
+design_notes: >
+  Ordinary strong J1 candidate. Retrieval is described rather than named ("split into passages,
+  indexed with FAISS"), which counts as a light paraphrase. Everything else is explicit.
+
+truth:
+  total_experience_years: 8.25
+  relevant_experience: {job: J1, roles: [0, 1], years: 8.25}
+  education:
+    - {degree: "MSc Data Science and Advanced Analytics", level: master}
+    - {degree: "BSc Mathematics", level: bachelor}
+  skills:
+    - {name: RAG, strength: paraphrased, where: "experience[0].bullets[0]", quote: "split into passages, indexed with FAISS and passed to the LLM, which must cite them"}
+    - {name: Tool calling, strength: explicit, where: "experience[0].bullets[1]", quote: "prompt chains and tool calling"}
+    - {name: QLoRA, strength: explicit, where: "experience[0].bullets[2]", quote: "Fine-tuned a 3B model with QLoRA"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[3]", quote: "offline evaluation suite of 2,500 annotated conversations"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "Wrote the Python services"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[4]", quote: "containerised them with Docker"}
+    - {name: PyTorch, strength: explicit, where: "experience[1].bullets[0]", quote: "PyTorch tabular networks"}
+  claims: []
+
+intended_labels: {J1: 3, J2: 1, J3: 1}
+
+verdicts:
+  J1-R1: {verdict: met, note: "8.25 yrs ML/data science"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[4]", quote: "Wrote the Python services"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Designed prompt chains and tool calling"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "split into passages, indexed with FAISS and passed to the LLM"}
+  J1-R5: {verdict: met, where: "experience[1].bullets[0]", quote: "PyTorch tabular networks"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Created an offline evaluation suite"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[4]", quote: "containerised them with Docker and deployed them to AWS"}
+  J1-R8: {verdict: met, where: "education[1].degree", quote: "BSc Mathematics"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[2]", quote: "QLoRA"}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "FAISS"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: met, where: "experience[0].bullets[4]", quote: "deployed them to AWS"}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MSc Data Science and Advanced Analytics"}
+
+must_not_contain: []

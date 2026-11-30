@@ -1,0 +1,48 @@
+cv_id: C050
+assignment: {split: test, target_job: J2, level: strong, hard_case: synonym, format: pdf_two_column, gender: F}
+as_of: "2026-11"
+persona: {name: Ingrid Solberg, gender: F}
+
+design_notes: >
+  Synonym on a strong candidate. Every J2 required item and three preferred items are evidenced
+  without the JD vocabulary: "HTTP interface" (not REST/API), "relational schemas in Postgres"
+  (not SQL), "container image" (not Docker), "automated build-verify-release flow" (not CI/CD),
+  "automated checks" (not tests), "event log" (not Kafka), "delegated authorisation ... scoped
+  access tokens" (not OAuth). Keyword matching should badly under-rank her.
+
+truth:
+  total_experience_years: 7.3333
+  relevant_experience: {job: J2, roles: [0, 1], years: 7.3333}
+  education:
+    - {degree: "MSc Informatics", level: master}
+    - {degree: "BSc Informatics", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[0].bullets[0]", quote: "Write Python services on Starlette"}
+    - {name: REST API, strength: paraphrased, where: "experience[0].bullets[0]", quote: "serve the HTTP interface"}
+    - {name: SQL, strength: paraphrased, where: "experience[0].bullets[1]", quote: "hand-optimise the slowest queries"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "relational schemas in Postgres"}
+    - {name: Docker, strength: paraphrased, where: "experience[0].bullets[2]", quote: "ships as a container image"}
+    - {name: CI/CD, strength: paraphrased, where: "experience[0].bullets[2]", quote: "automated build-verify-release flow"}
+    - {name: Automated testing, strength: paraphrased, where: "experience[0].bullets[3]", quote: "automated checks that run on every merge"}
+    - {name: Event streaming, strength: paraphrased, where: "experience[0].bullets[4]", quote: "append-only event log"}
+    - {name: OAuth 2.0, strength: paraphrased, where: "experience[0].bullets[5]", quote: "delegated authorisation for partner fintechs using signed, scoped access tokens"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 3, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "7.33 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "Write Python services"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "serve the HTTP interface our mobile bank and partner fintechs call"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Design relational schemas in Postgres for ledgers and transfers"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "Every service ships as a container image; merges to main run an automated build-verify-release flow"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Cover money-moving code paths with automated checks"}
+  J2-R7: {verdict: met, where: "education[1].degree", quote: "BSc Informatics"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "append-only event log that downstream services consume asynchronously"}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: met, where: "experience[0].bullets[5]", quote: "delegated authorisation for partner fintechs using signed, scoped access tokens"}
+  J2-P6: {verdict: met, where: "experience[0].bullets[0]", quote: "our mobile bank"}
+
+must_not_contain: [REST, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, CI/CD, pytest, test, tests, testing, Kafka, RabbitMQ, Kubernetes, AWS, OAuth, OAuth2, JWT, API, APIs]

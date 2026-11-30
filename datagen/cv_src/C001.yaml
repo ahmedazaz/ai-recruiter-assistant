@@ -1,0 +1,57 @@
+cv_id: C001
+name: Rahul Menon
+headline: Data Analyst · Healthcare Retail
+contact:
+  email: rahul.menon@example.com
+  phone: "+44 7700 900001"
+  location: Dubai, United Arab Emirates
+  links: []
+
+personal_details:
+  date_of_birth: "21 January 1999"
+  nationality: Indian
+  marital_status: Single
+
+summary: >
+  Data analyst at a regional pharmacy chain. I turn messy branch data into reports that managers
+  trust, and I like proving whether an initiative actually worked before we roll it out.
+
+experience:
+  - title: Data Analyst
+    company: Crescent Pharmacy Group
+    location: Dubai, United Arab Emirates
+    start: "2023-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Write SQL in Snowflake with window functions to rank branches by weekly basket value and flag sudden drops."
+      - "Built and maintain Power BI dashboards on sales, stock and prescriptions used by 40 branch managers in our retail pharmacy chain."
+      - "Ran a randomised trial of loyalty SMS reminders with a control group and used a chi-square test to confirm the 6% lift in repeat visits."
+      - "Present quarterly results to regional operations managers and suggest which pilots to scale."
+  - title: Reporting Assistant
+    company: Crescent Pharmacy Group
+    location: Dubai, United Arab Emirates
+    start: "2022-01"
+    end: "2023-11"
+    employment_type: full_time
+    bullets:
+      - "Produced daily sales and stock reports in Excel for the operations team."
+      - "Reconciled branch sales exports with finance figures every month."
+
+projects: []
+
+education:
+  - degree: BA Economics
+    institution: University of Kerala
+    start: "2018"
+    end: "2021"
+
+certifications:
+  - Microsoft Certified Power BI Data Analyst Associate (2024)
+
+skills:
+  Data: [SQL, Snowflake]
+  BI & Reporting: [Power BI, DAX, Excel]
+  Methods: [Statistics, Experiment analysis]
+
+languages: [English (fluent), Malayalam (native), Hindi (good)]

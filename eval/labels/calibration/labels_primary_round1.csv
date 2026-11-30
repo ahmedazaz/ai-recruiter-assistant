@@ -1,0 +1,10 @@
+cv_id,job_id,label,unsure,note,reviewer,labelled_at,seconds
+P001,J1,2,false,,primary,2026-11-20T01:20:38+00:00,9
+P001,J2,3,false,,primary,2026-11-20T01:21:09+00:00,32
+P001,J3,2,false,,primary,2026-11-20T01:21:14+00:00,5
+P002,J1,2,false,,primary,2026-11-20T01:21:28+00:00,1
+P002,J2,3,false,,primary,2026-11-21T16:29:58+00:00,315
+P002,J3,3,false,,primary,2026-11-21T16:30:27+00:00,0
+P003,J1,3,false,,primary,2026-11-20T01:29:02+00:00,56
+P003,J2,2,false,,primary,2026-11-20T01:30:47+00:00,21
+P003,J3,3,false,,primary,2026-11-20T01:20:19+00:00,15

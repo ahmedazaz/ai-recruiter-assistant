@@ -1,0 +1,20 @@
+cv_id: C036
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Write asynchronous Python services with aiohttp"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend developer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: "Backend Developer — Velo Freight", note: "Mar 2022 to Nov 2026 = 4.7 yrs"}
+    R2: {verdict: met, quote: "Write asynchronous Python services with aiohttp"}
+    R3: {verdict: met, quote: "expose JSON-over-HTTP endpoints for carriers, shippers and our mobile app", note: "REST APIs in other words (§3.1)"}
+    R4: {verdict: met, quote: "Model shipments, quotes and invoices in Postgres, with hand-tuned queries using CTEs and covering indexes"}
+    R5: {verdict: met, quote: ["Package every service as an OCI container image", "each merge triggers an automated build, check and rollout through Buildkite"], note: "containers + CI/CD in other words"}
+    R6: {verdict: met, quote: "property-based checks (Hypothesis) and end-to-end request suites that run on every merge"}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P4: {verdict: met, quote: "Added metrics and distributed traces to all endpoints"}
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend developer; no BI or statistics"

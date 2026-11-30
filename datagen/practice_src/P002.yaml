@@ -1,0 +1,44 @@
+cv_id: P002
+name: Clara Jensen
+headline: Backend Developer (Python)
+contact:
+  email: clara.jensen@example.com
+  phone: "+44 7700 900102"
+  location: Copenhagen, Denmark
+  links: [github.com/cjensen-example]
+
+summary: >
+  Backend developer at a bookkeeping start-up for freelancers. I like tidy APIs, honest data models
+  and the odd hackathon.
+
+experience:
+  - title: Backend Developer
+    company: Hyggebooks
+    location: Copenhagen, Denmark
+    start: "2024-06"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build REST APIs in Python with Flask for invoices, expenses and VAT reports."
+      - "Design PostgreSQL tables and write the SQL behind monthly VAT summaries."
+      - "Write pytest unit tests for the invoicing module."
+      - "Package services with Docker for local development and staging."
+      - "Hackathon (2025): built an internal FAQ chatbot that answers support questions from our help pages using the OpenAI API and Chroma."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: Aarhus University
+    start: "2021"
+    end: "2024"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  Backend: [Flask, PostgreSQL, pytest]
+  Platform: [Docker, Kubernetes, Kafka, AWS]
+  AI: [OpenAI API, Chroma]
+
+languages: [Danish (native), English (fluent)]

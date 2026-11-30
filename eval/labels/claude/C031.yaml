@@ -1,0 +1,33 @@
+cv_id: C031
+J1:
+  required:
+    R1: {verdict: met, quote: ["Senior AI Engineer — Mareia Travel", "Data Scientist — Atlântico Bank"], note: "Sep 2018 to Nov 2026 = 8.2 yrs"}
+    R2: {verdict: met, quote: "Wrote the Python services"}
+    R3: {verdict: met, quote: "Designed prompt chains and tool calling"}
+    R4: {verdict: met, quote: "split into passages, indexed with FAISS and passed to the LLM, which must cite them", note: "RAG in other words (§3.1)"}
+    R5: {verdict: met, quote: "Built credit-risk models with PyTorch tabular networks"}
+    R6: {verdict: met, quote: "Created an offline evaluation suite of 2,500 annotated conversations"}
+    R7: {verdict: met, quote: "containerised them with Docker and deployed them to AWS"}
+    R8: {verdict: met, quote: "BSc Mathematics"}
+  preferred:
+    P1: {verdict: met, quote: "Fine-tuned a 3B model with QLoRA"}
+    P2: {verdict: met, quote: "indexed with FAISS"}
+    P4: {verdict: met, quote: "deployed them to AWS"}
+    P5: {verdict: met, quote: "MSc Data Science and Advanced Analytics"}
+J2:
+  required:
+    R1: {verdict: unknown, note: "AI/DS roles, not backend development"}
+    R2: {verdict: met, quote: "Wrote the Python services"}
+    R3: {verdict: unknown, note: "calls internal APIs; does not build REST APIs"}
+    R4: {verdict: unknown, note: "SQL listed only"}
+    R5: {verdict: unknown, note: "Docker yes, CI/CD not mentioned"}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown, note: "mathematics is not CS-related for J2"}
+  preferred:
+    P3: {verdict: met, quote: "deployed them to AWS"}
+  label: 1
+  note: "Relevant background (Python services, Docker) but API and SQL core items missing"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Wrote the Python services"}, R5: {verdict: unknown}, R6: {verdict: met, quote: "Presented model results to the risk committee every quarter"}, R7: {verdict: met, quote: "BSc Mathematics"}}
+  label: 0
+  note: "AI engineer; no SQL analysis, BI or statistics"

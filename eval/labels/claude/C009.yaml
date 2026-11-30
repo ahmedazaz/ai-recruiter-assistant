@@ -1,0 +1,35 @@
+cv_id: C009
+J1:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "REST endpoints in Python"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+    R8: {verdict: met, quote: "BSc Computer Engineering"}
+  label: 0
+  note: "Junior backend developer; no ML work"
+J2:
+  required:
+    R1: {verdict: not_met, quote: ["Junior Backend Developer — Pixelnest Studio", "Software Development Intern (Internship) — Telvia"], note: "Jun 2025-Nov 2026 = 1.4 yrs + internship 0.5 at half = 1.7 yrs; 1.3 below the minimum"}
+    R2: {verdict: met, quote: "REST endpoints in Python"}
+    R3: {verdict: met, quote: "Build Django views and REST endpoints"}
+    R4: {verdict: met, quote: "Write SQL queries and Django ORM models on MySQL"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BSc Computer Engineering"}
+  label: 1
+  note: "All core items met, but 1.7 yrs is more than 1 yr below the minimum (§3.4) and no Docker/CI or tests"
+J3:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown, note: "operational SQL, no analysis"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BSc Computer Engineering"}
+  label: 0
+  note: "Backend developer; no BI or statistics"

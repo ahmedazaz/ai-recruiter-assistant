@@ -1,0 +1,23 @@
+[project]
+name = "ai-recruiter-assistant"
+version = "0.1.0"
+description = "Explainable CV screening and candidate matching with RAG, n8n and Docker"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+# Dataset generation and validation only (Phase 3); not needed by the service.
+datagen = [
+    "pypdf>=7.1.1",
+    "python-docx>=1.2.0",
+    "pyyaml>=6.0",
+    "reportlab>=5.1.0",
+]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["datagen"]

@@ -1,0 +1,47 @@
+cv_id: C049
+assignment: {split: test, target_job: J2, level: strong, hard_case: missing_info, format: docx_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Tobias Andersen, gender: M}
+
+design_notes: >
+  Missing info on a strong candidate. Every J2 required item and five preferred items are
+  explicit, but he never names his cloud provider ("our cloud provider's managed Kubernetes"),
+  so J2-P3 (AWS) is `unknown`, not `not_met`. A good system lists it as unverified and still
+  ranks him at the top.
+
+truth:
+  total_experience_years: 9.3333
+  relevant_experience: {job: J2, roles: [0, 1], years: 9.3333}
+  education:
+    - {degree: "BSc Software Engineering", level: bachelor}
+  skills:
+    - {name: FastAPI, strength: explicit, where: "experience[0].bullets[0]", quote: "FastAPI and Django services in Python"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Own the PostgreSQL data model"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "pytest, contract tests and property-based tests"}
+    - {name: CI/CD, strength: explicit, where: "experience[0].bullets[3]", quote: "GitHub Actions CI/CD"}
+    - {name: Kubernetes, strength: explicit, where: "experience[0].bullets[3]", quote: "managed Kubernetes"}
+    - {name: Kafka, strength: explicit, where: "experience[0].bullets[4]", quote: "Publish settlement events to Kafka"}
+    - {name: OAuth 2.0, strength: explicit, where: "experience[0].bullets[5]", quote: "OAuth 2.0 and mutual TLS"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 3, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "9.33 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Design FastAPI and Django services"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Own the PostgreSQL data model for settlement and write and review the complex SQL"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "GitHub Actions CI/CD that builds Docker images"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "pytest, contract tests and property-based tests"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Software Engineering"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "Kafka"}
+  J2-P2: {verdict: met, where: "experience[0].bullets[3]", quote: "managed Kubernetes"}
+  J2-P3: {verdict: unknown, note: "cloud provider never named: the missing-info case"}
+  J2-P4: {verdict: met, where: "experience[0].bullets[5]", quote: "OpenTelemetry tracing"}
+  J2-P5: {verdict: met, where: "experience[0].bullets[5]", quote: "OAuth 2.0"}
+  J2-P6: {verdict: met, where: "experience[0].bullets[0]", quote: "card acquiring and merchant settlement"}
+
+missing:
+  requirement_ids: [J2-P3]
+
+must_not_contain: [AWS, Amazon, EKS, ECS, GCP, Azure, Google Cloud]

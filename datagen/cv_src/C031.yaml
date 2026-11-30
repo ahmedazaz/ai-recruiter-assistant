@@ -1,0 +1,57 @@
+cv_id: C031
+name: Rafael Costa
+headline: Senior AI Engineer · Travel
+contact:
+  email: rafael.costa@example.com
+  phone: "+44 7700 900031"
+  location: Lisbon, Portugal
+  links: [github.com/rcosta-example]
+
+summary: >
+  AI engineer building the conversational travel assistant at an online travel agency. Before that,
+  three years of credit-risk modelling in banking.
+
+experience:
+  - title: Senior AI Engineer
+    company: Mareia Travel
+    location: Lisbon, Portugal
+    start: "2021-04"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built the assistant's grounding layer: hotel descriptions and fare rules are split into passages, indexed with FAISS and passed to the LLM, which must cite them."
+      - "Designed prompt chains and tool calling that search flights and hold bookings through internal APIs."
+      - "Fine-tuned a 3B model with QLoRA on 60k support transcripts, halving average handling time for escalated chats."
+      - "Created an offline evaluation suite of 2,500 annotated conversations that scores task success and groundedness."
+      - "Wrote the Python services, containerised them with Docker and deployed them to AWS."
+  - title: Data Scientist
+    company: Atlântico Bank
+    location: Lisbon, Portugal
+    start: "2018-09"
+    end: "2021-03"
+    employment_type: full_time
+    bullets:
+      - "Built credit-risk models with PyTorch tabular networks and gradient boosting."
+      - "Presented model results to the risk committee every quarter."
+
+projects: []
+
+education:
+  - degree: MSc Data Science and Advanced Analytics
+    institution: NOVA IMS
+    start: "2016"
+    end: "2018"
+  - degree: BSc Mathematics
+    institution: University of Porto
+    start: "2013"
+    end: "2016"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  ML & LLM: [PyTorch, Hugging Face Transformers, QLoRA, LightGBM]
+  Retrieval: [FAISS]
+  Infrastructure: [Docker, AWS]
+
+languages: [Portuguese (native), English (fluent), Spanish (good)]

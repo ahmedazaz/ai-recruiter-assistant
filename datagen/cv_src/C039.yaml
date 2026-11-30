@@ -1,0 +1,53 @@
+cv_id: C039
+name: Benjamin Carter
+headline: Machine Learning Engineer · Financial Documents
+contact:
+  email: benjamin.carter@example.com
+  phone: "+44 7700 900039"
+  location: Boston, United States
+  links: [github.com/bcarter-example]
+
+summary: >
+  Machine learning engineer with 6 years of machine learning experience in financial services.
+  I build assistants that help analysts get answers from long policy and fund documents.
+
+experience:
+  - title: Machine Learning Engineer
+    company: Clearwater Analytics
+    location: Boston, United States
+    start: "2023-05"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built a RAG service over 40k policy documents with Pinecone and a hosted LLM, answering about 3,000 analyst questions a week."
+      - "Implemented structured JSON outputs for extracting policy limits and exclusions."
+      - "Trained a PyTorch classifier that routes analyst questions to the right document collection."
+      - "Measure answer accuracy weekly on a 400-question evaluation set reviewed by senior analysts."
+      - "Write the service in Python and ship it in Docker containers on Azure."
+  - title: Business Analyst
+    company: Clearwater Analytics
+    location: Boston, United States
+    start: "2020-05"
+    end: "2023-04"
+    employment_type: full_time
+    bullets:
+      - "Wrote Excel and SQL reports on portfolio performance for account managers."
+      - "Gathered requirements from clients for new reporting features."
+
+projects: []
+
+education:
+  - degree: BA Economics
+    institution: Boston University
+    start: "2016"
+    end: "2020"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  ML & LLM: [PyTorch, OpenAI API, LangChain]
+  Retrieval: [Pinecone]
+  Infrastructure: [Docker, Azure]
+
+languages: [English (native), Spanish (intermediate)]

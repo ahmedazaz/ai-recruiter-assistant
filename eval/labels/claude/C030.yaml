@@ -1,0 +1,22 @@
+cv_id: C030
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Build and own FastAPI services in Python"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend engineer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: "Backend Engineer — Klarwerk Bank", note: "Oct 2020 to Nov 2026 = 6.1 yrs"}
+    R2: {verdict: met, quote: "Build and own FastAPI services in Python"}
+    R3: {verdict: met, quote: "Build and own FastAPI services in Python for SEPA transfers"}
+    R4: {verdict: met, quote: "Model PostgreSQL schemas for accounts and transfers"}
+    R5: {verdict: met, quote: "Maintain the GitLab CI pipeline that builds Docker images"}
+    R6: {verdict: met, quote: "Write pytest unit and integration tests"}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P1: {verdict: met, quote: "Introduced RabbitMQ for asynchronous statement generation"}
+    P2: {verdict: met, quote: "deploys them to Kubernetes"}
+    P6: {verdict: met, quote: "Backend Engineer · Banking Platform"}
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend engineer; no BI or statistics"

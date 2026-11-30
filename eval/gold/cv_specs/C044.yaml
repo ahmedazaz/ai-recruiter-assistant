@@ -1,0 +1,40 @@
+cv_id: C044
+assignment: {split: test, target_job: J1, level: weak, hard_case: none, format: pdf_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Sarah Thompson, gender: F}
+
+design_notes: >
+  Ordinary weak J1 candidate. A junior with genuine but small LLM and RAG exposure. She has 1.38
+  years of experience (more than 1 year below the minimum) and no evidence of a deep-learning
+  framework, evaluation or deployment, so several required items are missing.
+
+truth:
+  total_experience_years: 1.375
+  relevant_experience: {job: J1, roles: [0, 1], years: 1.375}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "RAG chatbot"}
+    - {name: LangChain, strength: explicit, where: "experience[0].bullets[0]", quote: "LangChain and Chroma"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[1]", quote: "Python glue code"}
+    - {name: Prompting, strength: explicit, where: "experience[0].bullets[1]", quote: "Write prompts"}
+  claims: []
+
+intended_labels: {J1: 1, J2: 0, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: not_met, note: "1.38 yrs; more than 1 yr below the minimum"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[1]", quote: "Python glue code"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Write prompts and the Python glue code for the document summarisation feature"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "Help build a RAG chatbot"}
+  J1-R5: {verdict: unknown}
+  J1-R6: {verdict: unknown}
+  J1-R7: {verdict: unknown}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J1-P1: {verdict: unknown}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "Chroma"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: unknown}
+  J1-P5: {verdict: unknown}
+
+must_not_contain: [PyTorch, TensorFlow, Docker, evaluation, deployed, deployment]

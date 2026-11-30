@@ -1,0 +1,39 @@
+cv_id: C005
+J1:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "Analysed checkout funnels with Python (pandas, statsmodels)"}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+    R8: {verdict: met, quote: "BSc Statistics"}
+  label: 0
+  note: "Data analyst; no LLM or RAG work"
+J2:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "Analysed checkout funnels with Python (pandas, statsmodels)"}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Write advanced SQL in BigQuery"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+  label: 0
+  note: "Analyst; no APIs or backend work"
+J3:
+  required:
+    R1: {verdict: met, quote: ["Senior Data Analyst — Qasr Market", "Data Analyst — Bazaarly"], note: "Nov 2020 to Nov 2026 = 6 yrs"}
+    R2: {verdict: met, quote: "Write advanced SQL in BigQuery, including window functions"}
+    R3: {verdict: met, quote: "Own the commercial performance dashboards in Tableau"}
+    R4: {verdict: met, quote: "Analysed checkout funnels with Python (pandas, statsmodels)"}
+    R5: {verdict: met, quote: "using hypothesis tests and power analysis to set sample sizes"}
+    R6: {verdict: met, quote: "Present monthly findings and recommendations to the commercial director"}
+    R7: {verdict: met, quote: "BSc Statistics"}
+  preferred:
+    P1: {verdict: met, quote: "Write advanced SQL in BigQuery"}
+    P2: {verdict: met, quote: "Built dbt models"}
+    P3: {verdict: met, quote: "Built weekly demand forecasts for 3,000 SKUs"}
+    P4: {verdict: met, quote: "Tools: Tableau, Power BI, Excel"}
+    P5: {verdict: met, quote: "retail and e-commerce"}

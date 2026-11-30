@@ -1,0 +1,52 @@
+cv_id: C015
+name: Liam O'Connor
+headline: Senior Backend Engineer
+contact:
+  email: liam.oconnor@example.com
+  phone: "+44 7700 900015"
+  location: Dublin, Ireland
+  links: [github.com/loconnor-example]
+
+summary: >
+  Senior backend engineer with 8 years of backend development experience. I build Python services
+  for logistics and I am at my best when untangling slow, fragile systems.
+
+experience:
+  - title: Backend Developer
+    company: Harbourline Logistics
+    location: Dublin, Ireland
+    start: "2023-05"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Develop Python REST APIs with FastAPI for shipment tracking used by 300 freight customers."
+      - "Design PostgreSQL tables for routes and depots and write the reporting queries behind the operations portal."
+      - "Added pytest suites to the two oldest services, raising coverage from 20% to 70%."
+      - "Moved deployments to Docker and GitLab CI, cutting release time from a day to 20 minutes."
+      - "Introduced RabbitMQ for asynchronous label printing."
+  - title: Customer Service Team Lead
+    company: Celtic Telecom
+    location: Dublin, Ireland
+    start: "2018-01"
+    end: "2023-04"
+    employment_type: full_time
+    bullets:
+      - "Led a team of nine agents handling broadband support calls."
+      - "Built Excel trackers for call volumes and team rotas."
+
+projects: []
+
+education:
+  - degree: Higher Diploma in Science in Computing
+    institution: National College of Ireland
+    start: "2021"
+    end: "2022"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  Backend: [FastAPI, SQLAlchemy, pytest]
+  Infrastructure: [PostgreSQL, RabbitMQ, Docker, GitLab CI]
+
+languages: [English (native), Irish (conversational)]

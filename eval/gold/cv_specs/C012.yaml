@@ -1,0 +1,41 @@
+cv_id: C012
+assignment: {split: test, target_job: J2, level: weak, hard_case: none, format: pdf_table, gender: M}
+as_of: "2026-11"
+persona: {name: Viktor Novák, gender: M}
+
+design_notes: >
+  Ordinary weak J2 candidate, and a realistic trap. He is an experienced backend engineer with
+  APIs, SQL, Docker, CI, tests, Kafka, Kubernetes and banking, but in Java only. Python is a J2 core
+  item, so the rubric caps him at 1 despite the strong profile.
+
+truth:
+  total_experience_years: 5.75
+  relevant_experience: {job: J2, roles: [0], years: 5.75}
+  education:
+    - {degree: "BSc Applied Informatics", level: bachelor}
+  skills:
+    - {name: Java, strength: explicit, where: "experience[0].title", quote: "Backend Developer (Java)"}
+    - {name: Spring Boot, strength: explicit, where: "experience[0].bullets[0]", quote: "Spring Boot REST APIs"}
+    - {name: SQL, strength: explicit, where: "experience[0].bullets[1]", quote: "write complex SQL"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "Docker"}
+    - {name: Kafka, strength: explicit, where: "experience[0].bullets[4]", quote: "Integrated Kafka"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 1, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "5.75 yrs backend"}
+  J2-R2: {verdict: unknown, note: "Java/Kotlin only; Python never mentioned"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build Spring Boot REST APIs"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Design Oracle and PostgreSQL schemas and write complex SQL"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "Containerised the services with Docker"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Write JUnit and integration tests"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Applied Informatics"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "Kafka"}
+  J2-P2: {verdict: met, where: "experience[0].bullets[3]", quote: "OpenShift (Kubernetes)"}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: met, where: "experience[0].bullets[0]", quote: "card-management platform"}
+
+must_not_contain: [Python, Django, Flask, FastAPI]

@@ -1,0 +1,61 @@
+cv_id: C026
+name: Mohammed Al-Farsi
+headline: Senior Backend Engineer · Payments
+contact:
+  email: mohammed.alfarsi@example.com
+  phone: "+44 7700 900026"
+  location: Dubai, United Arab Emirates
+  links: [github.com/malfarsi-example]
+
+personal_details:
+  date_of_birth: "5 March 1992"
+  nationality: Omani
+  marital_status: Married
+
+summary: >
+  Backend engineer with eight years in e-commerce and payments. I lead the team that authorises
+  card payments, and I care about correctness first, then latency.
+
+experience:
+  - title: Senior Backend Engineer
+    company: Paylane
+    location: Dubai, United Arab Emirates
+    start: "2021-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Lead the payments-authorisation team; design FastAPI services in Python that handle 1,200 transactions per second at peak."
+      - "Designed PostgreSQL schemas for the ledger and wrote the double-entry reconciliation queries used by finance."
+      - "Publish payment events to Kafka and process refunds asynchronously."
+      - "Run services on Kubernetes (EKS) on AWS, with Docker images built and tested in GitHub Actions."
+      - "Set up Prometheus and Grafana for service-level objectives and OpenTelemetry tracing across 14 services."
+      - "Implemented the OAuth 2.0 client-credentials flow for merchant API access."
+      - "Maintain pytest suites, including contract tests for every public endpoint."
+  - title: Backend Engineer
+    company: Souk Online
+    location: Muscat, Oman
+    start: "2019-01"
+    end: "2021-11"
+    employment_type: full_time
+    bullets:
+      - "Built Django REST APIs for the marketplace catalogue and search."
+      - "Optimised MySQL queries for the order history page, cutting load time by 70%."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: Sultan Qaboos University
+    start: "2014"
+    end: "2018"
+
+certifications:
+  - AWS Certified Developer – Associate
+
+skills:
+  Languages: [Python, SQL, Go]
+  Frameworks: [FastAPI, Django REST Framework, SQLAlchemy, pytest]
+  Data & Messaging: [PostgreSQL, MySQL, Kafka, Redis]
+  Platform: [Docker, Kubernetes, AWS, GitHub Actions, Prometheus, Grafana, OpenTelemetry]
+
+languages: [Arabic (native), English (fluent)]

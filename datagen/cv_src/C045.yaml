@@ -1,0 +1,44 @@
+cv_id: C045
+name: Amira Saleh
+headline: Backend Engineer · Telehealth
+contact:
+  email: amira.saleh@example.com
+  phone: "+44 7700 900045"
+  location: Cairo, Egypt
+  links: [github.com/asaleh-example]
+
+summary: >
+  Backend engineer at a telehealth start-up, two and a half years in. I build the services that
+  connect patients with doctors and keep their data safe.
+
+experience:
+  - title: Backend Engineer
+    company: Medlink Health
+    location: Cairo, Egypt
+    start: "2024-05"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build FastAPI services in Python for appointment booking and video-consultation scheduling."
+      - "Design PostgreSQL schemas for patients, doctors and appointments and write the SQL behind clinic reports."
+      - "Write pytest unit and integration tests for every new endpoint."
+      - "Ship Docker images through GitHub Actions to AWS."
+      - "Implemented OAuth 2.0 and JWT authentication for the patient and doctor apps."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: Cairo University
+    start: "2019"
+    end: "2023"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  Frameworks: [FastAPI, SQLAlchemy, pytest]
+  Infrastructure: [PostgreSQL, Docker, GitHub Actions, AWS]
+  Security: [OAuth 2.0, JWT]
+
+languages: [Arabic (native), English (fluent)]

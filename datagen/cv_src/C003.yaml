@@ -1,0 +1,48 @@
+cv_id: C003
+name: Lukas Brenner
+headline: Mechanical Design Engineer · Turbomachinery
+contact:
+  email: lukas.brenner@example.com
+  phone: "+44 7700 900003"
+  location: Munich, Germany
+  links: []
+
+personal_details:
+  date_of_birth: "8 June 1995"
+  nationality: German
+  marital_status: Married
+
+summary: >
+  Mechanical engineer with nearly seven years in turbine component design. I take parts from
+  concept CAD through FEA validation to production drawings, and I automate the boring parts
+  of simulation work.
+
+experience:
+  - title: Mechanical Design Engineer
+    company: Alpenwerk Turbines
+    location: Munich, Germany
+    start: "2020-01"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Design compressor and turbine casing components in SolidWorks to ISO tolerance standards."
+      - "Run static and fatigue FEA in ANSYS Mechanical and document safety factors for design reviews."
+      - "Wrote Python scripts to batch-run ANSYS simulations overnight and plot stress results with matplotlib, saving about six hours per design iteration."
+      - "Coordinate with suppliers on casting and machining feasibility."
+
+projects: []
+
+education:
+  - degree: BEng Mechanical Engineering
+    institution: Technical University of Munich
+    start: "2015"
+    end: "2019"
+
+certifications:
+  - Certified SolidWorks Professional (CSWP)
+
+skills:
+  Engineering: [SolidWorks, ANSYS Mechanical, GD&T, FEA]
+  Programming: [Python, MATLAB]
+
+languages: [German (native), English (fluent)]

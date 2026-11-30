@@ -1,0 +1,34 @@
+cv_id: C043
+J1:
+  required:
+    R1: {verdict: met, quote: ["Senior Machine Learning Engineer — Lexora", "Machine Learning Engineer — Northgate Insurance"], note: "Sep 2019 to Nov 2026 = 7.2 yrs"}
+    R2: {verdict: met, quote: "Packaged inference as a containerised Python service"}
+    R3: {verdict: met, quote: "Introduced JSON-schema-constrained generation for clause extraction"}
+    R4: {verdict: met, quote: "contracts are segmented into clause-level passages, encoded as dense semantic representations, and the closest passages are handed to a generative language model", note: "RAG in other words (§3.1)"}
+    R5: {verdict: met, quote: "Trained transformer-based text classifiers in PyTorch"}
+    R6: {verdict: met, quote: "Built a golden test set of 1,200 annotated questions and a nightly regression benchmark"}
+    R7: {verdict: met, quote: "Packaged inference as a containerised Python service (Docker, FastAPI)"}
+    R8: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P1: {verdict: met, quote: "using low-rank adapters trained on 40k in-house examples"}
+    P2: {verdict: met, quote: "approximate nearest-neighbour search (HNSW) inside our Postgres cluster"}
+    P3: {verdict: met, quote: "continuous-batching inference server"}
+    P4: {verdict: met, quote: "on AWS GPU instances"}
+    P5: {verdict: met, quote: "MSc Artificial Intelligence"}
+J2:
+  required:
+    R1: {verdict: unknown, note: "ML roles, not backend development"}
+    R2: {verdict: met, quote: "Packaged inference as a containerised Python service"}
+    R3: {verdict: met, quote: "containerised Python service (Docker, FastAPI)"}
+    R4: {verdict: unknown, note: "vector search in Postgres; no schema design or SQL shown"}
+    R5: {verdict: unknown, note: "Docker yes; GitHub Actions listed only"}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P3: {verdict: met, quote: "on AWS GPU instances"}
+  label: 1
+  note: "Relevant background (FastAPI service, Docker) but SQL core item missing"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "containerised Python service"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "ML engineer; no SQL analysis, BI or statistics"

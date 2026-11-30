@@ -1,0 +1,19 @@
+cv_id: C016
+assignment: {split: dev, target_job: "-", level: none, hard_case: irrelevant, format: pdf_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Amelia Clarke, gender: F}
+
+design_notes: Clear negative. A registered nurse with no overlap with any of the three jobs.
+
+truth:
+  total_experience_years: 7.1667
+  relevant_experience: {job: "-", roles: [], years: 0.0}
+  education:
+    - {degree: "BSc (Hons) Adult Nursing", level: bachelor}
+  skills:
+    - {name: Acute care, strength: listed_only, where: "skills.Clinical", quote: "Acute care"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 0}
+
+must_not_contain: [Python, SQL, Excel, dashboard]

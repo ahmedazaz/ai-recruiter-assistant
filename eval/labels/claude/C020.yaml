@@ -1,0 +1,30 @@
+cv_id: C020
+J1:
+  required:
+    R1: {verdict: not_met, quote: "Machine Learning Engineer — Somo AI", note: "Mar 2024 to Nov 2026 = 2.7 yrs; teaching does not count; within 1 yr of the minimum (§3.4)"}
+    R2: {verdict: met, quote: "Write the backend in Python"}
+    R3: {verdict: met, quote: "Constrained an LLM to return step-by-step solutions as JSON"}
+    R4: {verdict: met, quote: "RAG over 4,000 curriculum pages with hybrid BM25 and embedding search"}
+    R5: {verdict: met, quote: "with LoRA in PyTorch"}
+    R6: {verdict: met, quote: "Built an evaluation set of 600 teacher-graded answers"}
+    R7: {verdict: met, quote: "ship it as Docker containers on GCP"}
+    R8: {verdict: met, quote: "BEd Science (Physics and Mathematics)", note: "mathematics is a listed field"}
+  preferred:
+    P1: {verdict: met, quote: "Fine-tuned a small multilingual model with LoRA"}
+    P4: {verdict: met, quote: "Docker containers on GCP"}
+  note: "§3.4: 2.7 yrs is within 1 yr of the minimum, so 2; career change not penalised (§3.7)"
+J2:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: met, quote: "Write the backend in Python"}
+    R3: {verdict: unknown, note: "FastAPI listed only; no API described"}
+    R4: {verdict: unknown, note: "SQL listed only"}
+    R5: {verdict: unknown, note: "Docker yes, CI/CD not mentioned"}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown, note: "education degree; backend experience not met"}
+  label: 1
+  note: "Relevant background (Python backend, Docker) but API and SQL core items missing"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write the backend in Python"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BEd Science (Physics and Mathematics)"}}
+  label: 0
+  note: "ML engineer; no SQL analysis, BI or statistics"

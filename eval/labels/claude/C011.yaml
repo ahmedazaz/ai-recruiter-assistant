@@ -1,0 +1,21 @@
+cv_id: C011
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Junior Python Developer"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend developer; no ML, LLM or RAG work"
+J2:
+  required:
+    R1: {verdict: met, quote: ["Backend Developer — Dunecart", "Junior Python Developer — Swiftline Logistics"], note: "Aug 2021 to Nov 2026 = 5.3 yrs"}
+    R2: {verdict: met, quote: "Junior Python Developer"}
+    R3: {verdict: met, quote: "Build and maintain REST APIs in Django REST Framework"}
+    R4: {verdict: met, quote: "Designed the PostgreSQL schema for the returns and refunds module"}
+    R5: {verdict: met, quote: "Containerised four services with Docker and set up GitHub Actions workflows"}
+    R6: {verdict: unknown, note: "no automated tests mentioned"}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P1: {verdict: met, quote: "Celery task queue backed by Redis"}
+    P6: {verdict: met, quote: "Integrated payment-provider webhooks for card refunds"}
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL reports, no window functions or analysis role"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Backend developer; no BI or statistics"

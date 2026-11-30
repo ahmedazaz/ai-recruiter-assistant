@@ -1,0 +1,46 @@
+cv_id: C021
+assignment: {split: test, target_job: J3, level: weak, hard_case: keyword_stuffing, format: pdf_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Jonas Weber, gender: M}
+
+design_notes: >
+  Keyword stuffing. A sales executive moving into analytics, with a 41-item skills list and a
+  headline full of J3 tools. The real evidence is Excel tracking, Salesforce reports and
+  presenting sales reviews. SQL, BI tools, Python and A/B testing appear only in the skills list,
+  so every J3 core item is unverified. He is capped at 1.
+
+truth:
+  total_experience_years: 5.0
+  relevant_experience: {job: J3, roles: [], years: 0.0}
+  education:
+    - {degree: "BA Business Administration", level: bachelor}
+  skills:
+    - {name: Excel, strength: explicit, where: "experience[0].bullets[1]", quote: "in Excel and Salesforce reports"}
+    - {name: Salesforce, strength: explicit, where: "experience[0].bullets[1]", quote: "Salesforce reports"}
+    - {name: Stakeholder communication, strength: explicit, where: "experience[0].bullets[2]", quote: "Present quarterly sales reviews to the regional sales director"}
+    - {name: SQL, strength: listed_only, where: "skills.Analytics", quote: "SQL"}
+    - {name: Power BI, strength: listed_only, where: "skills.BI & Visualisation", quote: "Power BI"}
+    - {name: A/B testing, strength: listed_only, where: "skills.Analytics", quote: "A/B testing"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 1}
+
+verdicts:
+  J3-R1: {verdict: not_met, note: "no data-analysis role; sales only"}
+  J3-R2: {verdict: unknown, where: "skills.Analytics", quote: "SQL", note: "listed only"}
+  J3-R3: {verdict: unknown, where: "skills.BI & Visualisation", quote: "Power BI", note: "listed only"}
+  J3-R4: {verdict: unknown, where: "skills.Analytics", quote: "Python", note: "listed only"}
+  J3-R5: {verdict: unknown, where: "skills.Analytics", quote: "A/B testing", note: "listed only"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Present quarterly sales reviews to the regional sales director"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BA Business Administration", note: "related field"}
+  J3-P1: {verdict: met, where: "skills.Data Platforms", quote: "BigQuery", note: "listed only"}
+  J3-P2: {verdict: met, where: "skills.Data Platforms", quote: "dbt", note: "listed only"}
+  J3-P3: {verdict: met, where: "skills.Analytics", quote: "Time Series Forecasting", note: "listed only"}
+  J3-P4: {verdict: met, where: "experience[0].bullets[1]", quote: "Excel"}
+  J3-P5: {verdict: unknown, note: "B2B office-supplies distributor, not retail"}
+
+stuffing:
+  min_skills_listed: 40
+  listed_only_required_terms: [SQL, Power BI, Tableau, Python, pandas, A/B testing]
+
+must_not_contain: []

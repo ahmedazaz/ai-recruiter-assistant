@@ -1,0 +1,51 @@
+cv_id: C037
+name: Marcus Johnson
+headline: Backend Developer (Python)
+contact:
+  email: marcus.johnson@example.com
+  phone: "+44 7700 900037"
+  location: Atlanta, United States
+  links: [github.com/mjohnson-example]
+
+summary: >
+  Former sous chef who retrained as a software engineer. Nine years in professional kitchens taught
+  me to work fast, clean and under pressure; for the last three years I have brought that to
+  backend development for a food-delivery platform.
+
+experience:
+  - title: Backend Developer
+    company: Plateful
+    location: Atlanta, United States
+    start: "2023-09"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build Django REST APIs in Python for restaurant menus, orders and courier dispatch."
+      - "Design PostgreSQL tables and write SQL for kitchen-performance reports used by 600 partner restaurants."
+      - "Write pytest tests for every endpoint; GitHub Actions runs them and builds the Docker images."
+      - "Integrated Stripe Connect for weekly restaurant payouts."
+  - title: Sous Chef
+    company: The Copper Pot
+    location: Atlanta, United States
+    start: "2014-01"
+    end: "2022-12"
+    employment_type: full_time
+    bullets:
+      - "Ran a 12-person kitchen team and managed weekly food ordering and stock."
+
+projects: []
+
+education:
+  - degree: Software Engineering Bootcamp (full-time, 16 weeks)
+    institution: Codeworks Academy
+    start: "2023"
+    end: "2023"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL, JavaScript]
+  Frameworks: [Django, Django REST Framework, pytest]
+  Tools: [PostgreSQL, Docker, GitHub Actions, Stripe]
+
+languages: [English (native)]

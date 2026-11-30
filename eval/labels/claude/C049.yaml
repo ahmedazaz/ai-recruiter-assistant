@@ -1,0 +1,24 @@
+cv_id: C049
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Design FastAPI and Django services in Python"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Software Engineering"}}
+  label: 0
+  note: "Backend engineer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: ["Staff Backend Engineer — Nordpay", "Backend Developer — Webshoppen"], note: "Aug 2017 to Nov 2026 = 9.3 yrs"}
+    R2: {verdict: met, quote: "Design FastAPI and Django services in Python"}
+    R3: {verdict: met, quote: "Built Django REST APIs for the checkout and order history"}
+    R4: {verdict: met, quote: "Own the PostgreSQL data model for settlement and write and review the complex SQL"}
+    R5: {verdict: met, quote: "Maintain the GitHub Actions CI/CD that builds Docker images"}
+    R6: {verdict: met, quote: "pytest, contract tests and property-based tests"}
+    R7: {verdict: met, quote: "BSc Software Engineering"}
+  preferred:
+    P1: {verdict: met, quote: "Publish settlement events to Kafka"}
+    P2: {verdict: met, quote: "managed Kubernetes"}
+    P4: {verdict: met, quote: "added OpenTelemetry tracing end to end"}
+    P5: {verdict: met, quote: "Secure merchant APIs with OAuth 2.0"}
+    P6: {verdict: met, quote: "card acquiring and merchant settlement"}
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "payout SQL, not an analysis role"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Software Engineering"}}
+  label: 0
+  note: "Backend engineer; no BI or statistics"

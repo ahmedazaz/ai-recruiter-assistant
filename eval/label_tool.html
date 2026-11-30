@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Labelling</title>
+<style>
+  :root { --line:#d9dde3; --muted:#666; --bg:#f6f7f9; --ok:#1e7b3a; --warn:#b26a00; --err:#b00020;
+          --J1:#1F4E79; --J2:#6A3D9A; --J3:#1E6B3A; --job:var(--J1); }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; color:#1d1f23; background:var(--bg); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:14px; padding:8px 14px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0; color:var(--J1); }
+  .progress { flex:1; min-width:140px; height:8px; background:#e6e9ee; border-radius:4px; overflow:hidden; }
+  .progress > div { height:100%; background:var(--J1); width:0; transition:width .2s; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:6px; padding:6px 12px; }
+  button:disabled { opacity:.4; cursor:default; }
+  .practice { background:var(--warn); color:#fff; font-weight:700; font-size:12px; padding:3px 8px; border-radius:4px; }
+  .hint { font-size:12px; color:var(--muted); }
+  main { flex:1; display:grid; grid-template-columns: 1.05fr 1fr; min-height:0; }
+  .cv { border-right:1px solid var(--line); background:#fff; min-height:0; }
+  .cv iframe { width:100%; height:100%; border:0; }
+  .side { display:flex; flex-direction:column; min-height:0; }
+  .tabs { display:flex; gap:6px; padding:8px 12px 0; }
+  .tabs button { flex:1; border-bottom-left-radius:0; border-bottom-right-radius:0; text-align:left; padding:6px 10px; }
+  .tabs button .badge { float:right; font-weight:700; }
+  .tabs button.done { background:#f0f4f0; }
+  .tabs button.active { color:#fff; border-color:transparent; }
+  .banner { margin:0 12px; padding:10px 14px; color:#fff; background:var(--job); font-size:16px; font-weight:700; }
+  .banner small { display:block; font-weight:400; font-size:12px; opacity:.9; }
+  /* The job description takes only what it needs (max 45%); the checklist and buttons get the rest. */
+  .panel { flex:0 1 auto; max-height:45%; overflow:auto; background:#fff; margin:0 12px; padding:6px 14px; border-left:4px solid var(--job); }
+  .panel summary { cursor:pointer; color:var(--job); font-weight:600; margin:6px 0; }
+  .panel h2 { font-size:16px; margin:4px 0; } .panel h3 { font-size:13px; margin:10px 0 2px; color:var(--job); }
+  .panel ul { margin:2px 0; padding-left:18px; } .panel p { margin:3px 0; }
+  .label-box { flex:1 1 auto; min-height:0; background:#fff; margin:0 12px 10px; padding:8px 14px 10px; border-left:4px solid var(--job); border-top:1px solid var(--line); overflow:auto; }
+  .checklist h4 { margin:6px 0 2px; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .checklist label { display:flex; gap:8px; align-items:flex-start; padding:2px 0; font-size:13px; cursor:pointer; }
+  .checklist input { margin-top:3px; }
+  .core { font-size:10px; font-weight:700; color:#fff; background:var(--job); border-radius:3px; padding:1px 5px; margin-left:4px; white-space:nowrap; }
+  .suggest { margin:8px 0; padding:8px 10px; background:#f3f5f8; border-radius:6px; font-size:13px; }
+  .suggest b { font-size:15px; }
+  .scale { display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; }
+  .scale button { padding:7px 6px; text-align:left; }
+  .scale button b { display:block; font-size:17px; }
+  .scale button small { color:var(--muted); font-size:11px; }
+  .scale button.suggested { border:2px dashed var(--job); }
+  .scale button.selected { background:var(--job); color:#fff; border-color:var(--job); }
+  .scale button.selected small { color:#e8eef5; }
+  .row { display:flex; gap:12px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  .row input[type=text] { flex:1; min-width:180px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .row input.need { border-color:var(--err); background:#fff5f5; }
+  .status { font-size:12px; color:var(--muted); min-height:16px; margin-top:6px; }
+  .status.ok { color:var(--ok); } .status.err { color:var(--err); font-weight:600; }
+  @media (max-width: 900px) {
+    body { height:auto; } main { display:block; }
+    .cv { height:70vh; border-right:0; border-bottom:1px solid var(--line); }
+    .panel { max-height:40vh; } .label-box { max-height:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>CV Labelling</h1>
+  <span id="who" class="hint"></span>
+  <div class="progress" title="pairs labelled"><div id="bar"></div></div>
+  <span id="count" class="hint"></span>
+  <button id="prev" title="Previous CV (p)">◀ Prev CV</button>
+  <span id="pos" class="hint"></span>
+  <button id="next" title="Next CV (n)">Next CV ▶</button>
+  <button id="jump" title="First CV with unlabelled pairs">First unfinished</button>
+</header>
+<main>
+  <section class="cv"><iframe id="cvframe" title="CV"></iframe></section>
+  <section class="side">
+    <div class="tabs" id="tabs"></div>
+    <div class="banner" id="banner"></div>
+    <div class="panel"><details id="jd"><summary>Job description</summary><div id="job"></div></details></div>
+    <div class="label-box">
+      <div class="checklist" id="checklist"></div>
+      <div class="suggest" id="suggest"></div>
+      <div class="scale" id="scale"></div>
+      <div class="row">
+        <label><input type="checkbox" id="unsure"> unsure</label>
+        <input type="text" id="note" maxlength="500" placeholder="Note (required if your label differs from the rubric)">
+      </div>
+      <div class="status" id="status"></div>
+      <div class="hint">Tick only items with <b>clear evidence</b> in the CV (used in experience or projects).
+        A skills-list mention counts for <i>preferred</i> items only. Keys <b>0–3</b> label an unlabelled pair;
+        change a saved label with the mouse. <b>n</b>/<b>p</b>: next/previous CV.</div>
+    </div>
+  </section>
+</main>
+<script>
+const SCALE = [[0, "Not relevant"], [1, "Weak fit"], [2, "Good fit"], [3, "Strong fit"]];
+let S = null, idx = 0, active = "J1", openedAt = Date.now(), saveChain = Promise.resolve();
+const draft = {};  // unsaved checklist ticks per pair: key -> {r:[bool], p:[bool]}
+const $ = (id) => document.getElementById(id);
+const key = (cv, job) => `${cv}|${job}`;
+const esc = (s) => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function fatal(html) {
+  document.body.innerHTML = `<div style="max-width:640px;margin:60px auto;padding:24px;background:#fff;
+    border:1px solid #d9dde3;border-radius:8px;font:15px/1.6 -apple-system,Arial,sans-serif">${html}</div>`;
+}
+
+async function load() {
+  const cmd = "<pre style='background:#f3f4f6;padding:10px;border-radius:6px'>cd ~/Desktop/ai-recruiter-assistant\n" +
+              "uv run eval/label_tool.py --reviewer primary --practice</pre>";
+  if (!location.protocol.startsWith("http")) {  // file:, data:, etc. = opened without the server
+    return fatal("<h2>This page needs the labelling server</h2><p>It was opened as a file, so it cannot load CVs or " +
+                 "save labels. Start the server in a terminal:</p>" + cmd +
+                 "<p>Then open <a href='http://127.0.0.1:8765'>http://127.0.0.1:8765</a> " +
+                 "(drop <code>--practice</code> for the real labelling).</p>");
+  }
+  try {
+    const r = await fetch("/api/state");
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    S = await r.json();
+  } catch (e) {
+    return fatal(`<h2>Cannot reach the labelling server</h2><p>${e}</p><p>Is it still running? Start it with:</p>${cmd}`);
+  }
+  $("who").textContent = `reviewer: ${S.reviewer}`;
+  if (S.practice) {
+    $("who").insertAdjacentHTML("afterend",
+      '<span class="practice" title="Calibration CVs: not part of the benchmark">PRACTICE · not counted</span>');
+    document.title = "PRACTICE · CV Labelling";
+  }
+  idx = firstUnfinished();
+  active = firstOpenJob(S.queue[idx].cv_id);
+  render();
+}
+
+const job = (id) => S.jobs.find(j => j.id === id);
+function done(cv) { return S.jobs.every(j => S.labels[key(cv, j.id)]); }
+function firstUnfinished() { const i = S.queue.findIndex(q => !done(q.cv_id)); return i < 0 ? 0 : i; }
+function firstOpenJob(cv) { const j = S.jobs.find(j => !S.labels[key(cv, j.id)]); return j ? j.id : "J1"; }
+function totalDone() { return Object.keys(S.labels).length; }
+
+function parseChecks(s, j) {
+  const m = /^R=([01]+);P=([01]*)$/.exec(s || "");
+  return m ? { r: [...m[1]].map(c => c === "1"), p: [...m[2]].map(c => c === "1") }
+           : { r: j.required.map(() => false), p: j.preferred.map(() => false) };
+}
+function checksOf(cv, jid) {
+  const k = key(cv, jid);
+  if (!draft[k]) draft[k] = parseChecks((S.labels[k] || {}).checks, job(jid));
+  return draft[k];
+}
+const encode = (c) => `R=${c.r.map(Number).join("")};P=${c.p.map(Number).join("")}`;
+
+// Mirrors suggest_label() in label_tool.py (RUBRIC.md §1).
+function suggest(j, c) {
+  const missing = c.r.map((met, i) => met ? -1 : i).filter(i => i >= 0);
+  const coreMissing = missing.some(i => j.required[i].core);
+  if (coreMissing || missing.length >= 2) return { lo: 0, hi: 1, why: coreMissing ? "a core item is missing" : `${missing.length} required items are missing` };
+  const pref = c.p.filter(Boolean).length;
+  if (missing.length === 0 && pref >= 2) return { lo: 3, hi: 3, why: `all required met and ${pref} preferred` };
+  return { lo: 2, hi: 2, why: missing.length ? "all core met, 1 non-core gap" : `all required met, only ${pref} preferred` };
+}
+
+function render() {
+  const cv = S.queue[idx].cv_id, j = job(active), k = key(cv, active);
+  document.documentElement.style.setProperty("--job", `var(--${active})`);
+  if ($("cvframe").dataset.cv !== cv) {
+    $("cvframe").src = S.queue[idx].format === "pdf" ? `/cv/${cv}#view=FitH&navpanes=0` : `/cv/${cv}`;
+    $("cvframe").dataset.cv = cv;
+  }
+  const n = S.queue.length * S.jobs.length;
+  $("bar").style.width = `${100 * totalDone() / n}%`;
+  $("count").textContent = `${totalDone()} / ${n} pairs`;
+  $("pos").textContent = `CV ${idx + 1} of ${S.queue.length}`;
+  $("prev").disabled = idx === 0;
+  $("next").disabled = idx === S.queue.length - 1;
+
+  $("tabs").innerHTML = "";
+  for (const jj of S.jobs) {
+    const b = document.createElement("button"), l = S.labels[key(cv, jj.id)];
+    b.innerHTML = `${jj.id} · ${esc(jj.title.replace(/\s*\(.*\)/, ""))}<span class="badge">${l ? l.label : "–"}</span>`;
+    b.className = (jj.id === active ? "active " : "") + (l ? "done" : "");
+    if (jj.id === active) b.style.background = `var(--${jj.id})`;
+    b.onclick = () => { active = jj.id; openedAt = Date.now(); $("status").textContent = ""; render(); };
+    $("tabs").appendChild(b);
+  }
+  const saved = S.labels[k];
+  $("banner").innerHTML = `Labelling: CV ${idx + 1} of ${S.queue.length} → ${active} · ${esc(j.title)}` +
+    `<small>${saved ? `Saved as ${saved.label}. Changes need a mouse click.` : "Not labelled yet. Tick the evidence, then choose a label."}</small>`;
+  $("job").innerHTML = j.html;
+
+  const c = checksOf(cv, active);
+  const item = (text, checked, kind, i, core) =>
+    `<label><input type="checkbox" data-kind="${kind}" data-i="${i}" ${checked ? "checked" : ""}>` +
+    `<span>${esc(text)}${core ? '<span class="core">CORE</span>' : ""}</span></label>`;
+  $("checklist").innerHTML = "<h4>Required: clear evidence?</h4>" +
+    j.required.map((q, i) => item(q.text, c.r[i], "r", i, q.core)).join("") +
+    "<h4>Preferred: any evidence (skills list counts)?</h4>" +
+    j.preferred.map((t, i) => item(t, c.p[i], "p", i, false)).join("");
+  $("checklist").querySelectorAll("input").forEach(el => el.onchange = () => {
+    c[el.dataset.kind][Number(el.dataset.i)] = el.checked; renderSuggestion(); });
+
+  $("unsure").checked = saved ? saved.unsure : false;
+  $("note").value = saved ? saved.note : "";
+  renderSuggestion();
+}
+
+function renderSuggestion() {
+  const cv = S.queue[idx].cv_id, j = job(active), saved = S.labels[key(cv, active)];
+  const s = suggest(j, checksOf(cv, active));
+  $("suggest").innerHTML = `Rubric suggests: <b>${s.lo === s.hi ? s.lo : "0 or 1"}</b>  (${s.why})` +
+    (s.lo === 0 ? "<br><span class='hint'>0 = different profession or specialisation · 1 = relevant background</span>" : "");
+  $("scale").innerHTML = "";
+  for (const [v, name] of SCALE) {
+    const b = document.createElement("button");
+    b.innerHTML = `<b>${v}</b>${name}`;
+    b.className = (saved && saved.label === v ? "selected " : "") + (v >= s.lo && v <= s.hi ? "suggested" : "");
+    b.onclick = () => save(v, true);
+    $("scale").appendChild(b);
+  }
+  $("note").classList.remove("need");
+}
+
+// Saves are queued and sent one at a time; the pair is captured at click time. No auto-advance:
+// the reviewer moves to the next job deliberately.
+function save(label, byMouse) {
+  const cv = S.queue[idx].cv_id, jid = active, k = key(cv, jid), j = job(jid);
+  if (!byMouse && S.labels[k]) {
+    $("status").className = "status err";
+    $("status").textContent = `${jid} is already labelled ${S.labels[k].label}. Click a label button to change it.`;
+    return;
+  }
+  const c = checksOf(cv, jid), s = suggest(j, c), note = $("note").value.trim();
+  if ((label < s.lo || label > s.hi) && !note) {
+    $("note").classList.add("need"); $("note").focus();
+    $("status").className = "status err";
+    $("status").textContent = `Your label ${label} differs from the rubric (${s.lo === s.hi ? s.lo : "0 or 1"}). ` +
+      "Fix the checklist, or write a short note explaining why.";
+    return;
+  }
+  const body = { cv_id: cv, job_id: jid, label, unsure: $("unsure").checked, note,
+                 seconds: Math.round((Date.now() - openedAt) / 1000), checks: encode(c) };
+  const previous = S.labels[k];
+  S.labels[k] = { label, unsure: body.unsure, note, checks: body.checks };
+  openedAt = Date.now();
+  $("status").className = "status"; $("status").textContent = `Saving ${cv} × ${jid}…`;
+  render();
+  saveChain = saveChain.then(async () => {
+    let r;
+    try {
+      r = await fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" },
+                                      body: JSON.stringify(body) });
+    } catch (e) { r = { ok: false, text: async () => String(e) }; }
+    if (!r.ok) {
+      if (previous) S.labels[k] = previous; else delete S.labels[k];
+      $("status").className = "status err";
+      $("status").textContent = `NOT saved ${cv} × ${jid}: ${await r.text()}. Please label it again.`;
+    } else {
+      const left = S.jobs.filter(x => !S.labels[key(cv, x.id)]).map(x => x.id);
+      $("status").className = "status ok";
+      $("status").textContent = `Saved ${cv} × ${jid} = ${label}. ` +
+        (left.length ? `Next: open the ${left.join(", ")} tab.` : "All 3 jobs done for this CV. Press Next CV.");
+    }
+    render();
+  });
+}
+
+function go(i) { idx = i; active = firstOpenJob(S.queue[idx].cv_id); openedAt = Date.now(); $("status").textContent = ""; render(); }
+$("prev").onclick = () => { if (idx > 0) go(idx - 1); };
+$("next").onclick = () => { if (idx < S.queue.length - 1) go(idx + 1); };
+$("jump").onclick = () => go(firstUnfinished());
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.target.type === "text") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  // preventDefault: save() may move focus to the note box, and the key must not be typed into it.
+  if (["0", "1", "2", "3"].includes(e.key)) { e.preventDefault(); save(Number(e.key), false); }
+  else if (e.key === "n") { e.preventDefault(); $("next").click(); }
+  else if (e.key === "p") { e.preventDefault(); $("prev").click(); }
+});
+load();
+</script>
+</body>
+</html>

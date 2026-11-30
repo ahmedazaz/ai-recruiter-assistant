@@ -1,0 +1,42 @@
+cv_id: C016
+name: Amelia Clarke
+headline: Registered Nurse · Acute Medicine
+contact:
+  email: amelia.clarke@example.com
+  phone: "+44 7700 900016"
+  location: Leeds, United Kingdom
+  links: []
+
+summary: >
+  Registered nurse with seven years on busy acute medical wards. Calm under pressure, strong on
+  patient education, and the person new staff come to for help with the ward's routines.
+
+experience:
+  - title: Staff Nurse, Acute Medical Unit
+    company: St Bridget's Hospital
+    location: Leeds, United Kingdom
+    start: "2019-10"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Care for up to eight acutely unwell patients per shift, including medication rounds and deterioration monitoring."
+      - "Mentor student nurses and newly qualified staff during their first six months."
+      - "Led the ward's switch to a new handover checklist, reducing missed observations."
+
+projects: []
+
+education:
+  - degree: BSc (Hons) Adult Nursing
+    institution: University of Leeds
+    start: "2016"
+    end: "2019"
+
+certifications:
+  - NMC Registered Nurse
+  - Immediate Life Support (ILS)
+
+skills:
+  Clinical: [Acute care, Medication administration, IV therapy, Patient education]
+  Other: [Mentoring, Shift coordination]
+
+languages: [English (native)]

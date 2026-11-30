@@ -1,0 +1,43 @@
+cv_id: C002
+assignment: {split: dev, target_job: J3, level: good, hard_case: synonym, format: pdf_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Elena Petrova, gender: F}
+
+design_notes: >
+  Synonym. Meets every J3 required item but never uses the JD vocabulary: no "SQL", "dashboard",
+  "A/B", "hypothesis" or "stakeholders". Window functions appear as OVER (PARTITION BY ...),
+  experiments as split-run tests with permutation tests, stakeholder communication as written
+  briefs for managers. Only one preferred item (Excel), so the label is good, not strong.
+
+truth:
+  total_experience_years: 3.0
+  relevant_experience: {job: J3, roles: [0], years: 3.0}
+  education:
+    - {degree: "BSc Mathematics", level: bachelor}
+  skills:
+    - {name: SQL, strength: paraphrased, where: "experience[0].bullets[0]", quote: "OVER (PARTITION BY ...) clauses"}
+    - {name: Tableau, strength: explicit, where: "experience[0].bullets[1]", quote: "interactive Tableau workbooks"}
+    - {name: A/B testing, strength: paraphrased, where: "experience[0].bullets[2]", quote: "split-run experiments"}
+    - {name: Hypothesis testing, strength: paraphrased, where: "experience[0].bullets[2]", quote: "checked significance with permutation tests"}
+    - {name: Stakeholder communication, strength: paraphrased, where: "experience[0].bullets[3]", quote: "Explain findings to clinic managers and the medical director"}
+    - {name: R, strength: explicit, where: "experience[0].bullets[4]", quote: "R (tidyverse)"}
+    - {name: Excel, strength: listed_only, where: "skills.Office", quote: "Excel"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 2}
+
+verdicts:
+  J3-R1: {verdict: met, note: "3.0 yrs as insights analyst"}
+  J3-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "OVER (PARTITION BY ...) clauses"}
+  J3-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "interactive Tableau workbooks"}
+  J3-R4: {verdict: met, where: "experience[0].bullets[4]", quote: "R (tidyverse)"}
+  J3-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "checked significance with permutation tests"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Explain findings to clinic managers and the medical director"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BSc Mathematics"}
+  J3-P1: {verdict: unknown}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: met, where: "skills.Office", quote: "Excel", note: "listed only"}
+  J3-P5: {verdict: unknown, note: "healthcare, not retail"}
+
+must_not_contain: [SQL, dashboard, dashboards, A/B, hypothesis, stakeholder, stakeholders, Python, pandas, Power BI, window function, window functions]

@@ -1,0 +1,49 @@
+cv_id: C009
+name: María González
+headline: Junior Backend Developer
+contact:
+  email: maria.gonzalez@example.com
+  phone: "+44 7700 900009"
+  location: Valencia, Spain
+  links: [github.com/mgonzalez-example]
+
+summary: >
+  Junior backend developer, eighteen months into my first full-time role. I enjoy turning
+  real-world booking problems into clean data models.
+
+experience:
+  - title: Junior Backend Developer
+    company: Pixelnest Studio
+    location: Valencia, Spain
+    start: "2025-06"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build Django views and REST endpoints in Python for a booking app used by 30 hair salons."
+      - "Write SQL queries and Django ORM models on MySQL for appointments and staff rotas."
+      - "Fix bugs reported by the support team and pair with senior developers on code reviews."
+  - title: Software Development Intern
+    company: Telvia
+    location: Valencia, Spain
+    start: "2024-07"
+    end: "2024-12"
+    employment_type: internship
+    bullets:
+      - "Helped migrate an internal reporting tool from PHP to Python."
+
+projects: []
+
+education:
+  - degree: BSc Computer Engineering
+    institution: Universitat Politècnica de València
+    start: "2020"
+    end: "2024"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL, JavaScript]
+  Frameworks: [Django, Django REST Framework]
+  Tools: [Git, MySQL]
+
+languages: [Spanish (native), Catalan (native), English (B2)]

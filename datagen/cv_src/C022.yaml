@@ -1,0 +1,52 @@
+cv_id: C022
+name: Arjun Patel
+headline: AI/ML Engineer | Generative AI | LLMs | RAG | Python | PyTorch | Full Stack
+contact:
+  email: arjun.patel@example.com
+  phone: "+44 7700 900022"
+  location: Pune, India
+  links: [github.com/apatel-example]
+
+summary: >
+  Developer passionate about AI-driven products and modern web experiences. Always learning the
+  latest tools and frameworks.
+
+experience:
+  - title: Frontend Developer
+    company: Kestrel Commerce
+    location: Pune, India
+    start: "2023-12"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build React and TypeScript storefront pages for 40k daily visitors."
+      - "Integrated the AI team's chat widget into the storefront and handled its loading and error states."
+      - "Raised the Lighthouse performance score from 62 to 91 by code-splitting and image optimisation."
+  - title: Junior Web Developer
+    company: Brightside Web Studio
+    location: Pune, India
+    start: "2022-06"
+    end: "2023-11"
+    employment_type: full_time
+    bullets:
+      - "Built landing pages with HTML, CSS and jQuery for local businesses."
+
+projects: []
+
+education:
+  - degree: BE Computer Engineering
+    institution: Savitribai Phule Pune University
+    start: "2018"
+    end: "2022"
+
+certifications: []
+
+skills:
+  AI: [Generative AI, LLMs, RAG, LangChain, LlamaIndex, Prompt Engineering, Fine-tuning, LoRA, OpenAI API, Hugging Face, Agents]
+  Machine Learning: [PyTorch, TensorFlow, scikit-learn, NumPy, pandas, Computer Vision, NLP]
+  Vector DBs: [Pinecone, Chroma, FAISS]
+  Languages: [Python, JavaScript, TypeScript, Java, C++]
+  Web: [React, Next.js, Node.js, HTML, CSS, Tailwind, Redux, GraphQL]
+  Cloud & DevOps: [Docker, Kubernetes, AWS, GCP, CI/CD, MLOps]
+
+languages: [English (fluent), Hindi (native), Gujarati (native)]

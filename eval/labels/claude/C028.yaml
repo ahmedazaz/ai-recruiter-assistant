@@ -1,0 +1,30 @@
+cv_id: C028
+J1:
+  required:
+    R1: {verdict: met, quote: "Machine Learning Engineer — Corvid Analytics", note: "May 2022 to Nov 2026 = 4.5 yrs"}
+    R2: {verdict: met, quote: "Write the Python services behind these features"}
+    R3: {verdict: met, quote: "Implemented function calling"}
+    R4: {verdict: met, quote: "Built an LLM-based contract Q&A feature with retrieval", note: "retrieval with dense vectors + LLM answer = RAG (§3.1)"}
+    R5: {verdict: met, quote: "Trained document-type classifiers in PyTorch"}
+    R6: {verdict: unknown, note: "no offline evaluation described"}
+    R7: {verdict: met, quote: "deploy them as Docker containers on Azure Kubernetes Service"}
+    R8: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P2: {verdict: met, quote: "using Elasticsearch dense vectors"}
+J2:
+  required:
+    R1: {verdict: unknown, note: "ML role, not backend development"}
+    R2: {verdict: met, quote: "Write the Python services behind these features"}
+    R3: {verdict: unknown, note: "services, but no REST API described"}
+    R4: {verdict: unknown, note: "SQL listed only"}
+    R5: {verdict: unknown, note: "Docker yes, CI/CD not mentioned"}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P2: {verdict: met, quote: "Azure Kubernetes Service"}
+  label: 1
+  note: "Relevant background (Python services, Docker) but API and SQL core items missing"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write the Python services behind these features"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "ML engineer; no SQL analysis, BI or statistics"

@@ -1,0 +1,46 @@
+cv_id: C010
+assignment: {split: test, target_job: J1, level: good, hard_case: none, format: pdf_two_column, gender: F}
+as_of: "2026-11"
+persona: {name: Sofia Lindqvist, gender: F}
+
+design_notes: >
+  Ordinary good J1 candidate. Excellent skill evidence across every required item and most
+  preferred ones, but only 2.58 years of experience (within 1 year of the 3-year minimum).
+  That single non-core gap keeps her at good.
+
+truth:
+  total_experience_years: 2.5833
+  relevant_experience: {job: J1, roles: [0], years: 2.5833}
+  education:
+    - {degree: "MSc Machine Learning", level: master}
+    - {degree: "BSc Engineering Physics", level: bachelor}
+  skills:
+    - {name: RAG, strength: paraphrased, where: "experience[0].bullets[0]", quote: "articles are chunked, embedded with a multilingual model and stored in pgvector"}
+    - {name: pgvector, strength: explicit, where: "experience[0].bullets[0]", quote: "pgvector"}
+    - {name: Tool calling, strength: explicit, where: "experience[0].bullets[1]", quote: "structured outputs and tool calling"}
+    - {name: PyTorch, strength: explicit, where: "experience[0].bullets[2]", quote: "in PyTorch"}
+    - {name: Fine-tuning, strength: explicit, where: "experience[0].bullets[2]", quote: "Fine-tuned a cross-encoder reranker"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[3]", quote: "offline test suite of 800 queries"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[4]", quote: "Python ingestion pipeline"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[5]", quote: "Package services with Docker"}
+    - {name: GCP, strength: explicit, where: "experience[0].bullets[5]", quote: "GCP Cloud Run"}
+  claims: []
+
+intended_labels: {J1: 2, J2: 1, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: not_met, note: "2.58 yrs; within 1 yr of the minimum"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[4]", quote: "Python ingestion pipeline"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Implemented structured outputs and tool calling"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "articles are chunked, embedded with a multilingual model and stored in pgvector"}
+  J1-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "in PyTorch"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "offline test suite of 800 queries with recall@k and answer-faithfulness scores"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[5]", quote: "Package services with Docker and deploy them"}
+  J1-R8: {verdict: met, where: "education[1].degree", quote: "BSc Engineering Physics"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[2]", quote: "Fine-tuned a cross-encoder reranker"}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "pgvector"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: met, where: "experience[0].bullets[5]", quote: "GCP Cloud Run"}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MSc Machine Learning"}
+
+must_not_contain: []

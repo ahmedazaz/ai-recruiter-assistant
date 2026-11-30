@@ -1,0 +1,52 @@
+cv_id: C038
+name: Andrés Silva
+headline: Analytics Lead · Grocery E-commerce
+contact:
+  email: andres.silva@example.com
+  phone: "+44 7700 900038"
+  location: Mexico City, Mexico
+  links: [linkedin.com/in/asilva-example]
+
+summary: >
+  Analytics lead with eight years in banking and online grocery. I run the reporting and
+  experimentation that leadership uses to steer the business, and I coach analysts to explain
+  numbers simply.
+
+experience:
+  - title: Analytics Lead
+    company: Mercado Verde
+    location: Mexico City, Mexico
+    start: "2021-02"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Lead a team of three analysts and own the company's Power BI reporting on sales, delivery times and customer retention."
+      - "Write advanced SQL (window functions, CTEs) in Redshift."
+      - "Designed the experimentation framework: A/B test sizing, sequential testing rules and a hypothesis-testing checklist used by every product team."
+      - "Built demand forecasts by store and category with Python (pandas, Prophet), reducing fresh-produce waste by 12%."
+      - "Present the monthly business review to the CEO and leadership team."
+  - title: Data Analyst
+    company: Banco Sol
+    location: Mexico City, Mexico
+    start: "2018-08"
+    end: "2021-01"
+    employment_type: full_time
+    bullets:
+      - "Built credit-card spending reports in Excel and SQL for the marketing team."
+
+projects: []
+
+education:
+  - degree: BSc Actuarial Science
+    institution: Universidad Nacional Autónoma de México
+    start: "2013"
+    end: "2018"
+
+certifications: []
+
+skills:
+  Data: [SQL, Redshift, Python (pandas, Prophet)]
+  BI: [Power BI, Excel]
+  Methods: [A/B testing, Sequential testing, Forecasting]
+
+languages: [Spanish (native), English (fluent)]

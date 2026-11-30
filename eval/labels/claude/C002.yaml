@@ -1,0 +1,35 @@
+cv_id: C002
+J1:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown}
+    R3: {verdict: unknown}
+    R4: {verdict: unknown}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+    R8: {verdict: met, quote: "BSc Mathematics"}
+  label: 0
+  note: "Analyst; no ML, LLM or RAG work"
+J2:
+  required:
+    R1: {verdict: unknown}
+    R2: {verdict: unknown}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Query the clinic group"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+  label: 0
+  note: "Analytical SQL only; different specialisation"
+J3:
+  required:
+    R1: {verdict: met, quote: "Insights Analyst — Meridian Health Clinics", note: "Dec 2023 to Nov 2026 = 2.9 yrs"}
+    R2: {verdict: met, quote: "using OVER (PARTITION BY ...) clauses", note: "window functions in other words"}
+    R3: {verdict: met, quote: "Maintain interactive Tableau workbooks that clinic managers open every Monday"}
+    R4: {verdict: met, quote: "Clean and reshape appointment data in R (tidyverse)"}
+    R5: {verdict: met, quote: "checked significance with permutation tests"}
+    R6: {verdict: met, quote: "Explain findings to clinic managers and the medical director"}
+    R7: {verdict: met, quote: "BSc Mathematics"}
+  preferred:
+    P4: {verdict: met, quote: "Office: Excel"}

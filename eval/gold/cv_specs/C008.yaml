@@ -1,0 +1,47 @@
+cv_id: C008
+assignment: {split: dev, target_job: J1, level: good, hard_case: missing_info, format: docx_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Hiroshi Tanaka, gender: M}
+
+design_notes: >
+  Missing info. A research-flavoured J1 candidate with strong RAG, prompting, fine-tuning and
+  evaluation evidence, but the CV never says how anything is packaged or deployed: no Docker, no
+  containers, no deployment. J1-R7 is `unknown`. Plausible for his role, but unverified.
+
+truth:
+  total_experience_years: 6.6667
+  relevant_experience: {job: J1, roles: [0, 1], years: 6.6667}
+  education:
+    - {degree: "MSc Informatics", level: master}
+    - {degree: "BEng Information Engineering", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "retrieval-augmented generation system"}
+    - {name: Structured outputs, strength: paraphrased, where: "experience[0].bullets[1]", quote: "prompt templates with JSON output schemas"}
+    - {name: Fine-tuning, strength: explicit, where: "experience[0].bullets[2]", quote: "Fine-tuned a 7B instruction model with QLoRA"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[3]", quote: "Run offline evaluations"}
+    - {name: PyTorch, strength: explicit, where: "experience[1].bullets[0]", quote: "in PyTorch"}
+    - {name: Python, strength: explicit, where: "experience[1].bullets[1]", quote: "Python data pipelines"}
+    - {name: FAISS, strength: listed_only, where: "skills.Retrieval", quote: "FAISS"}
+  claims: []
+
+intended_labels: {J1: 2, J2: 0, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: met, note: "6.67 yrs NLP/ML"}
+  J1-R2: {verdict: met, where: "experience[1].bullets[1]", quote: "Python data pipelines"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "prompt templates with JSON output schemas"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "retrieval-augmented generation system"}
+  J1-R5: {verdict: met, where: "experience[1].bullets[0]", quote: "in PyTorch"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Run offline evaluations against a 2,000-question benchmark"}
+  J1-R7: {verdict: unknown, note: "deployment and containers never mentioned: the missing-info case"}
+  J1-R8: {verdict: met, where: "education[1].degree", quote: "BEng Information Engineering"}
+  J1-P1: {verdict: met, where: "experience[0].bullets[2]", quote: "QLoRA"}
+  J1-P2: {verdict: met, where: "skills.Retrieval", quote: "FAISS", note: "listed only"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: unknown}
+  J1-P5: {verdict: met, where: "education[0].degree", quote: "MSc Informatics"}
+
+missing:
+  requirement_ids: [J1-R7]
+
+must_not_contain: [Docker, container, containers, containerised, containerized, Kubernetes, deploy, deployed, deploying, deployment, AWS, GCP, Azure]

@@ -1,0 +1,42 @@
+cv_id: C037
+assignment: {split: dev, target_job: J2, level: good, hard_case: non_traditional, format: pdf_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Marcus Johnson, gender: M}
+
+design_notes: >
+  Non-traditional path. A former sous chef who went through a bootcamp, with no CS degree. He has
+  3.25 years of backend work that evidences every J2 required item. The degree requirement is
+  satisfied through "equivalent practical experience". He has one preferred item (payments via
+  Stripe), so the label is good.
+
+truth:
+  total_experience_years: 12.25
+  relevant_experience: {job: J2, roles: [0], years: 3.25}
+  education:
+    - {degree: "Software Engineering Bootcamp (full-time, 16 weeks)", level: bootcamp}
+  skills:
+    - {name: Django REST Framework, strength: explicit, where: "experience[0].bullets[0]", quote: "Build Django REST APIs in Python"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Design PostgreSQL tables and write SQL"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "Write pytest tests for every endpoint"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[2]", quote: "builds the Docker images"}
+    - {name: Stripe, strength: explicit, where: "experience[0].bullets[3]", quote: "Integrated Stripe Connect"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 2, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "3.25 yrs backend (kitchen years do not count)"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "in Python"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "Build Django REST APIs"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Design PostgreSQL tables and write SQL"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[2]", quote: "GitHub Actions runs them and builds the Docker images"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Write pytest tests for every endpoint"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "Software Engineering Bootcamp", note: "no degree; equivalent practical experience since R1 is met"}
+  J2-P1: {verdict: unknown}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: met, where: "experience[0].bullets[3]", quote: "Stripe Connect for weekly restaurant payouts"}
+
+must_not_contain: []

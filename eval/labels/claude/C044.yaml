@@ -1,0 +1,23 @@
+cv_id: C044
+J1:
+  required:
+    R1: {verdict: not_met, quote: ["Junior Machine Learning Engineer — Pagewise", "Machine Learning Intern (Internship) — Northlight Labs"], note: "Sep 2025-Nov 2026 = 1.2 yrs + 3-month internship at half = 1.3 yrs; more than 1 yr below (§3.4)"}
+    R2: {verdict: met, quote: "Write prompts and the Python glue code"}
+    R3: {verdict: met, quote: "Write prompts and the Python glue code for the document summarisation feature"}
+    R4: {verdict: met, quote: "Help build a RAG chatbot"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+    R8: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P2: {verdict: met, quote: "using LangChain and Chroma"}
+  label: 1
+  note: "Core items met at junior level; 1.3 yrs and no DL framework, evaluation or deployment"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Python glue code"}, R3: {verdict: unknown}, R4: {verdict: unknown, note: "SQL listed only"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Junior ML engineer; no backend work"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Python glue code"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "Junior ML engineer; no analysis work"

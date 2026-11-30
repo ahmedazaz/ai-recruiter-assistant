@@ -1,0 +1,44 @@
+cv_id: C004
+assignment: {split: test, target_job: J1, level: good, hard_case: none, format: docx_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Daniel Okafor, gender: M}
+
+design_notes: >
+  Ordinary good J1 candidate. All core items (LLM apps, RAG, Python) and most required items are
+  evidenced, but he has only used hosted model APIs and classical ML: no deep learning framework
+  appears, so J1-R5 is unknown. That one non-core gap keeps him at good.
+
+truth:
+  total_experience_years: 5.4167
+  relevant_experience: {job: J1, roles: [0, 1], years: 5.4167}
+  education:
+    - {degree: "BSc Computer Science", level: bachelor}
+  skills:
+    - {name: RAG, strength: explicit, where: "experience[0].bullets[0]", quote: "Built a RAG assistant"}
+    - {name: Qdrant, strength: explicit, where: "experience[0].bullets[0]", quote: "using Qdrant for vector search"}
+    - {name: Tool calling, strength: paraphrased, where: "experience[0].bullets[1]", quote: "function-calling flows"}
+    - {name: Offline evaluation, strength: explicit, where: "experience[0].bullets[2]", quote: "evaluation set of 500 real agent questions"}
+    - {name: Python, strength: explicit, where: "experience[0].bullets[3]", quote: "Python service"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "Docker"}
+    - {name: AWS, strength: explicit, where: "experience[0].bullets[3]", quote: "AWS ECS"}
+    - {name: scikit-learn, strength: explicit, where: "experience[1].bullets[0]", quote: "scikit-learn"}
+  claims: []
+
+intended_labels: {J1: 2, J2: 1, J3: 0}
+
+verdicts:
+  J1-R1: {verdict: met, note: "5.42 yrs of ML/data-science roles"}
+  J1-R2: {verdict: met, where: "experience[0].bullets[3]", quote: "Python service"}
+  J1-R3: {verdict: met, where: "experience[0].bullets[1]", quote: "Designed prompts and function-calling flows"}
+  J1-R4: {verdict: met, where: "experience[0].bullets[0]", quote: "Built a RAG assistant"}
+  J1-R5: {verdict: unknown, note: "no PyTorch/TensorFlow/JAX; hosted APIs and classical ML only"}
+  J1-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Created an evaluation set of 500 real agent questions"}
+  J1-R7: {verdict: met, where: "experience[0].bullets[3]", quote: "Docker"}
+  J1-R8: {verdict: met, where: "education[0].degree", quote: "BSc Computer Science"}
+  J1-P1: {verdict: unknown}
+  J1-P2: {verdict: met, where: "experience[0].bullets[0]", quote: "Qdrant"}
+  J1-P3: {verdict: unknown}
+  J1-P4: {verdict: met, where: "experience[0].bullets[3]", quote: "AWS ECS"}
+  J1-P5: {verdict: unknown}
+
+must_not_contain: [PyTorch, TensorFlow, JAX, Keras]

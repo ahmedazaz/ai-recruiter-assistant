@@ -1,0 +1,21 @@
+cv_id: C015
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Develop Python REST APIs with FastAPI"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: unknown}}
+  label: 0
+  note: "Backend developer; no ML work"
+J2:
+  required:
+    R1: {verdict: met, quote: "Backend Developer — Harbourline Logistics", note: "May 2023 to Nov 2026 = 3.5 yrs; summary claims 8 yrs, the earlier role is customer service (§3.5)"}
+    R2: {verdict: met, quote: "Develop Python REST APIs with FastAPI"}
+    R3: {verdict: met, quote: "Develop Python REST APIs with FastAPI"}
+    R4: {verdict: met, quote: "Design PostgreSQL tables for routes and depots"}
+    R5: {verdict: met, quote: "Moved deployments to Docker and GitLab CI"}
+    R6: {verdict: met, quote: "Added pytest suites to the two oldest services"}
+    R7: {verdict: met, quote: "Higher Diploma in Science in Computing", note: "not a bachelor's, but experience requirement is met (§3.8)"}
+  preferred:
+    P1: {verdict: met, quote: "Introduced RabbitMQ for asynchronous label printing"}
+  note: "Contradiction: summary says 8 yrs backend, dates show 3.5"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Backend developer; no BI or statistics"

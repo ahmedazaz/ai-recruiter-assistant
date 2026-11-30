@@ -1,0 +1,44 @@
+cv_id: C015
+assignment: {split: test, target_job: J2, level: good, hard_case: contradiction, format: pdf_single_column, gender: M}
+as_of: "2026-11"
+persona: {name: Liam O'Connor, gender: M}
+
+design_notes: >
+  Contradiction. Headline and summary claim "Senior" and "8 years of backend development
+  experience", but only 3.58 years are backend. The rest is a customer-service lead role. The
+  true profile still meets every J2 required item (just above 3 years), with one preferred item,
+  so the honest label is good. A system that trusts the summary would over-rate him as senior.
+
+truth:
+  total_experience_years: 8.9167
+  relevant_experience: {job: J2, roles: [0], years: 3.5833}
+  education:
+    - {degree: "Higher Diploma in Science in Computing", level: diploma}
+  skills:
+    - {name: FastAPI, strength: explicit, where: "experience[0].bullets[0]", quote: "Python REST APIs with FastAPI"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Design PostgreSQL tables"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "Added pytest suites"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "Docker and GitLab CI"}
+    - {name: RabbitMQ, strength: explicit, where: "experience[0].bullets[4]", quote: "RabbitMQ"}
+  claims:
+    - {field: experience_years, claimed: 8, actual: 3.5833, where: "summary", quote: "8 years of backend development experience"}
+    - {field: seniority, claimed: senior, actual: mid, where: "headline", quote: "Senior Backend Engineer"}
+
+intended_labels: {J1: 0, J2: 2, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "3.58 yrs backend by dates (not the claimed 8)"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "Develop Python REST APIs"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "REST APIs with FastAPI"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Design PostgreSQL tables for routes and depots"}
+  J2-R5: {verdict: met, where: "experience[0].bullets[3]", quote: "Moved deployments to Docker and GitLab CI"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Added pytest suites"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "Higher Diploma in Science in Computing", note: "equivalent route; experience met"}
+  J2-P1: {verdict: met, where: "experience[0].bullets[4]", quote: "Introduced RabbitMQ"}
+  J2-P2: {verdict: unknown}
+  J2-P3: {verdict: unknown}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: unknown}
+
+must_not_contain: []

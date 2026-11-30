@@ -1,0 +1,42 @@
+cv_id: C024
+assignment: {split: dev, target_job: J2, level: good, hard_case: none, format: docx_table, gender: F}
+as_of: "2026-11"
+persona: {name: Lucía Fernández, gender: F}
+
+design_notes: >
+  Ordinary good J2 candidate. Strong on every core item, plus Kubernetes and AWS, but the CV shows
+  Docker without any CI/CD. J2-R5 asks for both, so it is unverified. That one non-core gap keeps
+  her at good.
+
+truth:
+  total_experience_years: 4.25
+  relevant_experience: {job: J2, roles: [0], years: 4.25}
+  education:
+    - {degree: "BSc Telecommunications Engineering", level: bachelor}
+  skills:
+    - {name: Python, strength: explicit, where: "experience[0].bullets[0]", quote: "Develop Python microservices"}
+    - {name: FastAPI, strength: explicit, where: "experience[0].bullets[0]", quote: "Flask and FastAPI"}
+    - {name: PostgreSQL, strength: explicit, where: "experience[0].bullets[1]", quote: "Own the PostgreSQL schema"}
+    - {name: pytest, strength: explicit, where: "experience[0].bullets[2]", quote: "tests with pytest"}
+    - {name: Docker, strength: explicit, where: "experience[0].bullets[3]", quote: "in Docker"}
+    - {name: Kubernetes, strength: explicit, where: "experience[0].bullets[3]", quote: "AWS EKS (Kubernetes)"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 2, J3: 0}
+
+verdicts:
+  J2-R1: {verdict: met, note: "4.25 yrs backend"}
+  J2-R2: {verdict: met, where: "experience[0].bullets[0]", quote: "Develop Python microservices"}
+  J2-R3: {verdict: met, where: "experience[0].bullets[0]", quote: "expose rental, pricing and unlock endpoints"}
+  J2-R4: {verdict: met, where: "experience[0].bullets[1]", quote: "Own the PostgreSQL schema for trips and pricing"}
+  J2-R5: {verdict: unknown, where: "experience[0].bullets[3]", quote: "Run the services in Docker", note: "Docker yes; no CI/CD evidence"}
+  J2-R6: {verdict: met, where: "experience[0].bullets[2]", quote: "Write unit and integration tests with pytest"}
+  J2-R7: {verdict: met, where: "education[0].degree", quote: "BSc Telecommunications Engineering", note: "related field"}
+  J2-P1: {verdict: unknown}
+  J2-P2: {verdict: met, where: "experience[0].bullets[3]", quote: "AWS EKS (Kubernetes)"}
+  J2-P3: {verdict: met, where: "experience[0].bullets[3]", quote: "AWS"}
+  J2-P4: {verdict: unknown}
+  J2-P5: {verdict: unknown}
+  J2-P6: {verdict: unknown}
+
+must_not_contain: [CI/CD, GitHub Actions, GitLab, Jenkins, CircleCI, pipeline, pipelines]

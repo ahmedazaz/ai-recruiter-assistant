@@ -1,0 +1,23 @@
+cv_id: C046
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Use Python (pandas) for ad-hoc analysis"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Statistics", note: "mathematical field"}}
+  label: 0
+  note: "Data analyst; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Use Python (pandas) for ad-hoc analysis"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write advanced SQL in Snowflake"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Data analyst; no APIs or backend work"
+J3:
+  required:
+    R1: {verdict: met, quote: ["Senior Data Analyst — Hearth & Home", "Data Analyst — Lumen Energy"], note: "Jul 2018 to Nov 2026 = 8.4 yrs"}
+    R2: {verdict: met, quote: "Write advanced SQL in Snowflake with window functions, CTEs and incremental logic"}
+    R3: {verdict: met, quote: "Own the Tableau dashboards for trading, stock cover and online conversion"}
+    R4: {verdict: met, quote: "Use Python (pandas) for ad-hoc analysis"}
+    R5: {verdict: met, quote: "Run and analyse A/B tests on the website and in-store pricing using hypothesis tests"}
+    R6: {verdict: met, quote: "Present weekly trading insights to the commercial director and buyers"}
+    R7: {verdict: met, quote: "BSc Statistics"}
+  preferred:
+    P1: {verdict: met, quote: "Write advanced SQL in Snowflake"}
+    P2: {verdict: met, quote: "Maintain dbt models for the trading data mart"}
+    P4: {verdict: met, quote: "Built Excel and Power BI reports"}
+    P5: {verdict: met, quote: "Senior Data Analyst · Retail Trading"}

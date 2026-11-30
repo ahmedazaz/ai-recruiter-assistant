@@ -1,0 +1,31 @@
+cv_id: C029
+J1:
+  required:
+    R1: {verdict: met, quote: ["Lead Machine Learning Engineer — Orbis Search", "Machine Learning Engineer — Datawave"], note: "Jun 2019 to Nov 2026 = 7.4 yrs"}
+    R2: {verdict: met, quote: "Write most of the retrieval stack in Python"}
+    R3: {verdict: met, quote: "Built an agent layer with tool calling and JSON-schema structured outputs"}
+    R4: {verdict: met, quote: "document chunking, embeddings stored in pgvector, hybrid retrieval with reranking"}
+    R5: {verdict: met, quote: "Trained PyTorch NER and document-classification models"}
+    R6: {verdict: met, quote: "Run offline evaluation on 5,000 labelled queries"}
+    R7: {verdict: met, quote: "all services ship as Docker images"}
+    R8: {verdict: met, quote: "BSc Computer Science"}
+  preferred:
+    P2: {verdict: met, quote: "embeddings stored in pgvector"}
+    P3: {verdict: met, quote: "Serve open-weights models with vLLM and 8-bit quantisation"}
+    P4: {verdict: met, quote: "8-bit quantisation on GCP"}
+    P5: {verdict: met, quote: "MSc Computer Science"}
+J2:
+  required:
+    R1: {verdict: unknown, note: "ML roles, not backend development"}
+    R2: {verdict: met, quote: "Write most of the retrieval stack in Python"}
+    R3: {verdict: unknown, note: "no REST API described"}
+    R4: {verdict: unknown, note: "SQL listed only"}
+    R5: {verdict: unknown, note: "Docker yes, CI/CD not mentioned"}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BSc Computer Science"}
+  label: 1
+  note: "Relevant background (Python services, Docker) but API and SQL core items missing"
+J3:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "SQL listed only"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write most of the retrieval stack in Python"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: met, quote: "BSc Computer Science"}}
+  label: 0
+  note: "ML engineer; no SQL analysis, BI or statistics"

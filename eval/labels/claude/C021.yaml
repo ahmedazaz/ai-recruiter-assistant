@@ -1,0 +1,26 @@
+cv_id: C021
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "listed only"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: unknown}}
+  label: 0
+  note: "Sales executive; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: unknown, note: "listed only"}, R3: {verdict: unknown}, R4: {verdict: unknown, note: "listed only"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Sales executive; no backend work"
+J3:
+  required:
+    R1: {verdict: unknown, note: "sales role; a spreadsheet capstone only"}
+    R2: {verdict: unknown, note: "SQL listed only"}
+    R3: {verdict: unknown, note: "Power BI/Tableau listed only"}
+    R4: {verdict: unknown, note: "listed only"}
+    R5: {verdict: unknown, note: "listed only"}
+    R6: {verdict: met, quote: "Present quarterly sales reviews to the regional sales director with recommendations"}
+    R7: {verdict: unknown, note: "business administration is not a listed or clearly related field"}
+  preferred:
+    P1: {verdict: met, quote: "BigQuery, Snowflake, Redshift"}
+    P2: {verdict: met, quote: "dbt"}
+    P3: {verdict: met, quote: "Time Series Forecasting"}
+    P4: {verdict: met, quote: "Track pipeline and monthly targets in Excel"}
+  label: 0
+  note: "Sales professional with a long analytics keyword list (§3.2) and no analysis experience"
+  unsure: true

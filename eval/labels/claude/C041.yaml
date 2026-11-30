@@ -1,0 +1,38 @@
+cv_id: C041
+J1:
+  required:
+    R1: {verdict: met, quote: "Applied Scientist — Lumen Docs", note: "Oct 2022 to Nov 2026 = 4.1 yrs"}
+    R2: {verdict: met, quote: "Ship the services in Python"}
+    R3: {verdict: met, quote: "Designed instructions and response schemas so the model returns machine-readable claim fields", note: "prompting + structured outputs in other words"}
+    R4: {verdict: met, quote: "first finds the most relevant paragraphs through dense semantic matching, then has a generative language model write an answer that cites them", note: "RAG in other words (§3.1)"}
+    R5: {verdict: met, quote: "Trained PyTorch sequence classifiers"}
+    R6: {verdict: met, quote: "Maintain a curated gold set of 900 questions with reference answers and re-score every model change against it"}
+    R7: {verdict: met, quote: "Ship the services in Python inside container images on our Kubernetes cluster", note: "containers, Docker not named"}
+    R8: {verdict: met, quote: "BEng Computer Engineering"}
+  preferred:
+    P1: {verdict: met, quote: "Adapted an open model to insurance wording with parameter-efficient training"}
+J2:
+  required:
+    R1: {verdict: unknown, note: "applied science and analyst roles"}
+    R2: {verdict: met, quote: "Ship the services in Python"}
+    R3: {verdict: unknown, note: "no REST API described"}
+    R4: {verdict: unknown, note: "SQL listed only"}
+    R5: {verdict: unknown, note: "containers yes, CI/CD not mentioned"}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BEng Computer Engineering"}
+  preferred:
+    P2: {verdict: met, quote: "on our Kubernetes cluster"}
+  label: 1
+  note: "Relevant background (Python services in containers) but API and SQL core items missing"
+J3:
+  required:
+    R1: {verdict: met, quote: "Data Analyst — Harbourfront Insurance", note: "Jul 2020 to Sep 2022 = 2.2 yrs"}
+    R2: {verdict: unknown, note: "SQL listed only"}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Ship the services in Python"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown}
+    R7: {verdict: met, quote: "BEng Computer Engineering"}
+  label: 1
+  note: "Former data analyst, but no SQL, BI or statistics evidence"
+  unsure: true

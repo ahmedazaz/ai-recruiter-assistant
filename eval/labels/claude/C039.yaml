@@ -1,0 +1,39 @@
+cv_id: C039
+J1:
+  required:
+    R1: {verdict: met, quote: "Machine Learning Engineer — Clearwater Analytics", note: "May 2023 to Nov 2026 = 3.5 yrs ML; summary claims 6 yrs, the earlier role is business analysis (§3.5)"}
+    R2: {verdict: met, quote: "Write the service in Python"}
+    R3: {verdict: met, quote: "Implemented structured JSON outputs"}
+    R4: {verdict: met, quote: "Built a RAG service over 40k policy documents with Pinecone and a hosted LLM"}
+    R5: {verdict: met, quote: "Trained a PyTorch classifier"}
+    R6: {verdict: met, quote: "Measure answer accuracy weekly on a 400-question evaluation set"}
+    R7: {verdict: met, quote: "ship it in Docker containers on Azure"}
+    R8: {verdict: met, quote: "BA Economics", note: "not a listed field, but the experience requirement is met (§3.8)"}
+  preferred:
+    P2: {verdict: met, quote: "with Pinecone"}
+  note: "Contradiction: summary says 6 yrs ML, dates show 3.5"
+J2:
+  required:
+    R1: {verdict: unknown, note: "ML and business-analyst roles"}
+    R2: {verdict: met, quote: "Write the service in Python"}
+    R3: {verdict: unknown, note: "a service, but no REST API described"}
+    R4: {verdict: met, quote: "Wrote Excel and SQL reports on portfolio performance"}
+    R5: {verdict: unknown, note: "Docker yes, CI/CD not mentioned"}
+    R6: {verdict: unknown}
+    R7: {verdict: unknown}
+  label: 1
+  note: "Relevant background (Python service, Docker, SQL) but API core item missing"
+J3:
+  required:
+    R1: {verdict: unknown, note: "business analyst writing reports; not clearly a data analysis role"}
+    R2: {verdict: unknown, note: "SQL reports; nothing advanced shown"}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Write the service in Python"}
+    R5: {verdict: unknown}
+    R6: {verdict: unknown, note: "gathered requirements; no described presenting of insights"}
+    R7: {verdict: met, quote: "BA Economics"}
+  preferred:
+    P4: {verdict: met, quote: "Wrote Excel and SQL reports"}
+  label: 1
+  note: "Some relevant reporting background (SQL/Excel reports) but no BI or statistics"
+  unsure: true

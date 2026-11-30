@@ -1,0 +1,10 @@
+cv_id,job_id,label,expected_disagreement
+P001,J1,1,false
+P001,J2,0,true
+P001,J3,3,false
+P002,J1,1,false
+P002,J2,1,true
+P002,J3,0,true
+P003,J1,0,false
+P003,J2,0,false
+P003,J3,2,false

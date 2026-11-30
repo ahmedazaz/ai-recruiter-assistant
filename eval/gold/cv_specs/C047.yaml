@@ -1,0 +1,39 @@
+cv_id: C047
+assignment: {split: test, target_job: J3, level: weak, hard_case: none, format: pdf_single_column, gender: F}
+as_of: "2026-11"
+persona: {name: Hye-jin Park, gender: F}
+
+design_notes: >
+  Ordinary weak J3 candidate. A marketing coordinator with real reporting and presentation
+  experience in retail, but no SQL, no Power BI or Tableau, and split tests without any
+  statistics. Every J3 core item is unverified. Relevant background, so the label is 1.
+
+truth:
+  total_experience_years: 4.75
+  relevant_experience: {job: J3, roles: [], years: 0.0, note: "marketing role, not a data-analysis role"}
+  education:
+    - {degree: "BA Business Administration", level: bachelor}
+  skills:
+    - {name: Google Analytics, strength: explicit, where: "experience[0].bullets[0]", quote: "Google Analytics"}
+    - {name: Excel, strength: explicit, where: "experience[0].bullets[0]", quote: "Google Analytics and Excel"}
+    - {name: Looker Studio, strength: explicit, where: "experience[0].bullets[1]", quote: "reports in Looker Studio"}
+    - {name: Split testing, strength: explicit, where: "experience[0].bullets[2]", quote: "split tests in Mailchimp"}
+  claims: []
+
+intended_labels: {J1: 0, J2: 0, J3: 1}
+
+verdicts:
+  J3-R1: {verdict: not_met, note: "4.75 yrs in marketing, not a data-analysis role"}
+  J3-R2: {verdict: unknown, note: "no SQL"}
+  J3-R3: {verdict: unknown, where: "experience[0].bullets[1]", quote: "Looker Studio", note: "not Power BI or Tableau"}
+  J3-R4: {verdict: unknown}
+  J3-R5: {verdict: unknown, where: "experience[0].bullets[2]", quote: "kept the version with the higher open rate", note: "split tests with no statistical analysis"}
+  J3-R6: {verdict: met, where: "experience[0].bullets[3]", quote: "Present campaign results to the brand managers every month"}
+  J3-R7: {verdict: met, where: "education[0].degree", quote: "BA Business Administration", note: "related field"}
+  J3-P1: {verdict: unknown}
+  J3-P2: {verdict: unknown}
+  J3-P3: {verdict: unknown}
+  J3-P4: {verdict: met, where: "experience[0].bullets[0]", quote: "Excel"}
+  J3-P5: {verdict: met, where: "experience[0].company", quote: "Bloom Cosmetics", note: "cosmetics retailer"}
+
+must_not_contain: [SQL, Python, Power BI, Tableau, hypothesis, significance]

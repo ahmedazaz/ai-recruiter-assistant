@@ -1,0 +1,53 @@
+cv_id: C025
+name: Fatima Malik
+headline: Data Analyst (formerly Management Accountant)
+contact:
+  email: fatima.malik@example.com
+  phone: "+44 7700 900025"
+  location: Manchester, United Kingdom
+  links: [linkedin.com/in/fmalik-example]
+
+summary: >
+  Chartered accountant turned data analyst. Six years of management accounting gave me a feel for
+  where numbers go wrong; now I build the reports and analysis that catch it earlier.
+
+experience:
+  - title: Data Analyst
+    company: Brightway Energy
+    location: Manchester, United Kingdom
+    start: "2024-09"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build Power BI dashboards on customer arrears and payment plans for the collections team."
+      - "Write SQL with CTEs and window functions against the Azure SQL warehouse."
+      - "Analysed a pilot of new payment-reminder letters with a two-proportion z-test; the new letter is now the standard."
+      - "Use Python (pandas) to automate monthly data-quality checks on billing data."
+      - "Walk collections managers through the results in fortnightly reviews and agree next actions."
+  - title: Management Accountant
+    company: Holt & Pryce Manufacturing
+    location: Bolton, United Kingdom
+    start: "2018-09"
+    end: "2024-08"
+    employment_type: full_time
+    bullets:
+      - "Prepared monthly management accounts and variance analysis for three factories."
+      - "Built complex Excel models with pivot tables and Power Query for product costing."
+
+projects: []
+
+education:
+  - degree: BA Accounting and Finance
+    institution: University of Leeds
+    start: "2015"
+    end: "2018"
+
+certifications:
+  - ACCA Member (2021)
+  - Microsoft Certified Power BI Data Analyst Associate (2024)
+
+skills:
+  Data: [SQL, Python (pandas), Power BI, DAX, Excel, Power Query]
+  Finance: [Management accounting, Variance analysis]
+
+languages: [English (native), Urdu (fluent)]

@@ -1,0 +1,23 @@
+cv_id: C023
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Analyse promotion results in Python (pandas)"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: met, quote: "BSc Industrial Engineering"}}
+  label: 0
+  note: "Junior analyst; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Analyse promotion results in Python (pandas)"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write SQL queries in PostgreSQL"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Junior analyst; no APIs or backend work"
+J3:
+  required:
+    R1: {verdict: not_met, quote: ["Junior Data Analyst — Andes Retail Group", "Data Analyst Intern (Internship) — Andes Retail Group"], note: "Mar 2026-Nov 2026 = 0.7 yrs + 0.5 internship at half = 0.9 yrs; more than 1 yr below (§3.4)"}
+    R2: {verdict: unknown, note: "sales extracts; no joins/window functions shown"}
+    R3: {verdict: unknown}
+    R4: {verdict: met, quote: "Analyse promotion results in Python (pandas)"}
+    R5: {verdict: unknown, note: "statistics coursework only"}
+    R6: {verdict: unknown, note: "sends charts; no described explanation to stakeholders"}
+    R7: {verdict: met, quote: "BSc Industrial Engineering", note: "quantitative engineering degree with statistics coursework: related field"}
+  preferred:
+    P4: {verdict: met, quote: "Cleaned and de-duplicated the product master data in Excel"}
+    P5: {verdict: met, quote: "Andes Retail Group"}
+  label: 1
+  note: "Relevant junior analyst; BI core item missing and 0.9 yrs experience"

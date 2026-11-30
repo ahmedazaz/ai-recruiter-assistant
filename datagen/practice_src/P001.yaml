@@ -1,0 +1,44 @@
+cv_id: P001
+name: Theo Marsh
+headline: Data Scientist · E-commerce Search
+contact:
+  email: theo.marsh@example.com
+  phone: "+44 7700 900101"
+  location: London, United Kingdom
+  links: [github.com/tmarsh-example]
+
+summary: >
+  Data scientist at an online homeware retailer. I work on product search and the analysis around
+  it, from SQL and dashboards to experiments and the occasional language model.
+
+experience:
+  - title: Data Scientist
+    company: Cartwheel Home
+    location: London, United Kingdom
+    start: "2022-11"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Built semantic product search: catalogue items are encoded with sentence embeddings, and an LLM rewrites vague customer queries before the vector lookup."
+      - "Measured search quality with nDCG@10 on 2,000 labelled queries and ran the A/B test that took it live (+6% search conversion, significant at p < 0.01)."
+      - "Write SQL in BigQuery with window functions for basket and cohort analysis."
+      - "Built Tableau dashboards that show the merchandising team which searches return no results."
+      - "Present results to the head of e-commerce every month."
+      - "Write analysis and modelling code in Python (pandas, scikit-learn)."
+
+projects: []
+
+education:
+  - degree: BSc Mathematics
+    institution: University of Bristol
+    start: "2019"
+    end: "2022"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  Data: [BigQuery, Tableau, pandas]
+  ML: [scikit-learn, PyTorch, sentence-transformers, OpenAI API]
+
+languages: [English (native)]

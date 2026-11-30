@@ -1,0 +1,44 @@
+cv_id: C006
+name: Aisha Rahman
+headline: Backend Engineer
+contact:
+  email: aisha.rahman@example.com
+  phone: "+44 7700 900006"
+  location: Manchester, United Kingdom
+  links: [github.com/arahman-example]
+
+summary: >
+  Backend engineer building the invoicing side of an accounting platform for small businesses.
+  Comfortable owning a service from schema design to deployment.
+
+experience:
+  - title: Backend Engineer
+    company: Tallyhub
+    location: Manchester, United Kingdom
+    start: "2023-09"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Build FastAPI services in Python for invoicing, reminders and bank-feed imports used by 18,000 small businesses."
+      - "Write PostgreSQL migrations with Alembic and tune slow reports with EXPLAIN ANALYZE and better indexes."
+      - "Keep pytest coverage above 85% on the invoicing service and add contract tests for every public endpoint."
+      - "Ship through a GitHub Actions pipeline that builds Docker images and deploys them to AWS."
+
+projects:
+  - name: tinyqueue
+    description: "Weekend project: a minimal job runner for Python scripts with retries and a web status page."
+
+education:
+  - degree: BSc Software Engineering
+    institution: University of Manchester
+    start: "2020"
+    end: "2023"
+
+certifications: []
+
+skills:
+  Languages: [Python, SQL]
+  Frameworks: [FastAPI, SQLAlchemy, Alembic, pytest]
+  Infrastructure: [PostgreSQL, Docker, GitHub Actions, AWS]
+
+languages: [English (native), Bengali (conversational)]

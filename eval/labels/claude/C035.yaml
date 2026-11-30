@@ -1,0 +1,23 @@
+cv_id: C035
+J1:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Analyse A/B tests on the checkout page with Python"}, R3: {verdict: unknown}, R4: {verdict: unknown}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}, R8: {verdict: unknown, note: "economics is not CS/engineering/maths"}}
+  label: 0
+  note: "Data analyst; no ML work"
+J2:
+  required: {R1: {verdict: unknown}, R2: {verdict: met, quote: "Analyse A/B tests on the checkout page with Python"}, R3: {verdict: unknown}, R4: {verdict: met, quote: "Write BigQuery SQL with window functions"}, R5: {verdict: unknown}, R6: {verdict: unknown}, R7: {verdict: unknown}}
+  label: 0
+  note: "Data analyst; no APIs or backend work"
+J3:
+  required:
+    R1: {verdict: not_met, quote: "Data Analyst — Lotus Mart Online", note: "Jun 2025 to Nov 2026 = 1.4 yrs; within 1 yr of the minimum (§3.4)"}
+    R2: {verdict: met, quote: "Write BigQuery SQL with window functions"}
+    R3: {verdict: met, quote: "Build Tableau dashboards for the marketing funnel"}
+    R4: {verdict: met, quote: "Analyse A/B tests on the checkout page with Python (pandas, SciPy)"}
+    R5: {verdict: met, quote: "report statistical significance and effect sizes"}
+    R6: {verdict: met, quote: "Present weekly growth insights to the marketing and product leads"}
+    R7: {verdict: met, quote: "BSc Economics"}
+  preferred:
+    P1: {verdict: met, quote: "Write BigQuery SQL"}
+    P2: {verdict: met, quote: "Maintain dbt models for the orders data mart"}
+    P5: {verdict: met, quote: "online grocery marketplace"}
+  note: "§3.4: 1.4 yrs is within 1 yr of the minimum, so 2"

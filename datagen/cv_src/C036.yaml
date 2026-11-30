@@ -1,0 +1,43 @@
+cv_id: C036
+name: Andrei Popescu
+headline: Backend Developer · Freight Platform
+contact:
+  email: andrei.popescu@example.com
+  phone: "+44 7700 900036"
+  location: Bucharest, Romania
+  links: [github.com/apopescu-example]
+
+summary: >
+  Backend developer at a digital freight marketplace. Almost five years of writing asynchronous
+  Python services, modelling messy logistics data and making releases uneventful.
+
+experience:
+  - title: Backend Developer
+    company: Velo Freight
+    location: Bucharest, Romania
+    start: "2022-03"
+    end: present
+    employment_type: full_time
+    bullets:
+      - "Write asynchronous Python services with aiohttp that expose JSON-over-HTTP endpoints for carriers, shippers and our mobile app."
+      - "Model shipments, quotes and invoices in Postgres, with hand-tuned queries using CTEs and covering indexes."
+      - "Package every service as an OCI container image; each merge triggers an automated build, check and rollout through Buildkite."
+      - "Guard business rules with property-based checks (Hypothesis) and end-to-end request suites that run on every merge."
+      - "Added metrics and distributed traces to all endpoints, halving the time needed to diagnose incidents."
+
+projects: []
+
+education:
+  - degree: BSc Computer Science
+    institution: Politehnica University of Bucharest
+    start: "2017"
+    end: "2021"
+
+certifications: []
+
+skills:
+  Languages: [Python, Bash]
+  Libraries: [aiohttp, asyncpg, Hypothesis]
+  Platform: [Postgres, Buildkite, Podman, Linux]
+
+languages: [Romanian (native), English (fluent)]
