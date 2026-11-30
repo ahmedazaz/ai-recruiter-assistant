@@ -49,7 +49,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [x] Phase 2: Infrastructure (Docker Compose: n8n, Postgres + pgvector; Ollama on host)
 - [x] Phase 3: Benchmark dataset + graded labels (frozen as `dataset-v1`)
 - [x] Phase 4: Database schema + migrations
-- [ ] Phase 5: Ingestion, text extraction, dedup, PII stripping
+- [x] Phase 5: Ingestion, text extraction, dedup, PII stripping
 - [ ] Phase 6: BM25 baseline + evaluation harness
 - [ ] Phase 7: LLM candidate extraction (validated JSON + evidence)
 - [ ] Phase 8: Job description analysis
