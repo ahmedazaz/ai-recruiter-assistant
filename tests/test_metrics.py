@@ -40,5 +40,14 @@ def test_mean_skips_undefined_jobs() -> None:
     assert result["mean"]["ndcg@10"] == result["per_job"]["J1"]["ndcg@10"] == pytest.approx(1 / math.log2(3))
 
 
+def test_hard_case_metrics() -> None:
+    labels = {("S", "J1"): 0, ("A", "J1"): 3, ("B", "J1"): 1, ("C", "J1"): 0, ("G", "J1"): 2}
+    row = evaluate.score_rankings({"J1": ["S", "B", "A", "C", "G"]}, labels, stuffers={"S", "G"})["per_job"]["J1"]
+    assert row["stuffers@5"] == 1, "G is a stuffer but a good fit, so it does not count"
+    in_domain = [1, 3, 2]                     # B, A, G in the ranker's order; S and C (label 0) dropped
+    assert row["ndcg_in_domain@10"] == pytest.approx(metrics.ndcg(in_domain, in_domain, 10))
+    assert row["ndcg_in_domain@10"] < 1
+
+
 def test_test_split_needs_final() -> None:
     assert evaluate.main(["--ranker", "bm25", "--split", "test"]) == 2

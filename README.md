@@ -50,7 +50,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [x] Phase 3: Benchmark dataset + graded labels (frozen as `dataset-v1`)
 - [x] Phase 4: Database schema + migrations
 - [x] Phase 5: Ingestion, text extraction, dedup, PII stripping
-- [ ] Phase 6: BM25 baseline + evaluation harness
+- [x] Phase 6: BM25 baseline + evaluation harness
 - [ ] Phase 7: LLM candidate extraction (validated JSON + evidence)
 - [ ] Phase 8: Job description analysis
 - [ ] Phase 9: Embeddings + hybrid retrieval (pgvector + full-text)

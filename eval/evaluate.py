@@ -1,7 +1,14 @@
 """Evaluate a ranker on the benchmark (brief §6): NDCG@5/10, Precision@5/10, Recall@5/10 per job and mean.
 
 For each job, the ranker orders every CV of the chosen split; the metrics compare that order with
-eval/labels/labels_claude.csv. CV text is the redacted text stored by ingestion (run
+eval/labels/labels_claude.csv. Two hard-case metrics (ADR 0005) sit beside them:
+
+  * ndcg_in_domain@10: NDCG@10 over only the candidates with label >= 1 for the job, kept in the
+    ranker's order. It asks whether the ranker tells strong from weak inside the field, not just
+    an analyst from a mechanical engineer.
+  * stuffers@5: keyword-stuffing CVs (hard case from the dataset plan) that are not a good fit
+    (label < 2) but appear in the top 5. Target: 0.
+ CV text is the redacted text stored by ingestion (run
 `uv run src/recruiter/ingest.py data/cvs --source benchmark` first); job text is data/jobs/.
 
 The test split is scored once, at the end (brief §6), so it needs --final. Results go to
@@ -61,6 +68,11 @@ def load_split(split: str) -> list[str]:
         return sorted(r["cv_id"] for r in csv.DictReader(f) if r["split"] == split)
 
 
+def load_stuffers() -> set[str]:
+    with ASSIGNMENT.open() as f:
+        return {r["cv_id"] for r in csv.DictReader(f) if r["hard_case"] == "keyword_stuffing"}
+
+
 def load_jobs() -> dict[str, str]:
     return {p.name.split("_", 1)[0]: p.read_text(encoding="utf-8") for p in sorted(JOBS_DIR.glob("J*.md"))}
 
@@ -77,9 +89,17 @@ def load_cvs(conn: Any, cv_ids: list[str]) -> dict[str, str]:
     return cvs
 
 
-def score_rankings(rankings: Mapping[str, list[str]], labels: Mapping[tuple[str, str], int]) -> dict[str, Any]:
+def score_rankings(rankings: Mapping[str, list[str]], labels: Mapping[tuple[str, str], int],
+                   stuffers: set[str] = frozenset()) -> dict[str, Any]:
     """Metrics per job and their mean over jobs. Each ranking must cover the job's whole pool."""
-    per_job = {job: metrics.all_metrics([labels[(cv, job)] for cv in order]) for job, order in rankings.items()}
+    per_job = {}
+    for job, order in rankings.items():
+        ranked = [labels[(cv, job)] for cv in order]
+        row = metrics.all_metrics(ranked)
+        in_domain = [rel for rel in ranked if rel >= 1]
+        row["ndcg_in_domain@10"] = metrics.ndcg(in_domain, in_domain, 10)
+        row["stuffers@5"] = sum(cv in stuffers and labels[(cv, job)] < metrics.RELEVANT for cv in order[:5])
+        per_job[job] = row
     names = next(iter(per_job.values())).keys()
     mean_row = {}
     for name in names:
@@ -90,9 +110,10 @@ def score_rankings(rankings: Mapping[str, list[str]], labels: Mapping[tuple[str,
 
 def print_table(result: dict[str, Any]) -> None:
     cols = list(result["mean"])
-    log.info("%-6s %s", "job", " ".join(f"{c:>12}" for c in cols))
+    width = max(len(c) for c in cols) + 1
+    log.info("%-6s %s", "job", " ".join(f"{c:>{width}}" for c in cols))
     for job, row in [*result["per_job"].items(), ("mean", result["mean"])]:
-        log.info("%-6s %s", job, " ".join(f"{'-' if row[c] is None else f'{row[c]:.3f}':>12}" for c in cols))
+        log.info("%-6s %s", job, " ".join(f"{'-' if row[c] is None else f'{row[c]:.3f}':>{width}}" for c in cols))
 
 
 def git_sha() -> str | None:
@@ -121,7 +142,8 @@ def main(argv: list[str]) -> int:
         with db.connect() as conn:
             cvs = load_cvs(conn, cv_ids)
             rankings = {job: ranker(text, cvs) for job, text in jobs.items()}
-            result = score_rankings({j: [cv for cv, _ in r] for j, r in rankings.items()}, labels)
+            result = score_rankings({j: [cv for cv, _ in r] for j, r in rankings.items()}, labels,
+                                    load_stuffers())
             record = {"ranker": args.ranker, "config": config, "split": args.split, "n_cvs": len(cv_ids),
                       "dataset_tag": DATASET_TAG, "git_sha": git_sha(), "labels": LABELS.name, **result,
                       "rankings": {j: [[cv, round(s, 4)] for cv, s in r] for j, r in rankings.items()}}
