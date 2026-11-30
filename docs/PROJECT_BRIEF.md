@@ -98,7 +98,7 @@ Notes:
 
 **Ablation:** BM25 vs dense-only vs hybrid vs the full pipeline.
 
-**Limitations to document:** synthetic data, the reviewer setup and its agreement score, and LLM non-determinism.
+**Limitations to document:** synthetic data, labels by the same model family that generated the CVs with no independent human agreement score (ADR 0002), and LLM non-determinism.
 
 ## 7. Database (initial proposal)
 
@@ -160,7 +160,7 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | # | Question | Decision |
 |---|---|---|
 | Q1 | CV language | **English only** in v1. Arabic deferred to v2 (the embedding model is multilingual, so the path stays open). |
-| Q2 | Second reviewer for labels | **A friend labels 20–30 (CV, job) pairs** independently, after a 3-example calibration session. Agreement is reported as quadratic-weighted Cohen's kappa (target > 0.6). Disagreements are adjudicated and logged. Fallback if no person is available: a different LLM as second annotator, clearly documented as such. |
+| Q2 | Second reviewer for labels | **Changed in Phase 3 (ADR 0002): no second reviewer.** Claude labels all pairs with per-requirement verdicts and verified quotes; the rubric computes the label. Agreement with the generator's intended labels (QWK 0.971) is reported as self-consistency only, not correctness. If a person later labels a sample, their agreement is reported as the main quality signal. *Original plan:* a friend labels 20–30 pairs, target kappa > 0.6. |
 | Q3 | Ingestion source for v1 | **Gmail** (attachments). Google Drive deferred. |
 | Q4 | Notification channel | **Telegram.** Slack deferred. |
 | Q5 | Success target | **NDCG@10 ≥ 0.75** and a clear gain over the BM25 baseline. |
@@ -168,8 +168,8 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | Q7 | Embedding model | **bge-m3** (changed from qwen3-embedding:0.6b in Phase 2). Both output 1024 dimensions, so switching later only means re-embedding, with no schema change. The model name lives in `.env`, and qwen3-embedding:0.6b is evaluated against bge-m3 in Phase 9. |
 | Q8 | LLM | **qwen3:4b-instruct** (changed from qwen3:8b in Phase 2). Already installed, needs about half the RAM of 8B (16 GB machine), and has no thinking mode. The model name lives in `.env`, and qwen3:8b is compared against it on extraction accuracy and latency in Phase 7. |
 | Q9 | Benchmark jobs | **J1 ML Engineer (LLM/RAG), J2 Backend Engineer (Python/FastAPI), J3 Data Analyst.** They overlap on purpose (Python, SQL, Docker) to create hard negatives. |
-| Q10 | Who writes the CVs | **Claude**, from hidden per-candidate specs, with bias safeguards: human blind labels are the ground truth (the generator's intended labels are used only for disagreement analysis), at least 40% of CVs paraphrase the JD vocabulary, the dataset is frozen as `dataset-v1` before any matching code exists, and a dev/test split is used. The primary reviewer never sees the per-CV plan before labelling. |
-| Q11 | Labelling and split | **All 150 pairs** (50 CVs × 3 jobs) are labelled. **Dev: 20 CVs** (prompt and weight tuning). **Test: 30 CVs** (evaluated once, at the end). No real CVs in v1. |
+| Q10 | Who writes the CVs | **Claude**, from hidden per-candidate specs, with bias safeguards: the ground truth is a separate labelling pass over the rendered CVs (by Claude since ADR 0002; originally a blind human reviewer), and the generator's intended labels are used only for disagreement analysis, at least 40% of CVs paraphrase the JD vocabulary, the dataset is frozen as `dataset-v1` before any matching code exists, and a dev/test split is used. The primary reviewer never sees the per-CV plan before labelling. |
+| Q11 | Labelling and split | **All 150 pairs** (50 CVs × 3 jobs) are labelled, in `eval/labels/labels_claude.csv` (ADR 0002). **Dev: 20 CVs** (prompt and weight tuning). **Test: 30 CVs** (evaluated once, at the end). No real CVs in v1. |
 
 ## 12. Revision notes
 

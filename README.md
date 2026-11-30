@@ -3,7 +3,8 @@
 A self-hosted, explainable CV-ranking system built with **RAG + n8n + Docker**.
 
 It ingests CVs automatically (email / Google Drive), ranks candidates against a job description,
-and explains every score with citations from the CV, evaluated against human-labelled ground truth.
+and explains every score with citations from the CV. It is evaluated against a labelled benchmark
+(labels by Claude with verified quotes, see [ADR 0002](docs/decisions/0002-claude-as-labeller.md)).
 
 > 🚧 Work in progress.
 
