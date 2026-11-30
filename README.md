@@ -47,7 +47,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [x] Phase 0: Project setup
 - [x] Phase 1: Requirements & architecture sign-off
 - [x] Phase 2: Infrastructure (Docker Compose: n8n, Postgres + pgvector; Ollama on host)
-- [ ] Phase 3: Benchmark dataset + graded labels
+- [x] Phase 3: Benchmark dataset + graded labels (frozen as `dataset-v1`)
 - [ ] Phase 4: Database schema + migrations
 - [ ] Phase 5: Ingestion, text extraction, dedup, PII stripping
 - [ ] Phase 6: BM25 baseline + evaluation harness
