@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Explainable CV screening and candidate matching with RAG, n8n and Docker"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "psycopg[binary]>=3.2",
+]
 
 [dependency-groups]
 # Dataset generation and validation only (Phase 3); not needed by the service.
@@ -21,3 +23,6 @@ dev = [
 [tool.uv]
 package = false
 default-groups = ["datagen"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
