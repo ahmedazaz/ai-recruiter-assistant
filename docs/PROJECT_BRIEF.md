@@ -100,7 +100,9 @@ Notes:
 
 **Limitations to document:** synthetic data, labels by the same model family that generated the CVs with no independent human agreement score (ADR 0002), and LLM non-determinism.
 
-## 7. Database (initial proposal)
+## 7. Database
+
+Implemented in Phase 4: `db/migrations/0001_init.sql`, see ADR 0003.
 
 | Table | Purpose |
 |---|---|
@@ -109,8 +111,9 @@ Notes:
 | `candidate_profiles` | Validated extraction JSON, model version, created_at |
 | `cv_chunks` | Section-aware chunks, page reference, `embedding vector`, `tsvector` |
 | `jobs` | Raw job description, title, status |
-| `job_requirements` | Requirement text, type (required/preferred), weight, category |
-| `match_results` | (job, candidate) score, config version, created_at |
+| `job_requirements` | Requirement text, type (required/preferred), category (weights live in config, not here) |
+| `match_runs` | Config, config version, model names, git SHA for one scoring run |
+| `match_results` | (run, job, candidate) score and met / not_met / unknown counts |
 | `requirement_verdicts` | (match, requirement) verdict, evidence quote, chunk reference, verified flag |
 | `eval_runs` | Config, metrics JSON, timestamp |
 
