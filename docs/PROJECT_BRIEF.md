@@ -38,7 +38,7 @@ The system never auto-rejects a candidate.
 | API | FastAPI | Typed, async, auto OpenAPI docs | Flask (less typing support) |
 | Automation | n8n (self-hosted) | Email/Drive triggers and messaging without glue code | Custom cron + scripts |
 | LLM | qwen3:4b-instruct via Ollama | Local inference keeps CV data private. Already installed, fits 16 GB RAM comfortably, and has no thinking mode, so output is fast and clean | qwen3:8b (deferred in Phase 7, ADR 0006), hosted APIs (cost, privacy) |
-| Embeddings | bge-m3 via Ollama (1024-d) | Proven in RAG, multilingual, already installed, no query-instruction prefix needed | qwen3-embedding:0.6b (compared in Phase 9), nomic-embed-text |
+| Embeddings | bge-m3 via Ollama (1024-d) | Proven in RAG, multilingual, already installed, no query-instruction prefix needed | qwen3-embedding:0.6b (deferred in Phase 9, ADR 0008), nomic-embed-text |
 | Database | PostgreSQL + pgvector | One store for relational, vector **and** full-text (hybrid) search | Qdrant (an extra service) |
 | Infra | Docker Compose | One-command, reproducible setup | Kubernetes (overkill) |
 
@@ -109,7 +109,7 @@ Implemented in Phase 4: `db/migrations/0001_init.sql`, see ADR 0003.
 | `documents` | File hash, source, path, MIME type, status, error, timestamps |
 | `candidates` | Anonymised candidate ID, linked documents |
 | `candidate_profiles` | Validated extraction JSON, model version, created_at |
-| `cv_chunks` | Section-aware chunks, page reference, `embedding vector`, `tsvector` |
+| `cv_chunks` | Section-aware chunks (≤ 200 chars, exact char span), page reference, `embedding vector`, `tsvector` (ADR 0008) |
 | `jobs` | Raw job description, title, status |
 | `job_requirements` | Requirement text (the verbatim bullet), type (required/preferred), category, min years, named terms, model and prompt version (ADR 0007; weights live in config, not here) |
 | `match_runs` | Config, config version, model names, git SHA for one scoring run |
@@ -168,7 +168,7 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | Q4 | Notification channel | **Telegram.** Slack deferred. |
 | Q5 | Success target | **Changed in Phase 6 (ADR 0005).** BM25 alone reached NDCG@10 = 0.914 on dev, so a fixed 0.75 measured nothing. New target: NDCG@10 **above BM25** on the same split, **stuffers@5 = 0** (no non-fitting keyword-stuffing CV in any top 5), and report in-domain NDCG@10. |
 | Q6 | Jobs in the benchmark | **3** job descriptions. |
-| Q7 | Embedding model | **bge-m3** (changed from qwen3-embedding:0.6b in Phase 2). Both output 1024 dimensions, so switching later only means re-embedding, with no schema change. The model name lives in `.env`, and qwen3-embedding:0.6b is evaluated against bge-m3 in Phase 9. |
+| Q7 | Embedding model | **bge-m3** (changed from qwen3-embedding:0.6b in Phase 2). Both output 1024 dimensions, so switching later only means re-embedding, with no schema change. The model name lives in `.env`. Phase 9 kept bge-m3: hybrid retrieval reached Recall@5 0.964 on dev, so the qwen3-embedding:0.6b comparison was deferred (ADR 0008). |
 | Q8 | LLM | **qwen3:4b-instruct** (changed from qwen3:8b in Phase 2). Already installed, needs about half the RAM of 8B (16 GB machine), and has no thinking mode. The model name lives in `.env`. Phase 7 kept 4b: extraction reached 1.00 valid output and 0.984 evidence coverage on dev, and every hallucinated item was caught by quote verification, so the qwen3:8b comparison was deferred (ADR 0006). |
 | Q9 | Benchmark jobs | **J1 ML Engineer (LLM/RAG), J2 Backend Engineer (Python/FastAPI), J3 Data Analyst.** They overlap on purpose (Python, SQL, Docker) to create hard negatives. |
 | Q10 | Who writes the CVs | **Claude**, from hidden per-candidate specs, with bias safeguards: the ground truth is a separate labelling pass over the rendered CVs (by Claude since ADR 0002; originally a blind human reviewer), and the generator's intended labels are used only for disagreement analysis, at least 40% of CVs paraphrase the JD vocabulary, the dataset is frozen as `dataset-v1` before any matching code exists, and a dev/test split is used. The primary reviewer never sees the per-CV plan before labelling. |

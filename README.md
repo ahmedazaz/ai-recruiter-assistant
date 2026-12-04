@@ -53,7 +53,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [x] Phase 6: BM25 baseline + evaluation harness
 - [x] Phase 7: LLM candidate extraction (validated JSON + evidence)
 - [x] Phase 8: Job description analysis
-- [ ] Phase 9: Embeddings + hybrid retrieval (pgvector + full-text)
+- [x] Phase 9: Embeddings + hybrid retrieval (pgvector + full-text)
 - [ ] Phase 10: Matching, three-state verdicts, scoring
 - [ ] Phase 11: Ablation + error analysis
 - [ ] Phase 12: n8n ingestion + notifications

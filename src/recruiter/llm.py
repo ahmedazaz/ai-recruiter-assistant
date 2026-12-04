@@ -27,6 +27,7 @@ from recruiter import db
 
 DEFAULT_URL = "http://127.0.0.1:11434"
 DEFAULT_MODEL = "qwen3:4b-instruct"
+DEFAULT_EMBED_MODEL = "bge-m3"
 SEED = 42
 TIMEOUT_S = 300
 MAX_OUTPUT_TOKENS = 2048
@@ -58,6 +59,33 @@ def base_url() -> str:
 def model_name() -> str:
     db.load_env_file()
     return os.environ.get("LLM_MODEL", DEFAULT_MODEL)
+
+
+def embed_model_name() -> str:
+    db.load_env_file()
+    return os.environ.get("EMBED_MODEL", DEFAULT_EMBED_MODEL)
+
+
+def embed(texts: list[str], model: str | None = None) -> list[list[float]]:
+    """Embeddings for `texts`, in order, from Ollama's /api/embed."""
+    if not texts:
+        return []
+    body = {"model": model or embed_model_name(), "input": texts}
+    req = urllib.request.Request(f"{base_url()}/api/embed", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
+            data = json.load(resp)
+    except urllib.error.HTTPError as e:
+        raise LLMError(f"Ollama returned HTTP {e.code}: {e.read(300).decode(errors='replace')[:200]}") from None
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        raise LLMError(f"Ollama not reachable at {base_url()} ({e})") from None
+    except json.JSONDecodeError:
+        raise LLMError("Ollama returned a non-JSON response") from None
+    vectors = data.get("embeddings")
+    if not isinstance(vectors, list) or len(vectors) != len(texts):
+        raise LLMError("Ollama returned the wrong number of embeddings")
+    return vectors
 
 
 def chat(messages: list[dict[str, str]], schema: dict[str, Any], model: str | None = None,
