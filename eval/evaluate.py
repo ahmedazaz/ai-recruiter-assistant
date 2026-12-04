@@ -50,6 +50,7 @@ Ranker = Callable[[str, Mapping[str, str]], list[tuple[str, float]]]
 RANKERS: dict[str, tuple[Ranker, dict[str, Any]]] = {
     "bm25": (lambda job, cvs: bm25.BM25(cvs).rank(job), {"k1": bm25.K1, "b": bm25.B, "query": "full JD text"}),
 }
+MATCHER = "matcher"  # reads a stored match run (src/recruiter/match.py) instead of ranking here
 
 log = logging.getLogger("evaluate")
 
@@ -79,7 +80,7 @@ def load_jobs() -> dict[str, str]:
 
 def load_cvs(conn: Any, cv_ids: list[str]) -> dict[str, str]:
     rows = conn.execute("SELECT source_ref, redacted_text FROM documents "
-                        "WHERE source = 'benchmark' AND status = 'extracted' AND source_ref = ANY(%s)",
+                        "WHERE source = 'benchmark' AND status IN ('extracted', 'profiled') AND source_ref = ANY(%s)",
                         (cv_ids,)).fetchall()
     cvs = dict(rows)
     missing = sorted(set(cv_ids) - set(cvs))
@@ -87,6 +88,29 @@ def load_cvs(conn: Any, cv_ids: list[str]) -> dict[str, str]:
         raise EvalError(f"{len(missing)} CVs not ingested (e.g. {missing[0]}); "
                         "run: uv run src/recruiter/ingest.py data/cvs --source benchmark")
     return cvs
+
+
+def matcher_rankings(conn: Any, run_id: int | None, jobs: list[str],
+                     cv_ids: list[str]) -> tuple[int, dict[str, Any], dict[str, list[tuple[str, float]]]]:
+    """Order by score, then score_upper, then CV id, from one match run (default: the latest)."""
+    run = conn.execute("SELECT id, config, llm_model, embed_model, git_sha FROM match_runs "
+                       + ("WHERE id = %s" if run_id else "ORDER BY id DESC LIMIT 1"),
+                       (run_id,) if run_id else ()).fetchone()
+    if not run:
+        raise EvalError("no match run found; run: uv run src/recruiter/match.py ...")
+    rankings = {}
+    for job in jobs:
+        rows = conn.execute(
+            "SELECT d.source_ref, m.score, m.score_upper FROM match_results m "
+            "JOIN jobs j ON j.id = m.job_id JOIN documents d ON d.candidate_id = m.candidate_id "
+            "WHERE m.run_id = %s AND j.external_ref = %s AND d.source_ref = ANY(%s) "
+            "ORDER BY m.score DESC, m.score_upper DESC, d.source_ref", (run[0], job, cv_ids)).fetchall()
+        missing = sorted(set(cv_ids) - {r[0] for r in rows})
+        if missing:
+            raise EvalError(f"run {run[0]} has no {job} result for {len(missing)} CVs (e.g. {missing[0]})")
+        rankings[job] = [(cv, s) for cv, s, _ in rows]
+    config = {"run_id": run[0], "config": run[1], "llm_model": run[2], "embed_model": run[3], "git_sha": run[4]}
+    return run[0], config, rankings
 
 
 def score_rankings(rankings: Mapping[str, list[str]], labels: Mapping[tuple[str, str], int],
@@ -127,7 +151,8 @@ def git_sha() -> str | None:
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--ranker", choices=sorted(RANKERS), required=True)
+    p.add_argument("--ranker", choices=sorted([*RANKERS, MATCHER]), required=True)
+    p.add_argument("--run-id", type=int, help="matcher: the match run to score (default: latest)")
     p.add_argument("--split", choices=("dev", "test"), default="dev")
     p.add_argument("--final", action="store_true", help="required for the test split (score it once)")
     p.add_argument("--no-db", action="store_true", help="do not record the run in eval_runs")
@@ -136,12 +161,15 @@ def main(argv: list[str]) -> int:
         log.error("the test split is scored once, at the end; pass --final if this is that run")
         return 2
 
-    ranker, config = RANKERS[args.ranker]
     labels, jobs, cv_ids = load_labels(), load_jobs(), load_split(args.split)
     try:
         with db.connect() as conn:
-            cvs = load_cvs(conn, cv_ids)
-            rankings = {job: ranker(text, cvs) for job, text in jobs.items()}
+            if args.ranker == MATCHER:
+                _, config, rankings = matcher_rankings(conn, args.run_id, list(jobs), cv_ids)
+            else:
+                ranker, config = RANKERS[args.ranker]
+                cvs = load_cvs(conn, cv_ids)
+                rankings = {job: ranker(text, cvs) for job, text in jobs.items()}
             result = score_rankings({j: [cv for cv, _ in r] for j, r in rankings.items()}, labels,
                                     load_stuffers())
             record = {"ranker": args.ranker, "config": config, "split": args.split, "n_cvs": len(cv_ids),

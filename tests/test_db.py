@@ -24,7 +24,7 @@ def write(directory: Path, files: dict[str, str]) -> Path:
 # --- migration runner -------------------------------------------------------------------------
 
 def test_real_migrations_apply_once(conn: psycopg.Connection, schema: str) -> None:
-    assert db.migrate(conn) == ["0001_init.sql", "0002_requirement_details.sql"]
+    assert db.migrate(conn) == ["0001_init.sql", "0002_requirement_details.sql", "0003_match_details.sql"]
     assert db.migrate(conn) == [], "a second run must do nothing"
     tables = {r[0] for r in conn.execute(
         "SELECT table_name FROM information_schema.tables WHERE table_schema = %s", (schema,))}
