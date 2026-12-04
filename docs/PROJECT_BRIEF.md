@@ -111,7 +111,7 @@ Implemented in Phase 4: `db/migrations/0001_init.sql`, see ADR 0003.
 | `candidate_profiles` | Validated extraction JSON, model version, created_at |
 | `cv_chunks` | Section-aware chunks, page reference, `embedding vector`, `tsvector` |
 | `jobs` | Raw job description, title, status |
-| `job_requirements` | Requirement text, type (required/preferred), category (weights live in config, not here) |
+| `job_requirements` | Requirement text (the verbatim bullet), type (required/preferred), category, min years, named terms, model and prompt version (ADR 0007; weights live in config, not here) |
 | `match_runs` | Config, config version, model names, git SHA for one scoring run |
 | `match_results` | (run, job, candidate) score and met / not_met / unknown counts |
 | `requirement_verdicts` | (match, requirement) verdict, evidence quote, chunk reference, verified flag |
