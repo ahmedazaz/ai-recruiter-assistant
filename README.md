@@ -51,7 +51,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [x] Phase 4: Database schema + migrations
 - [x] Phase 5: Ingestion, text extraction, dedup, PII stripping
 - [x] Phase 6: BM25 baseline + evaluation harness
-- [ ] Phase 7: LLM candidate extraction (validated JSON + evidence)
+- [x] Phase 7: LLM candidate extraction (validated JSON + evidence)
 - [ ] Phase 8: Job description analysis
 - [ ] Phase 9: Embeddings + hybrid retrieval (pgvector + full-text)
 - [ ] Phase 10: Matching, three-state verdicts, scoring
