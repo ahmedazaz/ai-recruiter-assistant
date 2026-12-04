@@ -1,0 +1,12 @@
+# Scoring configuration for the matcher (Phase 10, ADR 0009).
+# The score is computed in code from these values; the LLM never scores.
+version = "score-v1"
+
+[weights]
+# Weight of one requirement by kind.
+required = 3.0
+preferred = 1.0
+
+[retrieval]
+# Chunks the judge reads per requirement (hybrid Recall@5 = 0.964 on dev, ADR 0008).
+k = 5

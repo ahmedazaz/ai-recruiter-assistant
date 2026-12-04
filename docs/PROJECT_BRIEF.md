@@ -113,8 +113,8 @@ Implemented in Phase 4: `db/migrations/0001_init.sql`, see ADR 0003.
 | `jobs` | Raw job description, title, status |
 | `job_requirements` | Requirement text (the verbatim bullet), type (required/preferred), category, min years, named terms, model and prompt version (ADR 0007; weights live in config, not here) |
 | `match_runs` | Config, config version, model names, git SHA for one scoring run |
-| `match_results` | (run, job, candidate) score and met / not_met / unknown counts |
-| `requirement_verdicts` | (match, requirement) verdict, evidence quote, chunk reference, verified flag |
+| `match_results` | (run, job, candidate) score, score_upper (unknowns counted as met) and met / not_met / unknown counts (ADR 0009) |
+| `requirement_verdicts` | (match, requirement) verdict, evidence quote and span, chunk reference, evidence section, verified flag, rationale |
 | `eval_runs` | Config, metrics JSON, timestamp |
 
 ## 8. Engineering requirements
@@ -166,7 +166,7 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | Q2 | Second reviewer for labels | **Changed in Phase 3 (ADR 0002): no second reviewer.** Claude labels all pairs with per-requirement verdicts and verified quotes; the rubric computes the label. Agreement with the generator's intended labels (QWK 0.971) is reported as self-consistency only, not correctness. If a person later labels a sample, their agreement is reported as the main quality signal. *Original plan:* a friend labels 20–30 pairs, target kappa > 0.6. |
 | Q3 | Ingestion source for v1 | **Gmail** (attachments). Google Drive deferred. |
 | Q4 | Notification channel | **Telegram.** Slack deferred. |
-| Q5 | Success target | **Changed in Phase 6 (ADR 0005).** BM25 alone reached NDCG@10 = 0.914 on dev, so a fixed 0.75 measured nothing. New target: NDCG@10 **above BM25** on the same split, **stuffers@5 = 0** (no non-fitting keyword-stuffing CV in any top 5), and report in-domain NDCG@10. |
+| Q5 | Success target | **Changed in Phase 6 (ADR 0005).** BM25 alone reached NDCG@10 = 0.914 on dev, so a fixed 0.75 measured nothing. New target: NDCG@10 **above BM25** on the same split, **stuffers@5 = 0** (no non-fitting keyword-stuffing CV in any top 5), and report in-domain NDCG@10. Phase 10 on dev: NDCG@10 0.998, stuffers@5 0 (ADR 0009); test is scored once in Phase 11. |
 | Q6 | Jobs in the benchmark | **3** job descriptions. |
 | Q7 | Embedding model | **bge-m3** (changed from qwen3-embedding:0.6b in Phase 2). Both output 1024 dimensions, so switching later only means re-embedding, with no schema change. The model name lives in `.env`. Phase 9 kept bge-m3: hybrid retrieval reached Recall@5 0.964 on dev, so the qwen3-embedding:0.6b comparison was deferred (ADR 0008). |
 | Q8 | LLM | **qwen3:4b-instruct** (changed from qwen3:8b in Phase 2). Already installed, needs about half the RAM of 8B (16 GB machine), and has no thinking mode. The model name lives in `.env`. Phase 7 kept 4b: extraction reached 1.00 valid output and 0.984 evidence coverage on dev, and every hallucinated item was caught by quote verification, so the qwen3:8b comparison was deferred (ADR 0006). |
