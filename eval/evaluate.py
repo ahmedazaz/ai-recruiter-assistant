@@ -16,6 +16,8 @@ eval/results/<time>_<ranker>_<split>.json and to the eval_runs table.
 
 Usage:
     uv run eval/evaluate.py --ranker bm25                    # dev split
+    uv run eval/evaluate.py --ranker dense                   # or hybrid (BM25 + dense, RRF)
+    uv run eval/evaluate.py --ranker matcher --run-id 3
     uv run eval/evaluate.py --ranker bm25 --split test --final
 """
 
@@ -37,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "eval"))
 import metrics  # noqa: E402
+import rankers  # noqa: E402
 from recruiter import bm25, db  # noqa: E402
 
 LABELS = ROOT / "eval" / "labels" / "labels_claude.csv"
@@ -50,6 +53,7 @@ Ranker = Callable[[str, Mapping[str, str]], list[tuple[str, float]]]
 RANKERS: dict[str, tuple[Ranker, dict[str, Any]]] = {
     "bm25": (lambda job, cvs: bm25.BM25(cvs).rank(job), {"k1": bm25.K1, "b": bm25.B, "query": "full JD text"}),
 }
+DB_RANKERS = ("dense", "hybrid")  # need the stored chunk embeddings (eval/rankers.py)
 MATCHER = "matcher"  # reads a stored match run (src/recruiter/match.py) instead of ranking here
 
 log = logging.getLogger("evaluate")
@@ -151,7 +155,7 @@ def git_sha() -> str | None:
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--ranker", choices=sorted([*RANKERS, MATCHER]), required=True)
+    p.add_argument("--ranker", choices=sorted([*RANKERS, *DB_RANKERS, MATCHER]), required=True)
     p.add_argument("--run-id", type=int, help="matcher: the match run to score (default: latest)")
     p.add_argument("--split", choices=("dev", "test"), default="dev")
     p.add_argument("--final", action="store_true", help="required for the test split (score it once)")
@@ -166,6 +170,8 @@ def main(argv: list[str]) -> int:
         with db.connect() as conn:
             if args.ranker == MATCHER:
                 _, config, rankings = matcher_rankings(conn, args.run_id, list(jobs), cv_ids)
+            elif args.ranker in DB_RANKERS:
+                config, rankings = rankers.rank_all(conn, args.ranker, jobs, load_cvs(conn, cv_ids))
             else:
                 ranker, config = RANKERS[args.ranker]
                 cvs = load_cvs(conn, cv_ids)

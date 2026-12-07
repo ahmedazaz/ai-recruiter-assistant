@@ -27,6 +27,20 @@ docker compose up -d
 
 Infrastructure decisions: [docs/decisions/0001-infrastructure.md](docs/decisions/0001-infrastructure.md).
 
+## Results (test split, scored once)
+
+30 unseen CVs × 3 jobs. Details: [ADR 0010](docs/decisions/0010-ablation-and-test-results.md).
+
+| Ranker | NDCG@10 | NDCG@5 | Keyword stuffers in top 5 |
+|---|---|---|---|
+| BM25 | 0.862 | 0.812 | 0.667 |
+| Dense similarity | 0.793 | 0.725 | 0.333 |
+| Hybrid (BM25 + dense, no LLM) | 0.864 | 0.812 | 0.333 |
+| **Matcher (verdicts + verified quotes)** | **0.915** | **0.926** | **0** |
+
+Per-requirement verdicts against the labels: agreement 0.888, Cohen's kappa 0.747. Every `met`
+quote is found in the CV text.
+
 ## Project structure
 
 ```
@@ -55,7 +69,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [x] Phase 8: Job description analysis
 - [x] Phase 9: Embeddings + hybrid retrieval (pgvector + full-text)
 - [x] Phase 10: Matching, three-state verdicts, scoring
-- [ ] Phase 11: Ablation + error analysis
+- [x] Phase 11: Ablation + error analysis
 - [ ] Phase 12: n8n ingestion + notifications
 - [ ] Phase 13: Fairness test, testing, security review
 - [ ] Phase 14: Demo + documentation
