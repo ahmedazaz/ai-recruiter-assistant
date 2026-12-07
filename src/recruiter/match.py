@@ -303,6 +303,14 @@ def git_sha() -> str | None:
         return None
 
 
+def create_run(conn: psycopg.Connection, cfg: dict[str, Any], model: str) -> int:
+    """A match run records the config, prompt version, models and code version used."""
+    return conn.execute("INSERT INTO match_runs (config, config_version, llm_model, embed_model, git_sha) "
+                        "VALUES (%s, %s, %s, %s, %s) RETURNING id",
+                        (json.dumps({**cfg, "prompt_version": PROMPT_VERSION}), cfg["version"], model,
+                         llm.embed_model_name(), git_sha())).fetchone()[0]
+
+
 def load_requirements(conn: psycopg.Connection, job_ref: str) -> tuple[int, list[Requirement]]:
     row = conn.execute("SELECT id FROM jobs WHERE external_ref = %s", (job_ref,)).fetchone()
     if not row:
@@ -341,14 +349,7 @@ def main(argv: list[str]) -> int:
     cfg, model = load_config(), args.model or llm.model_name()
     try:
         with db.connect() as conn:
-            if args.run_id is None:
-                run_id = conn.execute(
-                    "INSERT INTO match_runs (config, config_version, llm_model, embed_model, git_sha) "
-                    "VALUES (%s, %s, %s, %s, %s) RETURNING id",
-                    (json.dumps({**cfg, "prompt_version": PROMPT_VERSION}), cfg["version"], model,
-                     llm.embed_model_name(), git_sha())).fetchone()[0]
-            else:
-                run_id = args.run_id
+            run_id = args.run_id if args.run_id is not None else create_run(conn, cfg, model)
             sql = ("SELECT DISTINCT ON (d.id) d.id, d.candidate_id, d.source_ref, d.redacted_text, p.profile "
                    "FROM documents d JOIN candidate_profiles p ON p.document_id = d.id "
                    "WHERE d.status = 'profiled' AND EXISTS (SELECT 1 FROM cv_chunks c WHERE c.document_id = d.id)")

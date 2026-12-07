@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+**/__pycache__
+storage
+data
+datagen
+eval
+tests
+docs
+n8n
