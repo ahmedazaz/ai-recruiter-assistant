@@ -155,8 +155,8 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | 10 | Matching, verdicts, scoring | Full pipeline evaluated against the baseline |
 | 11 | Ablation + error analysis | Comparison table and failure analysis |
 | 12 | n8n ingestion + notifications | End-to-end: CV in (n8n form or API), Telegram report out. *Changed from "email in" (ADR 0013): the Gmail workflow is built but its end-to-end test is deferred.* |
-| 13 | Fairness, testing, security review | Counterfactual results; tests pass |
-| 14 | Demo + documentation | README with results, diagram and demo GIF |
+| 13 | Fairness, testing, security review | Counterfactual results; tests pass in CI (GitHub Actions); an evaluation regression gate for prompt, model and config changes |
+| 14 | Demo + documentation | README with results, diagram and demo GIF; `GET /stats` for basic monitoring (processing time, failure rate, verdict mix) |
 
 ## 11. Decisions
 
