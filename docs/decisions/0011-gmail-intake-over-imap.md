@@ -1,6 +1,6 @@
 # ADR 0011: Gmail CV intake over IMAP
 
-- **Status:** Accepted
+- **Status:** Accepted; end-to-end test deferred (ADR 0013)
 - **Date:** 2026-12-09
 - **Phase:** 12b
 

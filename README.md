@@ -70,7 +70,7 @@ Full scope, rules and decisions: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 - [x] Phase 9: Embeddings + hybrid retrieval (pgvector + full-text)
 - [x] Phase 10: Matching, three-state verdicts, scoring
 - [x] Phase 11: Ablation + error analysis
-- [ ] Phase 12: n8n ingestion + notifications
+- [x] Phase 12: n8n ingestion + notifications
 - [ ] Phase 13: Fairness test, testing, security review
 - [ ] Phase 14: Demo + documentation
 
