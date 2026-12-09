@@ -6,7 +6,9 @@ The LLM steps are replaced by fakes; the database is a throwaway schema (conftes
 from __future__ import annotations
 
 import json
+import threading
 from collections.abc import Iterator
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -131,14 +133,50 @@ def test_notifications_are_sent_once_and_retried_on_failure(migrated: psycopg.Co
     pipeline.submit(migrated, b"not a cv", "x.txt", "gmail", None, root=tmp_path)   # failed = finished
     sent: list[dict[str, Any]] = []
 
-    def broken(url: str, payload: dict[str, Any]) -> None:
+    def broken(url: str, payload: dict[str, Any], secret: str) -> None:
         raise pipeline.PipelineError("webhook not reachable")
     monkeypatch.setattr(pipeline, "notify", broken)
-    assert pipeline.notify_pending(migrated, "http://n8n", "http://api") == 0
-    monkeypatch.setattr(pipeline, "notify", lambda url, payload: sent.append(payload))
-    assert pipeline.notify_pending(migrated, "http://n8n", "http://api") == 1
-    assert pipeline.notify_pending(migrated, "http://n8n", "http://api") == 0
+    assert pipeline.notify_pending(migrated, "http://n8n", "http://api", KEY) == 0
+    monkeypatch.setattr(pipeline, "notify", lambda url, payload, secret: sent.append(payload))
+    assert pipeline.notify_pending(migrated, "http://n8n", "http://api", KEY) == 1
+    assert pipeline.notify_pending(migrated, "http://n8n", "http://api", KEY) == 0
     assert sent[0]["status"] == "failed" and sent[0]["jobs"] == []
+
+
+def test_notify_sends_the_secret_header() -> None:
+    seen: dict[str, Any] = {}
+
+    class Hook(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:  # noqa: N802
+            seen["secret"] = self.headers.get(pipeline.SECRET_HEADER)
+            seen["body"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            self.send_response(200 if seen["secret"] == KEY else 403)
+            self.end_headers()
+
+        def log_message(self, *args: Any) -> None:
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Hook)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/hook"
+    try:
+        pipeline.notify(url, {"submission_id": 1}, KEY)
+        assert seen == {"secret": KEY, "body": {"submission_id": 1}}
+        with pytest.raises(pipeline.PipelineError):   # n8n answers 403 to a wrong secret
+            pipeline.notify(url, {"submission_id": 1}, "wrong")
+    finally:
+        server.shutdown()
+
+
+@pytest.mark.parametrize("secret", ["", "change-me", "short"])
+def test_webhook_without_a_strong_secret_is_refused(monkeypatch: pytest.MonkeyPatch, secret: str) -> None:
+    monkeypatch.setattr(pipeline.db, "load_env_file", lambda: None)
+    monkeypatch.setenv("NOTIFY_WEBHOOK_URL", "http://n8n:5678/webhook/recruiter-notify")
+    monkeypatch.setenv("NOTIFY_WEBHOOK_SECRET", secret)
+    with pytest.raises(RuntimeError, match="NOTIFY_WEBHOOK_SECRET"):
+        pipeline.settings()
+    monkeypatch.setenv("NOTIFY_WEBHOOK_SECRET", KEY)
+    assert pipeline.settings()["secret"] == KEY
 
 
 # --- HTTP API ---------------------------------------------------------------------------------

@@ -36,6 +36,7 @@ from recruiter import chunks, db, extract_profiles, ingest, llm, match, retrieve
 MAX_ATTEMPTS = 3
 POLL_S = 5.0
 RENOTIFY_S = 60.0
+SECRET_HEADER = "X-Webhook-Secret"
 FINISHED = ("done", "failed", "needs_review")
 
 log = logging.getLogger("recruiter.pipeline")
@@ -242,9 +243,11 @@ def file_path(conn: psycopg.Connection, doc_id: int) -> Path | None:
 
 # --- notification and the worker --------------------------------------------------------------
 
-def notify(url: str, payload: dict[str, Any], timeout: float = 10.0) -> None:
+def notify(url: str, payload: dict[str, Any], secret: str, timeout: float = 10.0) -> None:
+    """POST the summary to n8n. The secret header lets the n8n Webhook node refuse anyone else."""
     req = urllib.request.Request(url, data=json.dumps(payload, default=str).encode("utf-8"),
-                                 headers={"Content-Type": "application/json"}, method="POST")
+                                 headers={"Content-Type": "application/json", SECRET_HEADER: secret},
+                                 method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             if r.status >= 300:
@@ -253,7 +256,8 @@ def notify(url: str, payload: dict[str, Any], timeout: float = 10.0) -> None:
         raise PipelineError(f"webhook not reachable: {e}") from e
 
 
-def notify_pending(conn: psycopg.Connection, url: str, base_url: str, only: int | None = None) -> int:
+def notify_pending(conn: psycopg.Connection, url: str, base_url: str, secret: str,
+                   only: int | None = None) -> int:
     """Send summaries of finished submissions not notified yet. Returns how many were sent."""
     ids = [r[0] for r in conn.execute(
         "SELECT id FROM submissions WHERE status = ANY(%s) AND notified_at IS NULL "
@@ -261,7 +265,7 @@ def notify_pending(conn: psycopg.Connection, url: str, base_url: str, only: int 
     sent = 0
     for sub_id in ids:
         try:
-            notify(url, summary(conn, sub_id, base_url))
+            notify(url, summary(conn, sub_id, base_url), secret)
         except PipelineError as e:
             log.warning("submission %d: notification not sent (%s); will retry", sub_id, e)
             break
@@ -271,8 +275,14 @@ def notify_pending(conn: psycopg.Connection, url: str, base_url: str, only: int 
 
 
 def settings() -> dict[str, str | None]:
+    """Worker settings. A webhook without a strong secret is refused (RuntimeError)."""
     db.load_env_file()
-    return {"webhook": os.environ.get("NOTIFY_WEBHOOK_URL") or None,
+    webhook = os.environ.get("NOTIFY_WEBHOOK_URL") or None
+    secret = os.environ.get("NOTIFY_WEBHOOK_SECRET", "")
+    if webhook and (len(secret) < 16 or secret == "change-me"):
+        raise RuntimeError("NOTIFY_WEBHOOK_SECRET must be set in .env when NOTIFY_WEBHOOK_URL is "
+                           "(at least 16 characters; openssl rand -hex 24)")
+    return {"webhook": webhook, "secret": secret,
             "base_url": os.environ.get("PUBLIC_API_URL", "http://localhost:8000").rstrip("/")}
 
 
@@ -291,11 +301,11 @@ def work(stop: threading.Event, poll_s: float = POLL_S) -> None:
                         sub_id, doc_id, refs, run_id, attempts = job
                         status = process(conn, sub_id, doc_id, refs, run_id, attempts)
                         if cfg["webhook"] and status in FINISHED:
-                            notify_pending(conn, cfg["webhook"], cfg["base_url"], only=sub_id)
+                            notify_pending(conn, cfg["webhook"], cfg["base_url"], cfg["secret"], only=sub_id)
                         continue
                     if cfg["webhook"] and time.monotonic() - last_retry > RENOTIFY_S:
                         last_retry = time.monotonic()
-                        notify_pending(conn, cfg["webhook"], cfg["base_url"])
+                        notify_pending(conn, cfg["webhook"], cfg["base_url"], cfg["secret"])
                     stop.wait(poll_s)
         except (psycopg.Error, RuntimeError) as e:
             log.error("worker: %s; restarting in %.0fs", e, poll_s * 4)

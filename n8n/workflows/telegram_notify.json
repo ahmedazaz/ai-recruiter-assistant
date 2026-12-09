@@ -1,0 +1,98 @@
+{
+  "name": "Recruiter: Telegram notification",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "recruiter-notify",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "noData",
+        "options": {}
+      },
+      "name": "Webhook: CV processed",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "recruiter-notify",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "recruiterNotifySecret1",
+          "name": "Recruiter notify secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// One Telegram message (HTML) from the worker's summary (pipeline.summary). The summary carries no\n// CV text or quotes by design. \"unknown\" means no evidence was found, never \"not qualified\".\nconst MAX = 3900;  // Telegram allows 4096 characters\nconst esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst pct = x => (x == null ? '?' : `${Math.round(Number(x) * 100)}%`);\nconst curl = (url, extra = '') => `<code>curl -H \"X-API-Key: $API_KEY\"${extra} '${esc(url)}'</code>`;\nconst PER_GROUP = 8;  // so one long list cannot push the other jobs out of the message\nconst group = (icon, label, items) => {\n  if (!items?.length) return [];\n  const shown = items.slice(0, PER_GROUP).map(t => `  • ${esc(t)}`);\n  if (items.length > PER_GROUP) shown.push(`  • … +${items.length - PER_GROUP} more in the report`);\n  return [`${icon} <b>${label}</b> (${items.length})`, ...shown];\n};\n\nconst s = $input.first().json.body;\nif (!s || typeof s !== 'object' || s.submission_id == null || !s.status) {\n  throw new Error('payload is not a recruiter summary');\n}\nconst ids = `submission #${esc(s.submission_id)} · document #${esc(s.document_id)}`;\nconst lines = [];\nif (s.status === 'done') {\n  lines.push(`📄 <b>CV processed</b> · ${ids}`);\n  if (!s.jobs?.length) lines.push('', 'No match results for the requested jobs.');\n  for (const j of s.jobs ?? []) {\n    const upper = j.score_upper != null && j.score_upper > j.score ? ` (up to ${pct(j.score_upper)} if the unknowns are met)` : '';\n    lines.push('', `<b>${esc(j.title)}</b> (${esc(j.job)})`,\n      `Score: <b>${pct(j.score)}</b>${upper}`,\n      j.rank != null ? `Rank: ${j.rank} of ${j.of}` : 'Rank: not ranked yet',\n      ...group('✅', 'Met', j.met),\n      ...group('❌', 'Not met', j.not_met),\n      ...group('❔', 'No evidence in the CV (not a rejection)', j.unknown),\n      `Report: ${curl(j.report_url)}`);\n  }\n} else if (s.status === 'needs_review') {\n  lines.push(`🔎 <b>CV needs a human check</b> · ${ids}`, '', `Reason: ${esc(s.error)}`);\n} else {\n  lines.push(`⚠️ <b>CV could not be processed</b> · ${ids}`, '', `Reason: ${esc(s.error)}`);\n}\nconst footer = ['', `CV file: ${curl(s.file_url, ' -o cv')}`,\n  '<i>A recruiter makes the decision. Nothing is rejected automatically.</i>'];\n\n// Cut whole lines only, so no HTML tag is left open.\nconst room = MAX - footer.join('\\n').length - 60;\nconst kept = [];\nlet size = 0;\nfor (const line of lines) {\n  if (size + line.length + 1 > room) { kept.push('… (cut to fit Telegram; see the full report)'); break; }\n  kept.push(line);\n  size += line.length + 1;\n}\nreturn [{ json: { text: [...kept, ...footer].join('\\n') } }];"
+      },
+      "name": "Format the Telegram message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "SET_YOUR_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "name": "Telegram: send to the recruiter",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "telegramApi": {
+          "id": "recruiterTelegramBot1",
+          "name": "Recruiter Telegram bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook: CV processed": {
+      "main": [
+        [
+          {
+            "node": "Format the Telegram message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format the Telegram message": {
+      "main": [
+        [
+          {
+            "node": "Telegram: send to the recruiter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  },
+  "active": false,
+  "id": "recruiterTelegramNotify"
+}

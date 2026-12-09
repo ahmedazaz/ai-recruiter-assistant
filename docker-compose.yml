@@ -93,6 +93,7 @@ services:
       EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
       STORAGE_DIR: /data/storage
       NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+      NOTIFY_WEBHOOK_SECRET: ${NOTIFY_WEBHOOK_SECRET:-}
       PUBLIC_API_URL: http://localhost:${API_PORT:-8000}
       TZ: ${TZ:-UTC}
     ports:

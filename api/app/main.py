@@ -66,6 +66,7 @@ def connection() -> Iterator[psycopg.Connection]:
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     api_key()  # refuse to start without a key
+    pipeline.settings()  # refuse to start with a webhook but no secret
     stop = threading.Event()
     worker = None
     if os.environ.get("WORKER", "1") != "0":
