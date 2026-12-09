@@ -45,7 +45,7 @@ jobs:
       - name: Enable pgvector
         run: PGPASSWORD=ci-only-password psql -h 127.0.0.1 -U recruiter -d recruiter -c "CREATE EXTENSION IF NOT EXISTS vector"
 
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.12"
 
