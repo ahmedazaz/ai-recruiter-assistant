@@ -1,28 +1,20 @@
 {
-  "name": "Recruiter: Gmail CV intake",
+  "name": "Recruiter: Gmail CV intake (IMAP)",
   "nodes": [
     {
       "parameters": {
-        "pollTimes": {
-          "item": [
-            {
-              "mode": "everyMinute"
-            }
-          ]
-        },
-        "simple": false,
-        "filters": {
-          "q": "has:attachment (filename:pdf OR filename:docx)",
-          "readStatus": "unread"
-        },
+        "mailbox": "INBOX",
+        "postProcessAction": "read",
+        "downloadAttachments": true,
+        "format": "resolved",
+        "dataPropertyAttachmentsPrefixName": "attachment_",
         "options": {
-          "downloadAttachments": true,
-          "dataPropertyAttachmentsPrefixName": "attachment_"
+          "customEmailConfig": "[\"UNSEEN\"]"
         }
       },
-      "name": "Gmail: new email with a CV",
-      "type": "n8n-nodes-base.gmailTrigger",
-      "typeVersion": 1.2,
+      "name": "Gmail (IMAP): new email with a CV",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
       "position": [
         0,
         0
@@ -30,7 +22,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// One item per CV attachment (PDF or DOCX). The API checks the file again; this only skips images and signatures.\nconst CV_TYPES = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];\nconst out = [];\nfor (const item of $input.all()) {\n  for (const [key, file] of Object.entries(item.binary ?? {})) {\n    const name = (file.fileName ?? '').toLowerCase();\n    if (CV_TYPES.includes(file.mimeType) || name.endsWith('.pdf') || name.endsWith('.docx')) {\n      out.push({ json: { subject: item.json.subject ?? '', messageId: item.json.id }, binary: { data: file } });\n    }\n  }\n}\nreturn out;"
+        "jsCode": "// One item per CV attachment (PDF or DOCX). The API checks the file again; this only skips images and signatures.\nconst CV_TYPES = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];\nconst out = [];\nfor (const item of $input.all()) {\n  for (const [key, file] of Object.entries(item.binary ?? {})) {\n    const name = (file.fileName ?? '').toLowerCase();\n    if (CV_TYPES.includes(file.mimeType) || name.endsWith('.pdf') || name.endsWith('.docx')) {\n      out.push({ json: { subject: String([].concat(item.json.subject ?? '')[0] ?? ''), messageId: item.json.messageId }, binary: { data: file } });\n    }\n  }\n}\nreturn out;"
       },
       "name": "One item per CV attachment",
       "type": "n8n-nodes-base.code",
@@ -88,22 +80,22 @@
     }
   ],
   "connections": {
-    "Gmail: new email with a CV": {
+    "One item per CV attachment": {
       "main": [
         [
           {
-            "node": "One item per CV attachment",
+            "node": "POST /cvs to the recruiter API",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "One item per CV attachment": {
+    "Gmail (IMAP): new email with a CV": {
       "main": [
         [
           {
-            "node": "POST /cvs to the recruiter API",
+            "node": "One item per CV attachment",
             "type": "main",
             "index": 0
           }
