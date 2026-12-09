@@ -46,5 +46,6 @@ now fixes that check in the test.
 The CI steps were run locally in `ghcr.io/astral-sh/uv:python3.12-bookworm` against a fresh
 `pgvector/pgvector:pg16` container with only the extension created, as in CI:
 158 passed, fairness check clean, 9 n8n checks ok. With `REQUIRE_DB=1` and no database, the
-database tests error out instead of being skipped. The first real run on GitHub is still to be
-checked after the push.
+database tests error out instead of being skipped. On GitHub (PR #10) the job passed in about
+1 minute with 158 tests, after the actions were moved to releases that run on Node 24
+(`setup-uv` publishes no major-version tag, so it is pinned to a full version).
