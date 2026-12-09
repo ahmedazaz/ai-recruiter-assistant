@@ -10,6 +10,7 @@ thread in this process works through the queue (src/recruiter/pipeline.py).
     GET  /jobs/{ref}/ranking       latest result per candidate, best first
     GET  /reports/{doc}?job=J2     full explanation: verdicts, quotes, reasons
     GET  /cvs/{doc}/file           the original file
+    GET  /stats?days=30            monitoring: counts by status, failure rate, time to finish, verdict mix
 
 Run locally:  uv run uvicorn api.app.main:app --port 8000
 """
@@ -118,6 +119,11 @@ def job_ranking(conn: Conn, ref: str, include_benchmark: bool = False) -> dict[s
     if ref not in pipeline.open_jobs(conn):
         raise HTTPException(status_code=404, detail="no open, analysed job with this ref")
     return {"job": ref, "candidates": pipeline.ranking(conn, ref, include_benchmark)}
+
+
+@app.get("/stats", dependencies=Auth)
+def monitoring(conn: Conn, days: Annotated[int, Query(ge=1, le=365)] = 30) -> dict[str, Any]:
+    return pipeline.stats(conn, days)
 
 
 @app.get("/reports/{doc_id}", dependencies=Auth)
