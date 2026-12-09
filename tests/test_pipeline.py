@@ -228,6 +228,7 @@ def test_api_accepts_a_cv_and_reports_status(client: TestClient, migrated: psyco
     assert file.status_code == 200 and file.content == CV.read_bytes()
     assert client.post("/cvs", headers=h, files={"file": ("cv.pdf", b"x")}, data={"source": "ftp"}).status_code == 422
     assert client.get("/jobs/J9/ranking", headers=h).status_code == 404
+    assert client.get("/jobs", headers=h).json() == {"J1": "Job J1"}
     assert client.get("/stats").status_code == 401
     assert client.get("/stats?days=0", headers=h).status_code == 422
     assert client.get("/stats", headers=h).json()["submissions"]["queued"] == 1
