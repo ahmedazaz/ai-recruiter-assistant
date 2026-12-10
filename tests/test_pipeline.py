@@ -95,6 +95,23 @@ def test_submission_is_processed_end_to_end(migrated: psycopg.Connection, tmp_pa
     assert "SECRET QUOTE" not in text and "Elena" not in text, "the notification leaves the machine"
 
 
+def test_stats_counts_statuses_times_and_verdicts(migrated: psycopg.Connection, tmp_path: Path,
+                                                  fakes: dict[str, int]) -> None:
+    empty = pipeline.stats(migrated)
+    assert empty["submissions"]["total"] == 0 and empty["failure_rate"] is None and empty["unknown_share"] is None
+    add_job(migrated, "J1")
+    pipeline.submit(migrated, CV.read_bytes(), "a.pdf", "gmail", "[J1]", root=tmp_path)
+    pipeline.submit(migrated, b"not a cv", "x.txt", "gmail", None, root=tmp_path)   # failed at once
+    assert run_next(migrated) == "done"
+    s = pipeline.stats(migrated, days=7)
+    assert s["submissions"] == {"queued": 0, "processing": 0, "done": 1, "failed": 1, "needs_review": 0,
+                                     "total": 2}
+    assert s["failure_rate"] == 0.5 and s["notifications_pending"] == 2
+    assert s["verdicts"] == {"met": 1, "not_met": 0, "unknown": 2} and s["unknown_share"] == 0.667
+    assert s["seconds_to_finish"]["median"] >= 0
+    assert "SECRET QUOTE" not in json.dumps(s)
+
+
 def test_duplicate_cv_reuses_profile_and_chunks(migrated: psycopg.Connection, tmp_path: Path,
                                                 fakes: dict[str, int]) -> None:
     add_job(migrated, "J1")
@@ -211,3 +228,7 @@ def test_api_accepts_a_cv_and_reports_status(client: TestClient, migrated: psyco
     assert file.status_code == 200 and file.content == CV.read_bytes()
     assert client.post("/cvs", headers=h, files={"file": ("cv.pdf", b"x")}, data={"source": "ftp"}).status_code == 422
     assert client.get("/jobs/J9/ranking", headers=h).status_code == 404
+    assert client.get("/jobs", headers=h).json() == {"J1": "Job J1"}
+    assert client.get("/stats").status_code == 401
+    assert client.get("/stats?days=0", headers=h).status_code == 422
+    assert client.get("/stats", headers=h).json()["submissions"]["queued"] == 1

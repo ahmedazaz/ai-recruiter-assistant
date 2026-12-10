@@ -241,6 +241,40 @@ def file_path(conn: psycopg.Connection, doc_id: int) -> Path | None:
     return path if path.is_file() else None
 
 
+def stats(conn: psycopg.Connection, days: int = 30) -> dict[str, Any]:
+    """Basic monitoring over the submissions of the last `days` days. Counts and times only, no CV
+    content. The time runs from submission to finish, so it includes waiting in the queue."""
+    window = "created_at >= now() - make_interval(days => %s)"
+    by_status = {s: 0 for s in ("queued", "processing", *FINISHED)}
+    by_status.update(dict(conn.execute(f"SELECT status, count(*) FROM submissions WHERE {window} GROUP BY status",
+                                       (days,)).fetchall()))
+    finished = sum(by_status[s] for s in FINISHED)
+    median, p90 = conn.execute(
+        "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM updated_at - created_at)), "
+        "percentile_cont(0.9) WITHIN GROUP (ORDER BY extract(epoch FROM updated_at - created_at)) "
+        f"FROM submissions WHERE status = 'done' AND {window}", (days,)).fetchone()
+    verdicts = {v: 0 for v in ("met", "not_met", "unknown")}
+    verdicts.update(dict(conn.execute(
+        "SELECT v.verdict, count(*) FROM submissions s JOIN documents d ON d.id = s.document_id "
+        "JOIN match_results m ON m.run_id = s.match_run_id AND m.candidate_id = d.candidate_id "
+        "JOIN requirement_verdicts v ON v.match_result_id = m.id "
+        f"WHERE s.status = 'done' AND s.{window} GROUP BY v.verdict", (days,)).fetchall()))
+    pending = conn.execute(f"SELECT count(*) FROM submissions WHERE status = ANY(%s) AND notified_at IS NULL "
+                           f"AND {window}", (list(FINISHED), days)).fetchone()[0]
+    n_verdicts = sum(verdicts.values())
+    return {
+        "days": days,
+        "submissions": {**by_status, "total": sum(by_status.values())},
+        "failure_rate": round(by_status["failed"] / finished, 3) if finished else None,
+        "seconds_to_finish": {"median": round(median, 1) if median is not None else None,
+                              "p90": round(p90, 1) if p90 is not None else None},
+        "verdicts": verdicts,
+        # A sudden rise in unknown usually means extraction or retrieval broke, not weaker candidates.
+        "unknown_share": round(verdicts["unknown"] / n_verdicts, 3) if n_verdicts else None,
+        "notifications_pending": pending,
+    }
+
+
 # --- notification and the worker --------------------------------------------------------------
 
 def notify(url: str, payload: dict[str, Any], secret: str, timeout: float = 10.0) -> None:

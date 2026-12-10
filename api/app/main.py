@@ -7,9 +7,11 @@ thread in this process works through the queue (src/recruiter/pipeline.py).
     POST /cvs                      file (PDF/DOCX), jobs (optional text, e.g. the email subject "[J2]"),
                                    source (gmail | manual) → 202 {submission_id, document_id, ...}
     GET  /submissions/{id}         processing status
+    GET  /jobs                     open, analysed jobs: {ref: title}
     GET  /jobs/{ref}/ranking       latest result per candidate, best first
     GET  /reports/{doc}?job=J2     full explanation: verdicts, quotes, reasons
     GET  /cvs/{doc}/file           the original file
+    GET  /stats?days=30            monitoring: counts by status, failure rate, time to finish, verdict mix
 
 Run locally:  uv run uvicorn api.app.main:app --port 8000
 """
@@ -113,11 +115,21 @@ def submission(conn: Conn, sub_id: int) -> dict[str, Any]:
     return sub
 
 
+@app.get("/jobs", dependencies=Auth)
+def jobs(conn: Conn) -> dict[str, str]:
+    return pipeline.open_jobs(conn)
+
+
 @app.get("/jobs/{ref}/ranking", dependencies=Auth)
 def job_ranking(conn: Conn, ref: str, include_benchmark: bool = False) -> dict[str, Any]:
     if ref not in pipeline.open_jobs(conn):
         raise HTTPException(status_code=404, detail="no open, analysed job with this ref")
     return {"job": ref, "candidates": pipeline.ranking(conn, ref, include_benchmark)}
+
+
+@app.get("/stats", dependencies=Auth)
+def monitoring(conn: Conn, days: Annotated[int, Query(ge=1, le=365)] = 30) -> dict[str, Any]:
+    return pipeline.stats(conn, days)
 
 
 @app.get("/reports/{doc_id}", dependencies=Auth)
