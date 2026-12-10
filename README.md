@@ -135,7 +135,7 @@ All ports are bound to 127.0.0.1.
 ## Tests
 
 ```bash
-uv run --all-groups pytest -q             # 161 tests; database tests need `docker compose up -d`
+uv run --all-groups pytest -q             # 162 tests; database tests need `docker compose up -d`
 uv run eval/fairness.py check             # redaction counterfactual check, no LLM
 node n8n/tests/check_code_nodes.js        # n8n Code nodes
 ```
