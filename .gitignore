@@ -20,6 +20,9 @@ storage/
 # Generated eval outputs
 eval/results/*.json
 
+# The owner's practice labels stay out of the repository (ADR 0002)
+eval/labels/calibration/labels_primary.csv
+
 # OS / editors
 .DS_Store
 .vscode/
