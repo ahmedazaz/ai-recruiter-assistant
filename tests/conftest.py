@@ -2,11 +2,13 @@
 
 Each test that uses `schema` or `migrated` runs in its own throwaway schema
 (search_path = test_xxx, public), dropped afterwards, so real data is never touched.
-They are skipped when the recruiter database is not reachable.
+They are skipped when the recruiter database is not reachable, unless REQUIRE_DB=1 (CI), where
+a missing database fails the run instead of hiding the tests.
 """
 
 from __future__ import annotations
 
+import os
 import uuid
 from collections.abc import Iterator
 
@@ -21,6 +23,8 @@ def conn() -> Iterator[psycopg.Connection]:
     try:
         c = db.connect()
     except (psycopg.OperationalError, RuntimeError) as e:
+        if os.environ.get("REQUIRE_DB") == "1":
+            pytest.fail(f"recruiter database not reachable and REQUIRE_DB=1: {e}")
         pytest.skip(f"recruiter database not reachable ({type(e).__name__}); run `docker compose up -d`")
     with c:
         yield c

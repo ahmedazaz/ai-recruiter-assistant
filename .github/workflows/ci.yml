@@ -1,0 +1,66 @@
+# Tests on every push and pull request (Phase 13b, ADR 0015).
+# No Ollama here: the tests replace LLM calls with fakes. Postgres + pgvector runs as a service.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: recruiter
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: recruiter
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U recruiter -d recruiter"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DB_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      RECRUITER_DB_NAME: recruiter
+      RECRUITER_DB_USER: recruiter
+      RECRUITER_DB_PASSWORD: ci-only-password
+      REQUIRE_DB: "1"   # fail, never skip, when the database is missing
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fonts for rendering test CVs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
+
+      - name: Enable pgvector
+        run: PGPASSWORD=ci-only-password psql -h 127.0.0.1 -U recruiter -d recruiter -c "CREATE EXTENSION IF NOT EXISTS vector"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Python tests
+        run: uv run pytest -q
+
+      - name: Redaction counterfactual check (no LLM)
+        run: uv run eval/fairness.py check
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: n8n Code node checks
+        run: node n8n/tests/check_code_nodes.js

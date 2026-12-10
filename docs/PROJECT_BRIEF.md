@@ -154,9 +154,9 @@ Evaluation and the database come early. The API grows module by module. Each pha
 | 9 | Embeddings + hybrid retrieval | Chunks indexed; retrieval metrics reported |
 | 10 | Matching, verdicts, scoring | Full pipeline evaluated against the baseline |
 | 11 | Ablation + error analysis | Comparison table and failure analysis |
-| 12 | n8n ingestion + notifications | End-to-end: email in, Telegram report out |
-| 13 | Fairness, testing, security review | Counterfactual results; tests pass |
-| 14 | Demo + documentation | README with results, diagram and demo GIF |
+| 12 | n8n ingestion + notifications | End-to-end: CV in (n8n form or API), Telegram report out. *Changed from "email in" (ADR 0013): the Gmail workflow is built but its end-to-end test is deferred.* |
+| 13 | Fairness, testing, security review | Counterfactual results (5 CVs: redacted-text identity, then full-pipeline score deltas); tests pass in CI (GitHub Actions); security checklist and CV retention policy. *An evaluation regression gate was considered and left out to keep the phase small.* |
+| 14 | Demo + documentation | README with results, diagram and demo GIF; `GET /stats` for basic monitoring (processing time, failure rate, verdict mix) |
 
 ## 11. Decisions
 
@@ -164,8 +164,8 @@ Evaluation and the database come early. The API grows module by module. Each pha
 |---|---|---|
 | Q1 | CV language | **English only** in v1. Arabic deferred to v2 (the embedding model is multilingual, so the path stays open). |
 | Q2 | Second reviewer for labels | **Changed in Phase 3 (ADR 0002): no second reviewer.** Claude labels all pairs with per-requirement verdicts and verified quotes; the rubric computes the label. Agreement with the generator's intended labels (QWK 0.971) is reported as self-consistency only, not correctness. If a person later labels a sample, their agreement is reported as the main quality signal. *Original plan:* a friend labels 20–30 pairs, target kappa > 0.6. |
-| Q3 | Ingestion source for v1 | **Gmail** (attachments). Google Drive deferred. |
-| Q4 | Notification channel | **Telegram.** Slack deferred. |
+| Q3 | Ingestion source for v1 | **Gmail** (attachments). Google Drive deferred. Phase 12b reads Gmail over **IMAP** with an App Password instead of OAuth (ADR 0011). Its end-to-end test is deferred; the tested intake is an n8n upload form (ADR 0013). |
+| Q4 | Notification channel | **Telegram.** Slack deferred. Phase 12c: an n8n workflow (Webhook with a shared secret → Code → Telegram) sends the worker's summary, with no CV text (ADR 0012). |
 | Q5 | Success target | **Changed in Phase 6 (ADR 0005).** BM25 alone reached NDCG@10 = 0.914 on dev, so a fixed 0.75 measured nothing. New target: NDCG@10 **above BM25** on the same split, **stuffers@5 = 0** (no non-fitting keyword-stuffing CV in any top 5), and report in-domain NDCG@10. Phase 10 on dev: NDCG@10 0.998, stuffers@5 0 (ADR 0009). **Final test (Phase 11, scored once, ADR 0010): NDCG@10 0.915 against BM25 0.862, stuffers@5 0; both targets met.** |
 | Q6 | Jobs in the benchmark | **3** job descriptions. |
 | Q7 | Embedding model | **bge-m3** (changed from qwen3-embedding:0.6b in Phase 2). Both output 1024 dimensions, so switching later only means re-embedding, with no schema change. The model name lives in `.env`. Phase 9 kept bge-m3: hybrid retrieval reached Recall@5 0.964 on dev, so the qwen3-embedding:0.6b comparison was deferred (ADR 0008). |

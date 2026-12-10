@@ -157,6 +157,7 @@ def test_schemas_require_every_section() -> None:
 
 def test_docker_host_is_swapped_on_the_host(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OLLAMA_BASE_URL", "http://host.docker.internal:11434")
+    monkeypatch.setattr(llm.Path, "exists", lambda self: False)  # not inside a container, wherever the test runs
     assert llm.base_url() == "http://127.0.0.1:11434"
 
 

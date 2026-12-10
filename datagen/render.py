@@ -100,9 +100,21 @@ def edu_line(e: dict[str, Any]) -> str:
 
 # ---------------------------------------------------------------- PDF
 
+# Arial on macOS renders the benchmark files. Liberation Sans has the same metrics, so Linux (CI)
+# gets the same line breaks and text, but not the same bytes.
+FONT_CANDIDATES = [
+    (FONT_DIR / "Arial.ttf", FONT_DIR / "Arial Bold.ttf"),
+    (Path("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
+     Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")),
+]
+
+
 def register_fonts() -> None:
-    pdfmetrics.registerFont(TTFont("CV", str(FONT_DIR / "Arial.ttf")))
-    pdfmetrics.registerFont(TTFont("CV-Bold", str(FONT_DIR / "Arial Bold.ttf")))
+    fonts = next((pair for pair in FONT_CANDIDATES if all(p.is_file() for p in pair)), None)
+    if fonts is None:
+        raise FileNotFoundError("no CV font found: needs Arial (macOS) or Liberation Sans (apt install fonts-liberation)")
+    pdfmetrics.registerFont(TTFont("CV", str(fonts[0])))
+    pdfmetrics.registerFont(TTFont("CV-Bold", str(fonts[1])))
     pdfmetrics.registerFontFamily("CV", normal="CV", bold="CV-Bold", italic="CV", boldItalic="CV-Bold")
 
 

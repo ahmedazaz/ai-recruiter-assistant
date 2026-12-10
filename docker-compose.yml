@@ -73,6 +73,36 @@ services:
       retries: 12
       start_period: 20s
 
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      POSTGRES_PORT: 5432
+      RECRUITER_DB_NAME: ${RECRUITER_DB_NAME}
+      RECRUITER_DB_USER: ${RECRUITER_DB_USER}
+      RECRUITER_DB_PASSWORD: ${RECRUITER_DB_PASSWORD}
+      API_KEY: ${API_KEY:?set in .env}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
+      EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
+      STORAGE_DIR: /data/storage
+      NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+      NOTIFY_WEBHOOK_SECRET: ${NOTIFY_WEBHOOK_SECRET:-}
+      PUBLIC_API_URL: http://localhost:${API_PORT:-8000}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"     # localhost only
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./storage:/data/storage
+
 volumes:
   pgdata:
   n8n_data:

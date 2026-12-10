@@ -1,0 +1,166 @@
+{
+  "name": "Recruiter: CV upload form",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "recruiter-cv",
+        "formTitle": "Submit a CV",
+        "formDescription": "Upload one CV (PDF or DOCX, up to 10 MB). It is screened against the jobs you tick; tick none for every open job. The report arrives on Telegram. Nothing is rejected automatically.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "CV file (PDF or DOCX)",
+              "fieldName": "cv",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf,.docx",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Jobs (none ticked = all open jobs)",
+              "fieldName": "jobs",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "J1 · Machine Learning Engineer (LLM / RAG)"
+                  },
+                  {
+                    "option": "J2 · Backend Engineer (Python / FastAPI)"
+                  },
+                  {
+                    "option": "J3 · Data Analyst"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Submit CV"
+        }
+      },
+      "name": "Form: upload a CV",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "recruiter-cv-form"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/cvs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "cv"
+            },
+            {
+              "name": "jobs",
+              "value": "={{ [].concat($json.jobs ?? []).join(' ') }}"
+            },
+            {
+              "name": "source",
+              "value": "manual"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "name": "POST /cvs to the recruiter API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "recruiterApiKey1",
+          "name": "Recruiter API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "CV received",
+        "completionMessage": "=Submission #{{ $json.submission_id }} for {{ $json.jobs.join(', ') }}.{{ $json.duplicate ? ' This file was already in the system, so its stored profile is reused.' : '' }} The report will arrive on Telegram in a few minutes."
+      },
+      "name": "Form: CV received",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        520,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "The CV was not accepted",
+        "completionMessage": "=Reason: {{ (typeof $json.error === 'string' ? $json.error : ($json.error?.description || $json.error?.message)) || 'see the execution log in n8n' }}"
+      },
+      "name": "Form: CV not accepted",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        520,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Form: upload a CV": {
+      "main": [
+        [
+          {
+            "node": "POST /cvs to the recruiter API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /cvs to the recruiter API": {
+      "main": [
+        [
+          {
+            "node": "Form: CV received",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form: CV not accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  },
+  "active": false,
+  "id": "recruiterCvForm"
+}

@@ -1,0 +1,112 @@
+{
+  "name": "Recruiter: Gmail CV intake (IMAP)",
+  "nodes": [
+    {
+      "parameters": {
+        "mailbox": "INBOX",
+        "postProcessAction": "read",
+        "downloadAttachments": true,
+        "format": "resolved",
+        "dataPropertyAttachmentsPrefixName": "attachment_",
+        "options": {
+          "customEmailConfig": "[\"UNSEEN\"]"
+        }
+      },
+      "name": "Gmail (IMAP): new email with a CV",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item per CV attachment (PDF or DOCX). The API checks the file again; this only skips images and signatures.\nconst CV_TYPES = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];\nconst out = [];\nfor (const item of $input.all()) {\n  for (const [key, file] of Object.entries(item.binary ?? {})) {\n    const name = (file.fileName ?? '').toLowerCase();\n    if (CV_TYPES.includes(file.mimeType) || name.endsWith('.pdf') || name.endsWith('.docx')) {\n      out.push({ json: { subject: String([].concat(item.json.subject ?? '')[0] ?? ''), messageId: item.json.messageId }, binary: { data: file } });\n    }\n  }\n}\nreturn out;"
+      },
+      "name": "One item per CV attachment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/cvs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "jobs",
+              "value": "={{ $json.subject }}"
+            },
+            {
+              "name": "source",
+              "value": "gmail"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "name": "POST /cvs to the recruiter API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "recruiterApiKey1",
+          "name": "Recruiter API key"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "One item per CV attachment": {
+      "main": [
+        [
+          {
+            "node": "POST /cvs to the recruiter API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail (IMAP): new email with a CV": {
+      "main": [
+        [
+          {
+            "node": "One item per CV attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  },
+  "active": false,
+  "id": "recruiterGmailIntake"
+}
