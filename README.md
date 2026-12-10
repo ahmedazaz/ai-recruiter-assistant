@@ -12,10 +12,12 @@ against a labelled benchmark of 50 synthetic CVs and 3 jobs.
 
 ## Demo
 
-A CV is uploaded through an n8n form, processed in about a minute, and the recruiter gets a summary
-on Telegram. The Streamlit page shows the ranking and the explained report.
+A CV is uploaded through an n8n form and processed in about a minute, and the recruiter gets a
+summary on Telegram. The recruiter page lists the best-matching candidates and, for each one, the proof
+from the CV: green when the CV shows a requirement, yellow when it does not mention it (ask in the
+interview), red when it is not met.
 
-<!-- demo GIF: Phase 14d -->
+![Demo: upload form, then the candidate shortlist and the evidence for one candidate](docs/demo.gif)
 
 ## How it works
 
@@ -186,6 +188,6 @@ docs/           Project brief, security review and decision records (ADR 0001-00
 - [x] Phase 10–11: Matching, three-state verdicts, scoring, ablation
 - [x] Phase 12: API, n8n intake and Telegram notifications
 - [x] Phase 13: Fairness test, CI, security review
-- [ ] Phase 14: Demo and documentation
+- [x] Phase 14: Demo, monitoring (`GET /stats`) and documentation
 
 **Stack:** Python · FastAPI · Streamlit · n8n · Ollama (qwen3:4b-instruct, bge-m3) · PostgreSQL + pgvector · Docker Compose
