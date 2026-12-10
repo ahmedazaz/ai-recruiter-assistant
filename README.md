@@ -190,4 +190,8 @@ docs/           Project brief, security review and decision records (ADR 0001-00
 - [x] Phase 13: Fairness test, CI, security review
 - [x] Phase 14: Demo, monitoring (`GET /stats`) and documentation
 
+## License
+
+[MIT](LICENSE). The CVs and job descriptions in `data/` are synthetic.
+
 **Stack:** Python · FastAPI · Streamlit · n8n · Ollama (qwen3:4b-instruct, bge-m3) · PostgreSQL + pgvector · Docker Compose
