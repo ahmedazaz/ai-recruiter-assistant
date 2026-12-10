@@ -1,11 +1,11 @@
-"""Recruiter demo (Phase 14b): a shortlist per role and the reasons behind each match.
+"""Recruiter demo (Phase 14b): who fits a role best, and why.
 
-Written for hiring managers, not engineers: plain words, three numbered steps, and the evidence for
-every requirement grouped as "confirmed by the CV", "not mentioned" and "not met". Technical
-figures (system status) sit in a collapsed section.
+Written for any recruiter, not for engineers: candidate cards instead of tables, colours instead of
+terms, and the evidence for each requirement in coloured boxes (green: the CV shows it, yellow: not
+mentioned, so ask in the interview, red: not met). The colour of a match is only a visual aid; the
+page never rejects anyone. Technical figures sit in a collapsed section.
 
-The page only calls the HTTP API with the X-API-Key, never the database. Scores come from code,
-and nothing is rejected automatically: the page orders candidates for a person to review.
+The page only calls the HTTP API with the X-API-Key, never the database.
 
 Run (API on http://localhost:8000, API_KEY in .env):
     uv run --group demo streamlit run demo/app.py
@@ -24,6 +24,8 @@ from typing import Any
 import streamlit as st
 
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+SHOWN = 5  # candidate cards shown before "Show all"
+MEDALS = {1: "🥇", 2: "🥈", 3: "🥉"}
 
 
 def setting(name: str, default: str = "") -> str:
@@ -53,14 +55,22 @@ def pct(x: float | None) -> str:
     return "–" if x is None else f"{x * 100:.0f}%"
 
 
+def colour(score: float) -> str:
+    """Only a visual aid for reading the list quickly; nobody is rejected by colour."""
+    return "green" if score >= 0.75 else "orange" if score >= 0.5 else "gray"
+
+
 def name(c: dict[str, Any]) -> str:
     return f"Candidate {c['source_ref']}" if c["source"] == "benchmark" else f"Candidate #{c['document_id']}"
 
 
-st.set_page_config(page_title="Candidate Screening", page_icon="📄", layout="centered")
-st.title("Candidate Screening")
-st.write("See which candidates fit a role best, and **why**: every point is backed by a sentence from "
-         "the candidate's CV.")
+def nice(r: dict[str, Any]) -> str:
+    return r["requirement"] + ("" if r["kind"] == "required" else " *(nice to have)*")
+
+
+st.set_page_config(page_title="Candidate Screening", page_icon="🧑‍💼", layout="centered")
+st.title("🧑‍💼 Who fits the role best?")
+st.write("Pick a role. You get the best-matching candidates, and for each one the **proof from their CV**.")
 
 try:
     jobs: dict[str, str] = call("/jobs")
@@ -72,77 +82,68 @@ if not jobs:
     st.warning("No role has been set up yet.")
     st.stop()
 
-# ---- 1. Role ---------------------------------------------------------------------------------
-st.header("1. Choose a role")
-ref = st.selectbox("Role", list(jobs), format_func=lambda r: jobs[r], label_visibility="collapsed")
-with_samples = st.toggle("Include the sample candidates", value=True,
-                         help="50 made-up CVs that come with the project, for trying it out.")
+ref = st.radio("Role", list(jobs), format_func=lambda r: jobs[r], horizontal=True)
+with_samples = st.toggle("Include the 50 sample CVs", value=True)
 
 board = [c for c in call(f"/jobs/{ref}/ranking", {"include_benchmark": str(with_samples).lower()})["candidates"]
          if "~" not in (c["source_ref"] or "")]  # copies made by the fairness test (ADR 0014)
 for i, c in enumerate(board, 1):
     c["rank"] = i
-
-# ---- 2. Shortlist ----------------------------------------------------------------------------
-st.header("2. Shortlist")
 if not board:
-    st.info("No candidate has applied for this role yet.")
+    st.info("Nobody has applied for this role yet. 📭")
     st.stop()
-st.write(f"**{len(board)} candidates**, best match first. The match is the share of the role's "
-         "requirements that the CV clearly shows.")
-st.dataframe(
-    [{"#": c["rank"], "Candidate": name(c), "Match": c["score"],
-      "Requirements shown in the CV": f"{c['n_met']} of {c['n_met'] + c['n_not_met'] + c['n_unknown']}",
-      "Not mentioned": c["n_unknown"]}
-     for c in board],
-    hide_index=True, width="stretch",
-    column_config={"Match": st.column_config.ProgressColumn("Match", min_value=0, max_value=1, format="percent")})
 
-# ---- 3. Why ----------------------------------------------------------------------------------
-st.header("3. Why this match?")
-chosen = st.selectbox("Candidate", board, format_func=lambda c: f"{c['rank']}. {name(c)} ({pct(c['score'])})")
+# ---- the shortlist ---------------------------------------------------------------------------
+st.subheader(f"Top candidates ({len(board)} applied)")
+key = f"chosen_{ref}"
+if key not in st.session_state:
+    st.session_state[key] = board[0]["document_id"]
+show_all = st.session_state.get("show_all", False)
+
+for c in board if show_all else board[:SHOWN]:
+    total = c["n_met"] + c["n_not_met"] + c["n_unknown"]
+    with st.container(border=True):
+        left, mid, right = st.columns([3, 2, 2], vertical_alignment="center")
+        left.markdown(f"#### {MEDALS.get(c['rank'], f'{c['rank']}.')} {name(c)}")
+        left.caption(f"Shows {c['n_met']} of {total} requirements in the CV")
+        mid.markdown(f"## :{colour(c['score'])}[{pct(c['score'])}]")
+        mid.progress(min(max(c["score"], 0.0), 1.0))
+        if right.button("See why →", key=f"why_{ref}_{c['document_id']}", width="stretch"):
+            st.session_state[key] = c["document_id"]
+if len(board) > SHOWN:
+    st.toggle(f"Show all {len(board)} candidates", key="show_all")
+
+# ---- why -------------------------------------------------------------------------------------
+chosen = next((c for c in board if c["document_id"] == st.session_state[key]), board[0])
 rep = call(f"/reports/{chosen['document_id']}", {"job": ref})
 reqs = rep["requirements"]
-groups = {v: [r for r in reqs if r["verdict"] == v] for v in ("met", "unknown", "not_met")}
+met = [r for r in reqs if r["verdict"] == "met"]
+ask = [r for r in reqs if r["verdict"] == "unknown"]
+miss = [r for r in reqs if r["verdict"] == "not_met"]
 
-a, b, c = st.columns(3)
-a.metric("✅ Shown in the CV", f"{len(groups['met'])} of {len(reqs)}")
-b.metric("❔ Not mentioned", len(groups["unknown"]))
-c.metric("❌ Not met", len(groups["not_met"]))
-if groups["unknown"] and rep["score_upper"] > rep["score"]:
-    st.info(f"Match is **{pct(rep['score'])}**. If the points the CV does not mention are confirmed in an "
-            f"interview, it would be **{pct(rep['score_upper'])}**.")
-
-
-def requirement(r: dict[str, Any]) -> str:
-    return r["requirement"] + ("" if r["kind"] == "required" else " *(nice to have)*")
-
-
-st.subheader("✅ Shown in the CV")
-if not groups["met"]:
-    st.write("None.")
-for r in groups["met"]:
-    st.markdown(f"**{requirement(r)}**  \n> “{r['quote']}”")
-
-st.subheader("❔ Not mentioned: ask in the interview")
-st.caption("The CV says nothing about these points. That is not a reason to reject; it is a question to ask.")
-if not groups["unknown"]:
-    st.write("None.")
-for r in groups["unknown"]:
-    st.markdown(f"- {requirement(r)}")
-
-st.subheader("❌ Not met")
-if not groups["not_met"]:
-    st.write("None.")
-for r in groups["not_met"]:
-    st.markdown(f"- **{requirement(r)}**  \n  {r['reason']}")
-
-st.download_button("Open the candidate's CV", data=call(f"/cvs/{chosen['document_id']}/file", raw=True),
-                   file_name=f"cv-{chosen['document_id']}")
 st.divider()
-st.caption("This tool orders candidates and shows the evidence. It never rejects anyone: people make "
-           "the hiring decision. Names, age, gender and nationality are hidden from the AI.")
+st.subheader(f"Why {name(chosen)}? · :{colour(rep['score'])}[{pct(rep['score'])} match]")
+a, b, c = st.columns(3)
+a.metric("✅ In the CV", f"{len(met)} of {len(reqs)}")
+b.metric("💬 Ask in interview", len(ask))
+c.metric("❌ Missing", len(miss))
+if ask and rep["score_upper"] > rep["score"]:
+    st.info(f"💡 If the interview confirms the {len(ask)} open point(s), the match goes up to "
+            f"**{pct(rep['score_upper'])}**.")
 
+for r in met:
+    st.success(f"**{nice(r)}**  \n“{r['quote']}”", icon="✅")
+for r in ask:
+    st.warning(f"**{nice(r)}**  \nThe CV does not mention this. Ask about it in the interview.", icon="💬")
+for r in miss:
+    st.error(f"**{nice(r)}**  \n{r['reason']}", icon="❌")
+
+st.download_button("📄 Open the CV", data=call(f"/cvs/{chosen['document_id']}/file", raw=True),
+                   file_name=f"cv-{chosen['document_id']}")
+
+st.divider()
+st.caption("🤝 This tool sorts candidates and shows the evidence. It never rejects anyone: you decide. "
+           "Names, age, gender and nationality are hidden from the AI.")
 with st.expander("System status (for IT)"):
     s = call("/stats", {"days": 30})
     st.write(f"Last 30 days: {s['submissions']['done']} CVs processed, {s['submissions']['failed']} failed, "

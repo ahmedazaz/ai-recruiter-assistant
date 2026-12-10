@@ -67,16 +67,25 @@ def api(monkeypatch: pytest.MonkeyPatch) -> Iterator[list[str]]:
         server.shutdown()
 
 
-def test_demo_shows_ranking_and_explained_report(api: list[str]) -> None:
+def test_demo_shows_cards_and_the_evidence(api: list[str]) -> None:
     at = AppTest.from_file(APP, default_timeout=30).run()
     assert not at.exception and not at.error
-    text = " ".join(m.value for m in at.markdown)
-    assert "**2 candidates**" in text   # the fairness-test copy is hidden
-    assert "Wrote the Python ingestion pipeline" in text and "Kubernetes *(nice to have)*" in text
-    assert {m.label: m.value for m in at.metric} == {"✅ Shown in the CV": "1 of 2", "❔ Not mentioned": "1",
-                                                     "❌ Not met": "0"}
-    assert "would be **95%**" in at.info[0].value
+    cards = [m.value for m in at.markdown if m.value.startswith("####")]
+    assert cards == ["#### 🥇 Candidate C010", "#### 🥈 Candidate #3"]   # the fairness-test copy is hidden
+    assert at.subheader[1].value == "Why Candidate C010? · :green[90% match]"
+    assert "Wrote the Python ingestion pipeline" in at.success[0].value
+    assert "Kubernetes *(nice to have)*" in at.warning[0].value and "Ask about it" in at.warning[0].value
+    assert {m.label: m.value for m in at.metric} == {"✅ In the CV": "1 of 2", "💬 Ask in interview": "1",
+                                                     "❌ Missing": "0"}
+    assert "up to **95%**" in at.info[0].value
     assert any("include_benchmark=true" in p for p in api)
+
+
+def test_see_why_switches_the_candidate(api: list[str]) -> None:
+    API["/reports/3"] = {**API["/reports/1"], "document_id": 3, "score": 0.5, "score_upper": 0.5}
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    at.button[1].click().run()
+    assert at.subheader[1].value == "Why Candidate #3? · :orange[50% match]"
 
 
 def test_demo_explains_a_refused_key(api: list[str], monkeypatch: pytest.MonkeyPatch) -> None:
