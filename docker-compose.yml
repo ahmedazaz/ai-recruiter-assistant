@@ -58,6 +58,9 @@ services:
       TZ: ${TZ:-UTC}
       N8N_DIAGNOSTICS_ENABLED: "false"        # no telemetry
       N8N_PERSONALIZATION_ENABLED: "false"
+      # Executions can hold CV files and email subjects: keep them 7 days at most (docs/SECURITY.md).
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "168"
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
     ports:
       - "127.0.0.1:${N8N_PORT:-5679}:5678"     # localhost only

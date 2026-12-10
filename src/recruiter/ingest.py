@@ -148,12 +148,12 @@ def main(argv: list[str]) -> int:
     totals = {"extracted": 0, "failed": 0, "duplicate": 0, "rejected": 0}
     try:
         with db.connect() as conn:
-            for f in _files(args.paths):
+            for i, f in enumerate(_files(args.paths), 1):
                 ref = f.stem if args.source == "benchmark" else None
                 try:
                     r = ingest(conn, f.read_bytes(), f.name, args.source, ref)
                 except IngestRejected as e:
-                    log.error("rejected %s: %s", f.name, e)
+                    log.error("rejected file %d (by position; the name can identify a candidate): %s", i, e)
                     totals["rejected"] += 1
                     continue
                 totals["duplicate" if r.duplicate else r.status] += 1
