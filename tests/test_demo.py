@@ -70,10 +70,12 @@ def api(monkeypatch: pytest.MonkeyPatch) -> Iterator[list[str]]:
 def test_demo_shows_ranking_and_explained_report(api: list[str]) -> None:
     at = AppTest.from_file(APP, default_timeout=30).run()
     assert not at.exception and not at.error
-    assert at.subheader[0].value == "ML Engineer: 2 candidates"   # the counterfactual copy is hidden
     text = " ".join(m.value for m in at.markdown)
-    assert "**Met**" in text and "No evidence in the CV" in text and "Wrote the Python ingestion pipeline" in text
-    assert {m.label: m.value for m in at.metric}["Score"] == "90%"
+    assert "**2 candidates**" in text   # the fairness-test copy is hidden
+    assert "Wrote the Python ingestion pipeline" in text and "Kubernetes *(nice to have)*" in text
+    assert {m.label: m.value for m in at.metric} == {"✅ Shown in the CV": "1 of 2", "❔ Not mentioned": "1",
+                                                     "❌ Not met": "0"}
+    assert "would be **95%**" in at.info[0].value
     assert any("include_benchmark=true" in p for p in api)
 
 
